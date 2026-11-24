@@ -2,8 +2,8 @@
     "Artificer Armour": {
         "abbreviation": "Artfcr",
         "armour_value": {
-            "artifact": 30,
-            "master_crafted": 30,
+            "artifact": 40,
+            "master_crafted": 36,
             "standard": 30
         },
         "buyable": false,
@@ -19,9 +19,9 @@
             "standard": 15
         },
         "melee_mod": {
-            "artifact": 25,
-            "master_crafted": 20,
-            "standard": 15
+            "artifact": 30,
+            "master_crafted": 25,
+            "standard": 20
         },
         "ranged_mod": {
             "artifact": 25,
@@ -34,81 +34,97 @@
             "armour_2"
         ],
         "tags": [
-            "power_armour"
+            "power_armour",
+            "ancient"
         ],
         "value": 150
     },
     "Cataphractii": {
         "abbreviation": "Catphr",
         "armour_value": {
-            "artifact": 42,
-            "master_crafted": 38,
-            "standard": 32
+            "artifact": 60,
+            "master_crafted": 54,
+            "standard": 50
         },
+        "buyable": false,
         "damage_resistance_mod": {
-            "artifact": 20,
-            "master_crafted": 15,
-            "standard": 10
+            "artifact": 25,
+            "master_crafted": 20,
+            "standard": 15
         },
         "description": "Among the first issued to the Space Marine Legions. Having additional plating and shield generators installed within the shoulder pads resulted in severe straining of the suit's exoskeleton and reduced the wearer's maneuverability, leading to its decline among some legions.",
         "hp_mod": {
-            "artifact": 20,
-            "master_crafted": 15,
-            "standard": 10
+            "artifact": 25,
+            "master_crafted": 20,
+            "standard": 15
         },
         "maintenance": 2.5,
         "melee_hands": 2,
         "melee_mod": {
-            "artifact": 5,
-            "master_crafted": 0,
-            "standard": -5
+            "artifact": -5,
+            "master_crafted": -10,
+            "standard": -15
         },
         "ranged_hands": 2,
         "ranged_mod": {
-            "artifact": 5,
-            "master_crafted": 0,
-            "standard": -5
+            "artifact": 10,
+            "master_crafted": 5,
+            "standard": 0
         },
+        "renegade_buy": false,
         "req_exp": 100,
+        "requires_to_forge": [
+            "terminator_2",
+            "relic_2"
+        ],
         "tags": [
-            "terminator"
-        ]
+            "terminator",
+            "ancient"
+        ],
+        "value": 600
     },
     "Contemptor Dreadnought": {
         "abbreviation": "Cntmptr",
         "armour_value": {
-            "artifact": 50,
-            "master_crafted": 45,
-            "standard": 40
+            "artifact": 90,
+            "master_crafted": 80,
+            "standard": 75
         },
+        "buyable": false,
         "damage_resistance_mod": {
-            "artifact": 40,
-            "master_crafted": 25,
-            "standard": 20
+            "artifact": 55,
+            "master_crafted": 40,
+            "standard": 35
         },
         "description": "Once the standard Dreadnought pattern when Primarchs walked the stars and Legions conquered worlds, now one of the closest-guarded secrets in Mechanicum tech enclaves. With an Atomantic arc-reactor at its heart that gave it superior speed, strength and even shielding capabilities, it was far superior to any other Dreadnought pattern save for its maintenance demands and the possible meltdown of the reactor.",
         "hp_mod": {
-            "artifact": 50,
-            "master_crafted": 35,
-            "standard": 30
+            "artifact": 55,
+            "master_crafted": 40,
+            "standard": 35
         },
-        "maintenance": 1,
+        "maintenance": 5,
         "melee_hands": 8,
         "melee_mod": {
-            "artifact": 10,
-            "master_crafted": 0,
-            "standard": -10
+            "artifact": 20,
+            "master_crafted": 10,
+            "standard": 0
         },
         "ranged_hands": 8,
         "ranged_mod": {
-            "artifact": 10,
-            "master_crafted": 0,
-            "standard": -10
+            "artifact": 20,
+            "master_crafted": 10,
+            "standard": 0
         },
+        "renegade_buy": false,
+        "requires_to_forge": [
+            "dreadnought_2",
+            "relic_2"
+        ],
         "tags": [
             "dreadnought",
             "ancient"
-        ]
+        ],
+        "value": 1200
     },
     "Dragon Scales": {
         "abbreviation": "DrgnScl",
@@ -127,9 +143,9 @@
     "Dreadnought": {
         "abbreviation": "Drdnght",
         "armour_value": {
-            "artifact": 50,
-            "master_crafted": 45,
-            "standard": 40
+            "artifact": 70,
+            "master_crafted": 65,
+            "standard": 60
         },
         "damage_resistance_mod": {
             "artifact": 40,
@@ -156,7 +172,8 @@
             "standard": -10
         },
         "requires_to_forge": [
-            "dreadnought_1"
+            "dreadnought_2",
+            "relic_2"
         ],
         "tags": [
             "dreadnought"
@@ -170,7 +187,17 @@
             "master_crafted": 22,
             "standard": 20
         },
-        "description": "This armour is used by T'au fire warriors."
+        "description": "This armour is used by T'au fire warriors.",
+        "melee_mod": {
+            "artifact": 0,
+            "master_crafted": -25,
+            "standard": -50
+        },
+        "ranged_mod": {
+            "artifact": 25,
+            "master_crafted": 15,
+            "standard": 5
+        }
     },
     "Light Power Armour": {
         "abbreviation": "LPwrArm",
@@ -216,15 +243,15 @@
     "MK3 Iron Armour": {
         "abbreviation": "MK3",
         "armour_value": {
-            "artifact": 28,
-            "master_crafted": 24,
-            "standard": 22
+            "artifact": 32,
+            "master_crafted": 28,
+            "standard": 26
         },
         "buyable": false,
         "damage_resistance_mod": {
-            "artifact": 10,
-            "master_crafted": 5,
-            "standard": 0
+            "artifact": 15,
+            "master_crafted": 10,
+            "standard": 5
         },
         "description": "An ancient set of Power Armor dating back to the early Great Crusade. The Mark III has heavier armor plating but is far heavier then its contemporaries.",
         "hp_mod": {
@@ -232,32 +259,33 @@
             "master_crafted": 15,
             "standard": 10
         },
-        "maintenance": 0.3,
+        "maintenance": 0.2,
         "melee_mod": {
             "artifact": 15,
             "master_crafted": 10,
             "standard": 10
         },
         "ranged_mod": {
-            "artifact": 0,
-            "master_crafted": -5,
-            "standard": -10
+            "artifact": 5,
+            "master_crafted": 0,
+            "standard": -5
         },
         "renegade_buy": false,
         "requires_to_forge": [
             "relic_2"
         ],
         "tags": [
-            "power_armour"
+            "power_armour",
+            "ancient"
         ],
         "value": 125
     },
     "MK4 Maximus": {
         "abbreviation": "MK4",
         "armour_value": {
-            "artifact": 21,
-            "master_crafted": 17,
-            "standard": 15
+            "artifact": 26,
+            "master_crafted": 22,
+            "standard": 20
         },
         "buyable": false,
         "description": "Power Armor dating back to the end of the Great Crusade. It is considered the pinnacle of Power Armor by some Astartes. However, the components are no longer reproducible, the knowledge having been lost to time.",
@@ -266,7 +294,7 @@
             "master_crafted": 5,
             "standard": 0
         },
-        "maintenance": 0.4,
+        "maintenance": 0.5,
         "melee_mod": {
             "artifact": 20,
             "master_crafted": 15,
@@ -282,22 +310,28 @@
             "relic_2"
         ],
         "tags": [
-            "power_armour"
+            "power_armour",
+            "ancient"
         ],
-        "value": 125
+        "value": 125,
+        "damage_resistance_mod": {
+            "artifact": 10,
+            "master_crafted": 5,
+            "standard": 0
+        }
     },
     "MK5 Heresy": {
         "abbreviation": "MK5",
         "armour_value": {
-            "artifact": 21,
-            "master_crafted": 17,
-            "standard": 15
+            "artifact": 22,
+            "master_crafted": 18,
+            "standard": 16
         },
         "buyable": false,
         "damage_resistance_mod": {
-            "artifact": 5,
-            "master_crafted": 0,
-            "standard": -5
+            "artifact": 10,
+            "master_crafted": 5,
+            "standard": 0
         },
         "description": "A hastily assembled Power Armor that first started appearing during the Horus Heresy to act as a stopgap while new suits were produced and sent to loyalist legions. It excels in close combat but it has limited sensors for ranged combat.",
         "hp_mod": {
@@ -312,7 +346,7 @@
             "standard": 20
         },
         "ranged_mod": {
-            "artifact": 0,
+            "artifact": 5,
             "master_crafted": 0,
             "standard": -5
         },
@@ -321,20 +355,20 @@
             "relic_1"
         ],
         "tags": [
-            "power_armour"
+            "power_armour",
+            "ancient"
         ],
-        "value": 45
+        "value": 30
     },
     "MK6 Corvus": {
         "abbreviation": "MK6",
         "armour_value": {
-            "artifact": 21,
-            "master_crafted": 17,
-            "standard": 15
+            "artifact": 24,
+            "master_crafted": 20,
+            "standard": 18
         },
-        "buyable": false,
         "damage_resistance_mod": {
-            "artifact": 5,
+            "artifact": 10,
             "master_crafted": 5,
             "standard": 0
         },
@@ -344,16 +378,16 @@
             "master_crafted": 0,
             "standard": -5
         },
-        "maintenance": 0.05,
+        "maintenance": 0.1,
         "melee_mod": {
             "artifact": 10,
             "master_crafted": 5,
             "standard": 0
         },
         "ranged_mod": {
-            "artifact": 30,
-            "master_crafted": 15,
-            "standard": 10
+            "artifact": 25,
+            "master_crafted": 20,
+            "standard": 15
         },
         "renegade_buy": false,
         "requires_to_forge": [
@@ -382,7 +416,7 @@
             "master_crafted": 5,
             "standard": 0
         },
-        "maintenance": 0.01,
+        "maintenance": 0.05,
         "melee_mod": {
             "artifact": 10,
             "master_crafted": 5,
@@ -409,19 +443,18 @@
             "master_crafted": 22,
             "standard": 20
         },
-        "buyable": false,
         "damage_resistance_mod": {
-            "artifact": 10,
-            "master_crafted": 5,
-            "standard": 0
+            "artifact": 15,
+            "master_crafted": 10,
+            "standard": 5
         },
         "description": "The newest and most advanced of the standard mark power armours as such production has not yet reached maximum capacity creating a supply shortage while chapters rush to get access to them.",
         "hp_mod": {
-            "artifact": 10,
-            "master_crafted": 5,
-            "standard": 0
+            "artifact": 15,
+            "master_crafted": 10,
+            "standard": 5
         },
-        "maintenance": 0.02,
+        "maintenance": 0.1,
         "melee_mod": {
             "artifact": 10,
             "master_crafted": 5,
@@ -494,9 +527,9 @@
     "Scout Armour": {
         "abbreviation": "SctArm",
         "armour_value": {
-            "artifact": 14,
-            "master_crafted": 12,
-            "standard": 11
+            "artifact": 16,
+            "master_crafted": 14,
+            "standard": 10
         },
         "damage_resistance_mod": {
             "artifact": 0,
@@ -553,23 +586,22 @@
     "Tartaros": {
         "abbreviation": "Tartrs",
         "armour_value": {
-            "artifact": 40,
-            "master_crafted": 36,
-            "standard": 30
+            "artifact": 54,
+            "master_crafted": 48,
+            "standard": 42
         },
         "buyable": false,
         "description": "This pattern is possibly considered the most advanced form of Terminator Armour, providing greater mobility for the wearer compared to the Indomitus with no loss in durability. In the M41 considered to be incredibly rare with wars being fought to secure more suits.",
-        "forgable": false,
         "hp_mod": {
-            "artifact": 15,
-            "master_crafted": 10,
-            "standard": 5
+            "artifact": 20,
+            "master_crafted": 15,
+            "standard": 10
         },
         "maintenance": 3,
         "melee_hands": 2,
         "melee_mod": {
-            "artifact": 25,
-            "master_crafted": 20,
+            "artifact": 20,
+            "master_crafted": 15,
             "standard": 10
         },
         "ranged_hands": 2,
@@ -580,22 +612,32 @@
         },
         "renegade_buy": false,
         "req_exp": 100,
-        "tags": [
-            "terminator"
+        "requires_to_forge": [
+            "terminator_2",
+            "relic_2"
         ],
-        "value": 600
+        "tags": [
+            "terminator",
+            "ancient"
+        ],
+        "value": 600,
+        "damage_resistance_mod": {
+            "artifact": 15,
+            "master_crafted": 10,
+            "standard": 5
+        }
     },
     "Terminator Armour": {
         "abbreviation": "Indmts",
         "armour_value": {
-            "artifact": 40,
-            "master_crafted": 36,
-            "standard": 30
+            "artifact": 52,
+            "master_crafted": 46,
+            "standard": 40
         },
         "damage_resistance_mod": {
-            "artifact": 10,
-            "master_crafted": 5,
-            "standard": 0
+            "artifact": 15,
+            "master_crafted": 10,
+            "standard": 5
         },
         "description": "Terminator Armour is the strongest and most powerful armour designed by humanity, available only to the veterans of the Adeptus Astartes. The Indomitus Pattern is the most widespread and versatile pattern as of M41.",
         "hp_mod": {
@@ -606,15 +648,15 @@
         "maintenance": 1,
         "melee_hands": 2,
         "melee_mod": {
-            "artifact": 20,
-            "master_crafted": 15,
-            "standard": 10
+            "artifact": 15,
+            "master_crafted": 10,
+            "standard": 5
         },
         "ranged_hands": 2,
         "ranged_mod": {
-            "artifact": 0,
-            "master_crafted": -5,
-            "standard": -10
+            "artifact": 10,
+            "master_crafted": 5,
+            "standard": 0
         },
         "renegade_buy": false,
         "req_exp": 100,

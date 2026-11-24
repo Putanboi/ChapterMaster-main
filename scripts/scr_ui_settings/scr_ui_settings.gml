@@ -16,7 +16,7 @@ function setup_ui_chapter_settings() {
         {
             str1: "Raid",
             font: fnt_40k_30b,
-            tooltip: "Can only be used in Raids. Prevents the use of all vehicles aside from Dreadnoughts and Land Speeders. Starts in melee.",
+            tooltip: "Can only be used in Raids. Prevents the use of all vehicles aside from Dreadnoughts, Land Speeders, and gunships. Starts in melee.",
             value: "raid",
             style: "box",
         },

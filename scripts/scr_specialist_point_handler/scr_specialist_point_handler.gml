@@ -95,7 +95,7 @@ function SpecialistPointHandler() constructor {
         var _v_maintenance = [
             {
                 key: "land_raider",
-                label: "Land Raider",
+                label: "Heavy Vehicle",
             },
             {
                 key: "small_vehicles",

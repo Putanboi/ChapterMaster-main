@@ -1367,6 +1367,10 @@ var _vehicle_display = [
     "Whirlwind",
     "Rhino",
     "Land Speeder",
+    "Vindicator",
+    "Stormtalon",
+    "Stormraven",
+    "Fellblade",
 ];
 
 for (var _com = 1; _com <= 10; _com++) {

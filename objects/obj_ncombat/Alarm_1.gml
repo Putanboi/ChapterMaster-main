@@ -226,7 +226,7 @@ try {
         p6 += string_plural_count(_marine_roles[eROLE.DREADNOUGHT], _dread_count, false) + ".";
     }
 
-    if (predators + land_raiders > 3) {
+    if (rhinos + predators + land_raiders + land_speeders + whirlwinds + vindicators + stormtalons + stormravens + fellblades > 3) {
         p6 += "  Forming up the armoured division is ";
 
         if (rhinos > 0) {
@@ -249,7 +249,21 @@ try {
             p6 += string_plural_count("Whirlwind", whirlwinds) + ", ";
         }
 
-        // Other vehicles here?
+        if (vindicators > 0) {
+            p6 += string_plural_count("Vindicator", vindicators) + ", ";
+        }
+
+        if (stormtalons > 0) {
+            p6 += string_plural_count("Stormtalon", stormtalons) + ", ";
+        }
+
+        if (stormravens > 0) {
+            p6 += string_plural_count("Stormraven", stormravens) + ", ";
+        }
+
+        if (fellblades > 0) {
+            p6 += string_plural_count("Fellblade", fellblades) + ", ";
+        }
 
         woo = string_length(p6);
         p6 = string_delete(p6, woo - 1, 2);

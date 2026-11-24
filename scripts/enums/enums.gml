@@ -58,6 +58,10 @@ enum eROLE {
     PREDATOR = 52,
     LANDSPEEDER = 53,
     WHIRLWIND = 54,
+    VINDICATOR = 55,
+    STORMTALON = 56,
+    STORMRAVEN = 57,
+    FELLBLADE = 58,
 }
 enum eMENU {
     DEFAULT = 0,

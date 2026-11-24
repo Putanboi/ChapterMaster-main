@@ -130,6 +130,10 @@ function add_vehicles_to_recovery() {
         "Whirlwind": 4,
         "Rhino": 3,
         "Land Speeder": 3,
+        "Vindicator": 5,
+        "Stormtalon": 3,
+        "Stormraven": 6,
+        "Fellblade": 10,
         "Bike": 1,
     };
 

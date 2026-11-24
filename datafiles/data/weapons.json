@@ -30,9 +30,10 @@
             "standard": 400
         },
         "description": "A heavy rotary autocannon with a devastating fire rate that can be counted in the hundreds per minute. It is incredibly effective against infantry and light armored targets.",
-        "melee_hands": 2.1,
+        "maintenance": 0.1,
+        "melee_hands": 1.5,
         "range": 12,
-        "ranged_hands": 3,
+        "ranged_hands": 2.5,
         "requires_to_forge": [
             "solid_projectile_1",
             "heavy_1"
@@ -80,7 +81,8 @@
             "standard": 450
         },
         "description": "A rapid-firing weapon able to use a wide variety of ammunition, from mass-reactive explosive to solid shells. It has been found to be incredibly effective against large groups of targets and even Traitor Astartes to an extent.",
-        "melee_hands": 0,
+        "maintenance": 0.1,
+        "melee_hands": 1,
         "range": 14,
         "ranged_hands": 2,
         "requires_to_forge": [
@@ -243,7 +245,7 @@
             "standard": 400
         },
         "description": "Created by mounting a chainsword to a power fist, this weapon is easily able to carve through armoured bulkheads.",
-        "melee_hands": 3,
+        "melee_hands": 2.5,
         "range": 1,
         "ranged_hands": 0,
         "requires_to_forge": [
@@ -424,7 +426,7 @@
             "bolt",
             "boarding 3"
         ],
-        "value": 40
+        "value": 85
     },
     "Combiplasma": {
         "abbreviation": "CmbPlsm",
@@ -478,7 +480,7 @@
         "tags": [
             "banner"
         ],
-        "value": 330
+        "value": 30
     },
     "Contemptor CCW": {
         "abbreviation": "ConCCW",
@@ -557,17 +559,18 @@
     "Cthon Autocannon": {
         "abbreviation": "CthAutocnn",
         "ammo": 30,
-        "arp": 1,
+        "arp": 2,
         "attack": {
-            "artifact": 560,
-            "master_crafted": 520,
-            "standard": 480
+            "artifact": 1000,
+            "master_crafted": 800,
+            "standard": 650
         },
         "description": "Originating from the Warmaster's homeworld [allegedly untrue] of Cthonia, this Autocannon pattern was the chosen type of this weapon for Terminator Squads throughout the Great Crusade and subsequent Horus Heresy. While later designs may have outshined it in fire rate or range, this remains the hardest hitting autocannon to date, perhaps with the Kalibrax as a strong competitor.",
-        "melee_hands": 1,
-        "range": 20,
-        "ranged_hands": 2,
-        "spli": 15,
+        "maintenance": 0.1,
+        "melee_hands": 1.5,
+        "range": 15,
+        "ranged_hands": 2.5,
+        "spli": 20,
         "tags": [
             "heavy_ranged",
             "dreadnought"
@@ -578,9 +581,9 @@
         "ammo": 6,
         "arp": 2,
         "attack": {
-            "artifact": 950,
-            "master_crafted": 700,
-            "standard": 600
+            "artifact": 1000,
+            "master_crafted": 900,
+            "standard": 800
         },
         "description": "This power pack mounted weapon is capable of unleashing a hail of either armor-piercing or fragmentation rockets. It's ammunition is limited by what the bearer has carried with them.",
         "melee_hands": 1,
@@ -723,9 +726,9 @@
         "ammo": 0,
         "arp": 3,
         "attack": {
-            "artifact": 925,
-            "master_crafted": 850,
-            "standard": 800
+            "artifact": 650,
+            "master_crafted": 550,
+            "standard": 450
         },
         "description": "A heavy two-handed power axe used to rend armor and tear through multiple infantry at once.",
         "melee_hands": 2.5,
@@ -904,7 +907,7 @@
             "standard": 600
         },
         "description": "A bigger version of the Grav-Gun which utilises the gravitic reaction principle most commonly seen powering grav-vehicles such as the Land Speeder.",
-        "maintenance": 0.8,
+        "maintenance": 0.15,
         "melee_hands": 1,
         "range": 6,
         "ranged_hands": 2,
@@ -929,7 +932,7 @@
             "standard": 400
         },
         "description": "A medium-sized weapon which utilises the gravitic reaction principle most commonly seen powering grav-vehicles such as the Land Speeder.",
-        "maintenance": 0.5,
+        "maintenance": 0.1,
         "melee_hands": 1,
         "range": 5,
         "ranged_hands": 2,
@@ -1018,8 +1021,8 @@
         "ammo": 20,
         "arp": 2,
         "attack": {
-            "artifact": 750,
-            "master_crafted": 550,
+            "artifact": 600,
+            "master_crafted": 520,
             "standard": 450
         },
         "description": "Heavy Bolters are mounted in sponsons. They are known for high rates of fire and effectiveness against infantry and light vehicles.",
@@ -1048,6 +1051,7 @@
             "standard": 800
         },
         "description": "The Conversion Beam Projector is a heavy energy weapon that harnesses advanced technology to project a concentrated beam of destructive energy. Armor detonates as the matter that comproises it is transformed into pure energy. This is the heavy version for mounting in vehicles.",
+        "maintenance": 0.35,
         "melee_hands": 0,
         "range": 20,
         "ranged_hands": 0,
@@ -1063,13 +1067,14 @@
     "Heavy Conversion Beamer": {
         "abbreviation": "HvyCnvBm",
         "ammo": 1,
-        "arp": 1,
+        "arp": 4,
         "attack": {
             "artifact": 600,
             "master_crafted": 550,
             "standard": 500
         },
         "description": "An ancient relic of the Dark Age of Technology, the Heavy Conversion Beamer is a marvel of destructive science rarely entrusted to Imperial commanders. This esoteric weapon channels vast reserves of energy into a focused beam of coruscating light, tearing matter apart at the molecular level and converting it into raw energy in a cataclysmic chain reaction. The weapon’s lethality grows with distance — the further its target, the more apocalyptic the discharge. To stand at the far end of a Heavy Conversion Beamer’s wrath is to be annihilated in a searing blaze that leaves nothing but scorched ruin in its wake. Few battlefields have witnessed its fury and remained unchanged, for the weapon is as much a terror to its enemies as a reminder of the Imperium’s dwindling grasp on its most potent technologies.",
+        "maintenance": 0.25,
         "melee_hands": 0,
         "range": 20,
         "ranged_hands": 1,
@@ -1224,7 +1229,7 @@
     },
     "Hurricane Bolter Sponsons": {
         "abbreviation": "HrcBltrs",
-        "ammo": 10,
+        "ammo": 15,
         "arp": 1,
         "attack": {
             "artifact": 800,
@@ -1246,7 +1251,7 @@
             "vehicle",
             "sponson"
         ],
-        "value": 70
+        "value": 160
     },
     "Incinerator": {
         "abbreviation": "Incnrtr",
@@ -1307,6 +1312,7 @@
             "standard": 250
         },
         "description": "The Deathwatch mag-clamp rare suspensor discs onto their infernus heavy bolters that reduce the weapon’s effective weight considerably. Such weapons are further bolstered by underslung heavy flamers that can incinerate those enemies that make it through the hail of explosive bolts.",
+        "maintenance": 0.03,
         "melee_hands": 1,
         "range": 14,
         "ranged_hands": 2,
@@ -1438,21 +1444,21 @@
     },
     "Kheres Assault Cannon": {
         "abbreviation": "KhrAssCnn",
-        "ammo": 5,
+        "ammo": 8,
         "arp": 2,
         "attack": {
-            "artifact": 480,
-            "master_crafted": 460,
-            "standard": 440
+            "artifact": 900,
+            "master_crafted": 750,
+            "standard": 600
         },
         "description": "Forged in the forges of Mars and carried into battle by the mightiest of the Emperor's warriors, the Kheres Assault Cannon is a weapon of devastating reputation. Its rotary barrels roar with unceasing fury, unleashing a deluge of mass-reactive shells that tear through flesh, ceramite, and adamantium alike.",
-        "melee_hands": 2.1,
-        "range": 14,
+        "maintenance": 0.2,
+        "melee_hands": 2,
+        "range": 16,
         "ranged_hands": 3,
-        "spli": 20,
+        "spli": 30,
         "tags": [
             "heavy_ranged",
-            "terminator_only",
             "dreadnought",
             "ancient"
         ]
@@ -1636,10 +1642,11 @@
             "standard": 800
         },
         "description": "Though bearing longer range than the Meltagun, this weapon's great size usually restricts it to vehicles. In this case it is mounted to the turret on a vehicle.",
+        "maintenance": 0.15,
         "melee_hands": 0,
-        "range": 4.1,
+        "range": 4.5,
         "ranged_hands": 0,
-        "spli": 20,
+        "spli": 16,
         "tags": [
             "vehicle",
             "heavy_ranged",
@@ -1650,17 +1657,17 @@
     "Mars Heavy Bolter": {
         "abbreviation": "MarsHvyBltr",
         "ammo": 12,
-        "arp": 1,
+        "arp": 2,
         "attack": {
             "artifact": 460,
-            "master_crafted": 430,
-            "standard": 400
+            "master_crafted": 390,
+            "standard": 340
         },
         "description": "This is the prototype that turned into the staple of all Heavy Bolter designs. Introduced in early Great Crusade, it was one of the very first heavy support weapons churned out by the forges of Mechanicum.",
         "melee_hands": 1,
         "range": 17,
         "ranged_hands": 2,
-        "spli": 9,
+        "spli": 10,
         "tags": [
             "heavy_ranged",
             "bolt"
@@ -1669,11 +1676,11 @@
     "Mars Plasma Cannon": {
         "abbreviation": "MarsPlsmCnn",
         "ammo": 18,
-        "arp": 1,
+        "arp": 3,
         "attack": {
-            "artifact": 750,
+            "artifact": 825,
             "master_crafted": 700,
-            "standard": 650
+            "standard": 600
         },
         "description": "An ancient Plasma Cannon variant born in the bowels of Mother Mars. Once a staple of heavy weapons squads in the time of Legiones Astartes, now a revered relic with power beyond compare with any modern weapons, even those made in the forges of Mars and Ryza in this dark age. Sharing some design and components with Ryzan patterns, it features the same purple glow that makes them so easily distinguishable.",
         "melee_hands": 1,
@@ -1689,7 +1696,7 @@
     "Meltagun": {
         "abbreviation": "Mltgn",
         "ammo": 6,
-        "arp": 3,
+        "arp": 4,
         "attack": {
             "artifact": 550,
             "master_crafted": 425,
@@ -1702,7 +1709,7 @@
         "requires_to_forge": [
             "melta_1"
         ],
-        "spli": 6,
+        "spli": 4,
         "tags": [
             "melta",
             "boarding 3"
@@ -1714,9 +1721,9 @@
         "ammo": 6,
         "arp": 2,
         "attack": {
-            "artifact": 425,
-            "master_crafted": 350,
-            "standard": 300
+            "artifact": 500,
+            "master_crafted": 450,
+            "standard": 400
         },
         "description": "This shoulder fired weapon is capable of firing either armor-piercing or fragmentation rockets. It's ammunition is limited by what the bearer has carried with them.",
         "melee_hands": 1,
@@ -1733,7 +1740,7 @@
     "Multi-Melta": {
         "abbreviation": "MltMelt",
         "ammo": 8,
-        "arp": 3,
+        "arp": 4,
         "attack": {
             "artifact": 700,
             "master_crafted": 600,
@@ -1747,7 +1754,7 @@
             "melta_1",
             "heavy_1"
         ],
-        "spli": 10,
+        "spli": 6,
         "tags": [
             "melta",
             "heavy_ranged",
@@ -1803,7 +1810,7 @@
     "Phaestos Flamer": {
         "abbreviation": "PhFlmr",
         "ammo": 6,
-        "arp": -1,
+        "arp": 2,
         "attack": {
             "artifact": 610,
             "master_crafted": 585,
@@ -1820,16 +1827,17 @@
     },
     "Phobos Bolt Pistol": {
         "abbreviation": "PhBltPis",
-        "ammo": 20,
-        "arp": 0,
+        "ammo": 12,
+        "arp": 2,
         "attack": {
-            "artifact": 48,
-            "master_crafted": 43,
-            "standard": 38
+            "artifact": 230,
+            "master_crafted": 210,
+            "standard": 180
         },
-        "description": "The shortened version of the Phobos Bolgun, this pistol like its brother features a .70 bolt and less bulk than its successors. Despite its most venerable origin it features better quality basic components than its modern counterparts but lacks anything more advanced than its simple firing mechanism and basic optics.",
+        "description": "The shortened version of the Phobos Bolgun, this pistol like its brother features a .70 bolt and is bulkier than its successors. Despite its most venerable origin it features better quality basic components than its modern counterparts but lacks anything more advanced than its simple firing mechanism and basic optics.",
+        "maintenance": 0.05,
         "melee_hands": 0,
-        "range": 3.5,
+        "range": 5,
         "ranged_hands": 1,
         "spli": 2,
         "tags": [
@@ -1839,18 +1847,19 @@
     },
     "Phobos Bolter": {
         "abbreviation": "PhBltr",
-        "ammo": 20,
-        "arp": 0,
+        "ammo": 10,
+        "arp": 2,
         "attack": {
-            "artifact": 85,
-            "master_crafted": 80,
-            "standard": 75
+            "artifact": 220,
+            "master_crafted": 190,
+            "standard": 165
         },
-        "description": "Created at the conception of the Imperium, this very first bolter pattern features a .70 caliber bolt as opposed to the 41st millennium's standard .75. Its form is far less bulky than the Godwyn, most prevalent in the modern Astartes armouries. Simpler in design in theory but required higher-tech components than what is currently available, so when the Heresy ended and the weaponry was streamlined for less logistical effort, the older patterns, such as the venerable Phobos, were phased out.",
+        "description": "Created at the conception of the Imperium, this very first bolter pattern features a .70 caliber bolt as opposed to the 41st millennium's standard .75. Its form is bulkier than the Godwyn, the most prevalent in the modern Astartes armouries. Simpler in design in theory but required higher-tech components than what is currently available, so when the Heresy ended and the weaponry was streamlined for less logistical effort, the older patterns, such as the venerable Phobos, were phased out.",
+        "maintenance": 0.025,
         "melee_hands": 1,
         "range": 13,
         "ranged_hands": 2,
-        "spli": 3,
+        "spli": 4,
         "tags": [
             "bolt"
         ]
@@ -1911,8 +1920,9 @@
             "standard": 800
         },
         "description": "A heavy variant of the plasma gun, its power output is significantly higher and its damage capability shows. However, it is mounted in a tank turret.",
-        "melee_hands": 1,
+        "melee_hands": 0,
         "range": 14,
+        "ranged_hands": 0,
         "spli": 12,
         "tags": [
             "plasma",
@@ -2074,7 +2084,7 @@
     "Power Scythe": {
         "abbreviation": "PwrSct",
         "ammo": 0,
-        "arp": 1,
+        "arp": 2,
         "attack": {
             "artifact": 350,
             "master_crafted": 300,
@@ -2164,15 +2174,16 @@
     "Primus Melta Gun": {
         "abbreviation": "PrimMltGn",
         "ammo": 6,
-        "arp": 1,
+        "arp": 4,
         "attack": {
             "artifact": 610,
             "master_crafted": 585,
             "standard": 560
         },
         "description": "The Primus MK II Meltagun's origins have been lost to history, but the knowledge of its power and their bearers who served in the Legiones Astartes remains. Some theories have been made to its Ryzan origins due to the curvature of the body, but the famous Forge World denies those claims.",
+        "maintenance": 0.05,
         "melee_hands": 1,
-        "range": 2.5,
+        "range": 2.8,
         "ranged_hands": 2,
         "spli": 2,
         "tags": [
@@ -2183,18 +2194,19 @@
     },
     "Proteus Multi-Melta": {
         "abbreviation": "ProtMltMelt",
-        "ammo": 6,
-        "arp": 1,
+        "ammo": 8,
+        "arp": 4,
         "attack": {
-            "artifact": 1200,
-            "master_crafted": 1100,
-            "standard": 1000
+            "artifact": 850,
+            "master_crafted": 720,
+            "standard": 620
         },
         "description": "This Multi-Melta design originates, like many others used by Legiones Astartes, in the Dark Age of Technology. Deadlier than the current designs fielded by the Space Marine Chapters, it is a relic of both of the zenith of mankind's science and the last moments of the Emperor's true vision.",
+        "maintenance": 0.1,
         "melee_hands": 1,
-        "range": 4.5,
+        "range": 5,
         "ranged_hands": 2,
-        "spli": 2,
+        "spli": 3,
         "tags": [
             "heavy_ranged",
             "melta",
@@ -2204,11 +2216,11 @@
     },
     "Quad Linked Heavy Bolter Sponsons": {
         "abbreviation": "QdHvyBltrs",
-        "ammo": 15,
+        "ammo": 20,
         "arp": 2,
         "attack": {
             "artifact": 1100,
-            "master_crafted": 900,
+            "master_crafted": 920,
             "standard": 800
         },
         "description": "Quad-linked Heavy Bolters are a significantly upgraded version of the standard Heavy Bolter mount; already punishing in a single mount, this quad mount is devastating against a variety of targets.",
@@ -2219,14 +2231,14 @@
             "combi_1",
             "vehicle_armaments_1"
         ],
-        "spli": 50,
+        "spli": 40,
         "tags": [
             "bolt",
             "heavy_ranged",
             "vehicle",
             "sponson"
         ],
-        "value": 60
+        "value": 160
     },
     "Ranger Long Rifle": {
         "abbreviation": "RangeLoRife",
@@ -2296,13 +2308,14 @@
     "Ryza Lascannon": {
         "abbreviation": "RyzLascnn",
         "ammo": 10,
-        "arp": 1,
+        "arp": 4,
         "attack": {
-            "artifact": 850,
-            "master_crafted": 800,
-            "standard": 750
+            "artifact": 950,
+            "master_crafted": 680,
+            "standard": 540
         },
         "description": "The Forge World of Ryza is known not only for its mastery of Plasma weaponry, but also for its genius in Las weapon designs. This revered Ryzan Lascannon pattern can be dated to the Great Crusade, and as such it is the pinnacle of its kind as the Imperium was then. A common sight across the Legiones Astartes heavy support squads as well as Solar Auxilia, any Chapter blessed with one should count themselves lucky.",
+        "maintenance": 0.05,
         "melee_hands": 1,
         "range": 24,
         "ranged_hands": 2,
@@ -2316,13 +2329,14 @@
     "Ryza Plasma Gun": {
         "abbreviation": "RyzPlsmGn",
         "ammo": 18,
-        "arp": 1,
+        "arp": 3,
         "attack": {
-            "artifact": 375,
-            "master_crafted": 350,
+            "artifact": 475,
+            "master_crafted": 375,
             "standard": 325
         },
         "description": "One of many Plasma weapon patterns that came from the famed Forge World of Ryza. With its characteristic purple glow, alongside slight curvatures of the design, the mark of its forgeworld is impossible to miss. Featuring greater range and accuracy as well as pure stopping power, this is a weapon that even Terminators should fear to face.",
+        "maintenance": 0.1,
         "melee_hands": 1,
         "range": 14,
         "ranged_hands": 2,
@@ -2335,15 +2349,16 @@
     "Ryza Plasma Pistol": {
         "abbreviation": "RyzPlsmPis",
         "ammo": 6,
-        "arp": 1,
+        "arp": 3,
         "attack": {
-            "artifact": 175,
-            "master_crafted": 160,
-            "standard": 145
+            "artifact": 350,
+            "master_crafted": 300,
+            "standard": 250
         },
         "description": "The smaller brother of the Ryzan Plasma Gun, it shares its characteristics as well as sleek design and purple glow. Once a regular weapon for Sergeants and some Moritats in the Legiones Astartes, with even some Consuls or Centurions favouring them over Volkites or Disintegrators, the humble Ryzan Plasma Pistol has earned its place as a vaunted relic of any armoury lucky enough to have it.",
+        "maintenance": 0.03,
         "melee_hands": 0,
-        "range": 4,
+        "range": 5.5,
         "ranged_hands": 1,
         "spli": 3,
         "tags": [
@@ -2463,7 +2478,7 @@
     "Stalker Pattern Bolter": {
         "abbreviation": "StlkBltr",
         "ammo": 20,
-        "arp": 1,
+        "arp": 2,
         "attack": {
             "artifact": 380,
             "master_crafted": 250,
@@ -2564,17 +2579,17 @@
     "Tigris Combi Bolter": {
         "abbreviation": "TigComBltr",
         "ammo": 14,
-        "arp": 0,
+        "arp": 1,
         "attack": {
-            "artifact": 140,
-            "master_crafted": 120,
-            "standard": 100
+            "artifact": 350,
+            "master_crafted": 300,
+            "standard": 260
         },
         "description": "During the Great Crusade, there came a need for a hand-held weapon of high rate of fire and respectable firepower that's easy to manufacture. Some Techpriest, or perhaps a Techmarine, put two bolters together and thus the Combi-Bolter was born. Phased out by the Storm Bolter, it is nevertheless a respectable weapon and a relic of more civilised times.",
-        "melee_hands": 1.1,
-        "range": 19,
-        "ranged_hands": 1.1,
-        "spli": 11,
+        "melee_hands": 1,
+        "range": 12,
+        "ranged_hands": 2,
+        "spli": 8,
         "tags": [
             "bolt"
         ]
@@ -2648,8 +2663,8 @@
         "ammo": 30,
         "arp": 1,
         "attack": {
-            "artifact": 450,
-            "master_crafted": 350,
+            "artifact": 400,
+            "master_crafted": 330,
             "standard": 275
         },
         "description": "A Twin-linked Bolter consists of two Bolter weapons mounted side by side, typically on a vehicle or a dedicated weapons platform.",
@@ -2665,16 +2680,16 @@
             "bolt",
             "vehicle"
         ],
-        "value": 8
+        "value": 20
     },
     "Twin Linked Heavy Bolter": {
         "abbreviation": "TwnHvyBltr",
         "ammo": 20,
         "arp": 2,
         "attack": {
-            "artifact": 650,
-            "master_crafted": 500,
-            "standard": 450
+            "artifact": 660,
+            "master_crafted": 570,
+            "standard": 500
         },
         "description": "Twin-linked Heavy Bolters are an upgraded version of the standard Heavy Bolter weapon, which is known for its high rate of fire and effectiveness against infantry and light vehicles.",
         "melee_hands": 0,
@@ -2684,23 +2699,23 @@
             "vehicle_armaments_1",
             "combi_1"
         ],
-        "spli": 28,
+        "spli": 20,
         "tags": [
             "bolt",
             "heavy_ranged",
             "vehicle",
             "dreadnought"
         ],
-        "value": 110
+        "value": 80
     },
     "Twin Linked Heavy Bolter Mount": {
         "abbreviation": "TwnHvyBltr",
         "ammo": 20,
         "arp": 2,
         "attack": {
-            "artifact": 700,
-            "master_crafted": 550,
-            "standard": 450
+            "artifact": 660,
+            "master_crafted": 570,
+            "standard": 500
         },
         "description": "The Twin-linked Heavy Bolters are an upgraded version of the standard Heavy Bolter weapon. They are mounted onto vehicles to create effective fire support platforms.",
         "melee_hands": 0,
@@ -2710,13 +2725,13 @@
             "combi_1",
             "vehicle_armaments_1"
         ],
-        "spli": 21,
+        "spli": 20,
         "tags": [
             "vehicle",
             "heavy_ranged",
             "bolt"
         ],
-        "value": 28
+        "value": 80
     },
     "Twin Linked Heavy Flamer Sponsons": {
         "abbreviation": "TwnHvyFlmrs",
@@ -2794,7 +2809,7 @@
     },
     "Twin Linked Lascannon Sponsons": {
         "abbreviation": "TwnLascnns",
-        "ammo": 5,
+        "ammo": 8,
         "arp": 4,
         "attack": {
             "artifact": 1200,
@@ -2823,7 +2838,7 @@
     },
     "Twin Linked Lascannon Turret": {
         "abbreviation": "TwnLscnn",
-        "ammo": 5,
+        "ammo": 8,
         "arp": 4,
         "attack": {
             "artifact": 1300,
@@ -2837,7 +2852,7 @@
             "combi_1",
             "vehicle_armaments_1"
         ],
-        "spli": 1,
+        "spli": 2,
         "tags": [
             "las",
             "energy",
@@ -2853,12 +2868,12 @@
         "ammo": 8,
         "arp": 4,
         "attack": {
-            "artifact": 1650,
-            "master_crafted": 1400,
-            "standard": 1200
+            "artifact": 1600,
+            "master_crafted": 1300,
+            "standard": 1100
         },
         "description": "Though bearing longer range than the Meltagun, this weapon's great size usually restricts it to vehicles. In this case it is mounted to the sponsons on a vehicle.",
-        "maintenance": 0.05,
+        "maintenance": 0.1,
         "melee_hands": 0,
         "range": 4.1,
         "ranged_hands": 0,
@@ -2867,7 +2882,7 @@
             "vehicle_armaments_1",
             "combi_1"
         ],
-        "spli": 20,
+        "spli": 10,
         "tags": [
             "vehicle",
             "heavy_ranged",
@@ -2901,17 +2916,17 @@
     "Twin-linked Volkite Culverins": {
         "abbreviation": "T-LVolkCulv",
         "ammo": 10,
-        "arp": 0,
+        "arp": 3,
         "attack": {
-            "artifact": 290,
-            "master_crafted": 270,
-            "standard": 250
+            "artifact": 1200,
+            "master_crafted": 1050,
+            "standard": 850
         },
         "description": "Ancient volkite type weaponry usually mounted on vehicles. It features two volkite culverins and is meant for long forgotten contemptor pattern dreadnaught.",
         "melee_hands": 0,
-        "range": 3,
-        "ranged_hands": 1,
-        "spli": 4,
+        "range": 18,
+        "ranged_hands": 0,
+        "spli": 20,
         "tags": [
             "volkite",
             "energy",
@@ -2941,17 +2956,17 @@
     "Volkite Caliver": {
         "abbreviation": "VolkCal",
         "ammo": 6,
-        "arp": 0,
+        "arp": 1,
         "attack": {
-            "artifact": 590,
-            "master_crafted": 570,
-            "standard": 550
+            "artifact": 475,
+            "master_crafted": 450,
+            "standard": 425
         },
         "description": "Featuring grater range, more precise fire and more stopping fire than the Charger, this is the rifle of the Volkite family, whereas its smaller brother is the assault rifle. A weapon most prominent in Tactical squads of the Great Crusade Legions, its potency is spoken of even those many thousands of years past their height.",
         "melee_hands": 1,
         "range": 16,
         "ranged_hands": 2,
-        "spli": 10,
+        "spli": 8,
         "tags": [
             "volkite",
             "energy"
@@ -2960,17 +2975,17 @@
     "Volkite Charger": {
         "abbreviation": "VolkCharg",
         "ammo": 10,
-        "arp": 0,
+        "arp": 1,
         "attack": {
-            "artifact": 440,
-            "master_crafted": 420,
-            "standard": 400
+            "artifact": 375,
+            "master_crafted": 350,
+            "standard": 325
         },
         "description": "One of the deadliest of the mainstay weapons in the Imperial arsenal during the Great Crusade. The humble Charger is a thermal ray weapon that deflagrates organic matter, combusting the target in extreme cases. Some variants even arc over multiple targets.",
         "melee_hands": 1,
         "range": 10,
         "ranged_hands": 2,
-        "spli": 6,
+        "spli": 10,
         "tags": [
             "volkite",
             "energy"
@@ -2979,17 +2994,17 @@
     "Volkite Culverin": {
         "abbreviation": "VolkCul",
         "ammo": 4,
-        "arp": 0,
+        "arp": 2,
         "attack": {
-            "artifact": 740,
-            "master_crafted": 720,
-            "standard": 700
+            "artifact": 650,
+            "master_crafted": 600,
+            "standard": 550
         },
         "description": "The only man-portable heavy support Volkite, the Culverin has been a dreaded presence on the battlefields of the 31st millennium, where it would rend Contemptors apart and combust Marines by the dozen. Featuring the greatest range out of the family amongst the other heavier variants, its beam potency is outmatched by all heavier Volkites.",
         "melee_hands": 1,
         "range": 22,
         "ranged_hands": 2,
-        "spli": 12,
+        "spli": 14,
         "tags": [
             "heavy_ranged",
             "volkite",
@@ -3001,15 +3016,15 @@
         "ammo": 25,
         "arp": 3,
         "attack": {
-            "artifact": 750,
-            "master_crafted": 600,
-            "standard": 480
+            "artifact": 800,
+            "master_crafted": 750,
+            "standard": 700
         },
         "description": "An advanced thermal weapon from a bygone era, Volkite Culverins are able to ignite entire formations of enemy forces. In this case it is mounted to the sponsons on a vehicle.",
         "melee_hands": 0,
         "range": 18,
         "ranged_hands": 0,
-        "spli": 6,
+        "spli": 20,
         "tags": [
             "vehicle",
             "heavy_ranged",
@@ -3023,7 +3038,7 @@
         "ammo": 25,
         "arp": 3,
         "attack": {
-            "artifact": 1400,
+            "artifact": 1350,
             "master_crafted": 1150,
             "standard": 1000
         },
@@ -3043,11 +3058,11 @@
     "Volkite Serpenta": {
         "abbreviation": "VolkSerp",
         "ammo": 10,
-        "arp": 0,
+        "arp": 1,
         "attack": {
-            "artifact": 290,
-            "master_crafted": 270,
-            "standard": 250
+            "artifact": 275,
+            "master_crafted": 250,
+            "standard": 225
         },
         "description": "The pistol variant of the long-lost Volkite weapon type, the Serpenta was a mainstay of Moritats and often wielded by Centurions of the Legiones Astartes. Now a symbol of status to match its fearsome potency, a sighting of this ancient weapon would send many foes running.",
         "melee_hands": 0,
@@ -3112,9 +3127,12 @@
         "maintenance": 0.1,
         "melee_hands": 0,
         "range": 4.1,
-        "ranged_hands": 1,
+        "ranged_hands": 0,
         "requires_to_forge": [
             "combi_1"
+        ],
+        "second_profiles": [
+            "Integrated-Bolter"
         ],
         "spli": 8,
         "tags": [
@@ -3127,11 +3145,11 @@
     "Xenophase Blade": {
         "abbreviation": "XenoPhs",
         "ammo": 0,
-        "arp": 1,
+        "arp": 3,
         "attack": {
-            "artifact": 250,
-            "master_crafted": 210,
-            "standard": 190
+            "artifact": 400,
+            "master_crafted": 330,
+            "standard": 280
         },
         "description": "A Xenophase Blade is a potent, Power Sword-like melee weapon derived from xenos technology used by select warriors of the Deathwatch Chapter who have earned by their deeds and time of service in the Long Vigil the special trust of their watch fortress' watch commander.",
         "melee_hands": 1.1,
@@ -3146,5 +3164,163 @@
             "sword",
             "xenos"
         ]
+    },
+    "Demolisher Cannon": {
+        "abbreviation": "DemCnn",
+        "ammo": 3,
+        "arp": 4,
+        "attack": {
+            "artifact": 700,
+            "master_crafted": 600,
+            "standard": 500
+        },
+        "description": "A short-range siege cannon firing heavy shells designed to breach fortifications and destroy armoured targets.",
+        "melee_hands": 0,
+        "range": 2,
+        "ranged_hands": 0,
+        "requires_to_forge": [
+            "heavy_1",
+            "vehicle_armaments_1"
+        ],
+        "spli": 8,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "turret",
+            "explosive"
+        ],
+        "value": 100
+    },
+    "Fellblade Accelerator Cannon": {
+        "abbreviation": "FellAcc",
+        "ammo": 6,
+        "arp": 5,
+        "attack": {
+            "artifact": 1600,
+            "master_crafted": 1400,
+            "standard": 1200
+        },
+        "description": "A twin-linked accelerator cannon that launches high-velocity shells from the Fellblade's turret.",
+        "melee_hands": 0,
+        "range": 24,
+        "ranged_hands": 0,
+        "requires_to_forge": [
+            "vehicle_forging_2",
+            "vehicle_armaments_1"
+        ],
+        "spli": 16,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "turret",
+            "explosive",
+            "ancient"
+        ],
+        "value": 200
+    },
+    "Quad Linked Lascannon Sponsons": {
+        "abbreviation": "QdLascnns",
+        "ammo": 5,
+        "arp": 5,
+        "attack": {
+            "artifact": 1600,
+            "master_crafted": 1400,
+            "standard": 1200
+        },
+        "description": "Four linked lascannons mounted in a Fellblade's side sponsons for sustained anti-armour fire.",
+        "melee_hands": 0,
+        "range": 24,
+        "ranged_hands": 0,
+        "requires_to_forge": [
+            "vehicle_forging_2",
+            "vehicle_armaments_1",
+            "laser_1"
+        ],
+        "spli": 8,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "sponson",
+            "las",
+            "energy",
+            "twin_linked"
+        ],
+        "value": 180
+    },
+    "Skyhammer Missile Launcher": {
+        "abbreviation": "SkyHmr",
+        "ammo": 6,
+        "arp": 3,
+        "attack": {
+            "artifact": 1000,
+            "master_crafted": 850,
+            "standard": 700
+        },
+        "description": "A gunship-mounted launcher that fires guided missiles at aircraft and armoured targets.",
+        "melee_hands": 0,
+        "range": 24,
+        "ranged_hands": 0,
+        "requires_to_forge": [
+            "heavy_1",
+            "vehicle_armaments_1"
+        ],
+        "spli": 8,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "missile",
+            "pintle"
+        ],
+        "value": 70
+    },
+    "Stormstrike Missile Launcher": {
+        "abbreviation": "StrmStrk",
+        "ammo": 2,
+        "arp": 4,
+        "attack": {
+            "artifact": 1200,
+            "master_crafted": 1000,
+            "standard": 800
+        },
+        "description": "A heavy guided missile system fitted to an assault gunship for engaging armoured targets.",
+        "melee_hands": 0,
+        "range": 30,
+        "ranged_hands": 0,
+        "requires_to_forge": [
+            "vehicle_forging_2",
+            "vehicle_armaments_1"
+        ],
+        "spli": 4,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "missile"
+        ],
+        "value": 100
+    },
+    "Typhoon Missile Launcher": {
+        "abbreviation": "TyphMssl",
+        "ammo": 6,
+        "arp": 3,
+        "attack": {
+            "artifact": 1000,
+            "master_crafted": 850,
+            "standard": 700
+        },
+        "description": "A multi-purpose missile launcher that gives a fast gunship sustained anti-infantry and anti-armour fire.",
+        "melee_hands": 0,
+        "range": 24,
+        "ranged_hands": 0,
+        "requires_to_forge": [
+            "heavy_1",
+            "vehicle_armaments_1"
+        ],
+        "spli": 10,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "missile"
+        ],
+        "value": 90
     }
 }

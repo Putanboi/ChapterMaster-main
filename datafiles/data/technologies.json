@@ -26,6 +26,14 @@
         ],
         "value": 300
     },
+    "dreadnought_2": {
+        "description": "Advanced sarcophagus and chassis fabrication unlocks the rare Contemptor pattern.",
+        "display_name": "Advanced Sarcophagus Assembly",
+        "requires_to_forge": [
+            "dreadnought_1"
+        ],
+        "value": 300
+    },
     "flame_1": {
         "description": "The safe handling of volatile Promethium fuel requires pressurized fuel-lines and triple-redundant chemical igniters. This expansion enables the manufacturing of flame-based weaponry and pressurized fuel canisters.",
         "display_name": "Promethium Tank Brazing",
@@ -95,6 +103,14 @@
         ],
         "value": 300
     },
+    "terminator_2": {
+        "description": "Expanded production techniques unlock the rare Cataphractii and Tartaros patterns.",
+        "display_name": "Advanced Tactical Dreadnought Armour",
+        "requires_to_forge": [
+            "terminator_1"
+        ],
+        "value": 300
+    },
     "vehicle_armaments_1": {
         "description": "Adapting infantry-grade armaments for hull-mounting necessitates the manufacture of reinforced recoil-dampening cradles and high-capacity automated ammunition feeds. Enables the assembly of pintle, sponson, and turret-mounted weapon systems for the Chapter's vehicle pool.",
         "display_name": "Vehicle Ordnance Integration",
@@ -107,6 +123,14 @@
         "display_name": "Heavy Vehicle Bays",
         "requires_to_forge": [
             "armour_2"
+        ],
+        "value": 300
+    },
+    "vehicle_forging_2": {
+        "description": "Super-heavy fabrication capacity supports the Chapter's largest armoured vehicles and assault gunships.",
+        "display_name": "Super-heavy Vehicle Bays",
+        "requires_to_forge": [
+            "vehicle_forging_1"
         ],
         "value": 300
     }

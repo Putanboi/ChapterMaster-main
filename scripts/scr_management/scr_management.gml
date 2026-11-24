@@ -99,14 +99,18 @@ function scr_management(argument0) {
 
             pane.line = array_join(pane.line, _company_group.create_plural_strings_array());
 
-            var num = array_create(5, 0);
             var nam = [
                 "Land Raider",
                 "Predator",
                 "Rhino",
                 "Land Speeder",
                 "Whirlwind",
+                "Vindicator",
+                "Stormtalon",
+                "Stormraven",
+                "Fellblade",
             ];
+            var num = array_create(array_length(nam), 0);
             // Vehicles
             for (var i = 0; i < array_length(obj_ini.veh_role[company]); i++) {
                 for (var s = 0; s < array_length(nam); s++) {
@@ -116,7 +120,7 @@ function scr_management(argument0) {
                 }
             }
 
-            for (var d = 0; d < 5; d++) {
+            for (var d = 0; d < array_length(nam); d++) {
                 if (num[d] > 0) {
                     if (d == 1) {
                         array_push(pane.line, {str1: nam[d], bold: true, italic: false});

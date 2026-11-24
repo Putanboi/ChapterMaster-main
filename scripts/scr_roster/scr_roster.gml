@@ -312,7 +312,7 @@ function Roster() constructor {
                 }
             }
 
-            var _raid_allowable = ["Land Speeder"];
+            var _raid_allowable = ["Land Speeder", "Stormtalon", "Stormraven"];
             for (var i = 0; i < array_length(obj_ini.veh_race[co]); i++) {
                 var _allow = false;
                 if (obj_ini.veh_race[co][i] == 0) {
@@ -699,6 +699,22 @@ function add_vehicle_to_battle(company, veh_index, is_local) {
             col = obj_controller.bat_whirlwind_column;
             new_combat.whirlwinds++;
             break;
+        case "Vindicator":
+            col = obj_controller.bat_predator_column;
+            new_combat.vindicators++;
+            break;
+        case "Stormtalon":
+            col = obj_controller.bat_landspeeder_column;
+            new_combat.stormtalons++;
+            break;
+        case "Stormraven":
+            col = obj_controller.bat_landspeeder_column;
+            new_combat.stormravens++;
+            break;
+        case "Fellblade":
+            col = obj_controller.bat_landraider_column;
+            new_combat.fellblades++;
+            break;
     }
 
     /// @type {Asset.GMObject.obj_pnunit}
@@ -730,6 +746,22 @@ function add_vehicle_to_battle(company, veh_index, is_local) {
         targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 4;
         targ.veh_hp_multiplier[targ.veh] = 4;
         targ.veh_ac[targ.veh] = 40;
+    } else if (obj_ini.veh_role[company][v] == "Vindicator") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 3;
+        targ.veh_hp_multiplier[targ.veh] = 3;
+        targ.veh_ac[targ.veh] = 40;
+    } else if (obj_ini.veh_role[company][v] == "Stormtalon") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 2.5;
+        targ.veh_hp_multiplier[targ.veh] = 2.5;
+        targ.veh_ac[targ.veh] = 30;
+    } else if (obj_ini.veh_role[company][v] == "Stormraven") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 4;
+        targ.veh_hp_multiplier[targ.veh] = 4;
+        targ.veh_ac[targ.veh] = 40;
+    } else if (obj_ini.veh_role[company][v] == "Fellblade") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 6;
+        targ.veh_hp_multiplier[targ.veh] = 6;
+        targ.veh_ac[targ.veh] = 50;
     }
 
     // STC Bonuses

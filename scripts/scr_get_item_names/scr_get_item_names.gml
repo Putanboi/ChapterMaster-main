@@ -635,6 +635,60 @@ function get_slot_name(_role, _slot) {
                 default:
                     return "Unknown";
             }
+        case eROLE.VINDICATOR:
+            switch (_slot) {
+                case 0:
+                    return "Demolisher Cannon";
+                case 1:
+                    return "Hunter-killer Missile";
+                case 2:
+                    return "Pintle";
+                case 3:
+                    return "Upgrade";
+                case 4:
+                    return "Accessory";
+                default:
+                    return "Unknown";
+            }
+        case eROLE.STORMTALON:
+            switch (_slot) {
+                case 0:
+                    return "Primary Weapon";
+                case 1:
+                    return "Missile Launcher";
+                default:
+                    return "Unknown";
+            }
+        case eROLE.STORMRAVEN:
+            switch (_slot) {
+                case 0:
+                    return "Primary Weapon";
+                case 1:
+                    return "Secondary Weapon";
+                case 2:
+                    return "Missile Launcher";
+                case 3:
+                    return "Upgrade";
+                case 4:
+                    return "Accessory";
+                default:
+                    return "Unknown";
+            }
+        case eROLE.FELLBLADE:
+            switch (_slot) {
+                case 0:
+                    return "Turret";
+                case 1:
+                    return "Sponsons";
+                case 2:
+                    return "Hull Weapon";
+                case 3:
+                    return "Upgrade";
+                case 4:
+                    return "Accessory";
+                default:
+                    return "Unknown";
+            }
         default:
             return "Unknown";
     }
@@ -985,6 +1039,102 @@ function scr_get_item_names(_item_names, _role, _slot, _engagement, _include_com
                     break;
                 default:
                     ERROR_HANDLER.assert_popup($"Invalid slot for whirlwind: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.VINDICATOR:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Demolisher Cannon");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    array_push(_item_names, "HK Missile");
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                    push_predator_pintle_item_names(_item_names);
+                    break;
+                case eEQUIPMENT_SLOT.GEAR:
+                    push_tank_upgrade_item_names(_item_names, false);
+                    break;
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    push_tank_accessory_item_names(_item_names, false, false);
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Vindicator: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.STORMTALON:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Twin Linked Assault Cannon Mount");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    array_push(_item_names, "Skyhammer Missile Launcher");
+                    array_push(_item_names, "Typhoon Missile Launcher");
+                    array_push(_item_names, "Twin Linked Heavy Bolter Mount");
+                    array_push(_item_names, "Twin Linked Lascannon Mount");
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                case eEQUIPMENT_SLOT.GEAR:
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Stormtalon: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.STORMRAVEN:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Twin Linked Assault Cannon Mount");
+                    array_push(_item_names, "Twin Linked Lascannon Mount");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    array_push(_item_names, "Typhoon Missile Launcher");
+                    array_push(_item_names, "Twin Linked Heavy Bolter Mount");
+                    array_push(_item_names, "Hurricane Bolter Sponsons");
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                    array_push(_item_names, "Stormstrike Missile Launcher");
+                    break;
+                case eEQUIPMENT_SLOT.GEAR:
+                    push_tank_upgrade_item_names(_item_names, false);
+                    break;
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    push_tank_accessory_item_names(_item_names, false, false);
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Stormraven: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.FELLBLADE:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Fellblade Accelerator Cannon");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    array_push(_item_names, "Twin Linked Lascannon Sponsons");
+                    array_push(_item_names, "Quad Linked Lascannon Sponsons");
+                    array_push(_item_names, "Quad Linked Heavy Bolter Sponsons");
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                    array_push(_item_names, "Twin Linked Heavy Bolter Mount");
+                    array_push(_item_names, "Demolisher Cannon");
+                    break;
+                case eEQUIPMENT_SLOT.GEAR:
+                    push_tank_upgrade_item_names(_item_names, true);
+                    break;
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    push_tank_accessory_item_names(_item_names, false, false);
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Fellblade: {_slot}");
                     return;
             }
             break;

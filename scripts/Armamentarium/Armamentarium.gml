@@ -401,7 +401,7 @@ function STCResearchPanel(_controller_ref, _on_change_callback) constructor {
                 localize("16% discount"),
                 localize("Enhanced Armour"),
                 localize("25% discount"),
-                localize("Can produce Land Speeders and Land Raiders."),
+                localize("Can produce advanced vehicles, including Land Speeders, Land Raiders and gunships."),
             ],
             ships: [
                 localize("None"),

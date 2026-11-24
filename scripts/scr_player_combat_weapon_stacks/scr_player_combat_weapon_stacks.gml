@@ -411,6 +411,8 @@ function create_vehicle_ram_weapon(veh_type) {
         case "Rhino":
         case "Whirlwind":
         case "Predator":
+        case "Vindicator":
+        case "Stormraven":
             return new EquipmentStruct(
                 {
                     attack: 100,
@@ -423,6 +425,7 @@ function create_vehicle_ram_weapon(veh_type) {
                 "weapon",
             );
         case "Land Raider":
+        case "Fellblade":
             return new EquipmentStruct(
                 {
                     attack: 200,
@@ -434,8 +437,9 @@ function create_vehicle_ram_weapon(veh_type) {
                 },
                 "weapon",
             );
-        default:
         case "Land Speeder":
+        case "Stormtalon":
+        default:
             return new EquipmentStruct(
                 {
                     attack: 60,

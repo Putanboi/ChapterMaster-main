@@ -133,6 +133,25 @@ function scr_add_vehicle(vehicle_type, target_company, otherdata = {}, weapon1 =
                     obj_ini.veh_wep2[target_company][good] = "";
                     obj_ini.veh_upgrade[target_company][good] = "";
                 }
+                if (vehicle_type == "Vindicator") {
+                    obj_ini.veh_wep1[target_company][good] = "Demolisher Cannon";
+                    obj_ini.veh_wep2[target_company][good] = "HK Missile";
+                    obj_ini.veh_wep3[target_company][good] = "Storm Bolter";
+                }
+                if (vehicle_type == "Stormtalon") {
+                    obj_ini.veh_wep1[target_company][good] = "Twin Linked Assault Cannon Mount";
+                    obj_ini.veh_wep2[target_company][good] = "Skyhammer Missile Launcher";
+                }
+                if (vehicle_type == "Stormraven") {
+                    obj_ini.veh_wep1[target_company][good] = "Twin Linked Assault Cannon Mount";
+                    obj_ini.veh_wep2[target_company][good] = "Typhoon Missile Launcher";
+                    obj_ini.veh_wep3[target_company][good] = "Stormstrike Missile Launcher";
+                }
+                if (vehicle_type == "Fellblade") {
+                    obj_ini.veh_wep1[target_company][good] = "Fellblade Accelerator Cannon";
+                    obj_ini.veh_wep2[target_company][good] = "Quad Linked Lascannon Sponsons";
+                    obj_ini.veh_wep3[target_company][good] = "Twin Linked Heavy Bolter Mount";
+                }
             }
 
             obj_ini.veh_hp[target_company][good] = 100;

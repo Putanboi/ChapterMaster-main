@@ -2138,9 +2138,9 @@ global.en_weapons = {
     },
     "Demolisher Cannon": {
         "attack": 500,
-        "armor_penetration": 1,
+        "armor_penetration": 4,
         "range": 2,
-        "splash": 0,
+        "splash": 8,
         "special": ["Siege"], // Siege means +3 range in siege situations
     },
     "Earthshaker Cannon": {

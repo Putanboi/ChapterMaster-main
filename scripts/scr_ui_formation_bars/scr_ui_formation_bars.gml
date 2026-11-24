@@ -132,8 +132,8 @@ function scr_ui_formation_bars() {
             size: 2,
             image_index: 14,
             unit_type: "Land Speeder",
-            tooltip: "Land Speeders",
-            tooltip2: "Land Speeders are incredibly agile attack vehicles that offer a light highly mobile heavy weapon platform.",
+            tooltip: "Land Speeders and Gunships",
+            tooltip2: "Fast attack vehicles and gunships are placed here.",
         },
     ];
     var _attack_only_options = [
@@ -152,8 +152,8 @@ function scr_ui_formation_bars() {
             size: 2,
             image_index: 13,
             unit_type: "Predator",
-            tooltip: "Predators",
-            tooltip2: "Predators offer protection for units behind them and have a decent amount of long ranged firepower.",
+            tooltip: "Predators and Vindicators",
+            tooltip2: "Armoured tanks offer protection for units behind them and bring heavy weapons to the field.",
         },
         {
             unit_id: 15,

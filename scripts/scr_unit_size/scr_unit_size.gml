@@ -6,6 +6,10 @@ function get_vehicle_size_map() {
         "Land Raider": 20,
         "Land Speeder": 5,
         "Whirlwind": 10,
+        "Vindicator": 10,
+        "Stormtalon": 10,
+        "Stormraven": 20,
+        "Fellblade": 30,
         "Harlequin Troupe": 5,
     };
 

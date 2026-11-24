@@ -4,7 +4,7 @@ if ((menu == eMENU.MANAGE) && (managing > 0)) {
     // marine types
     var cap = 0, apo = 0, chap = 0, bear = 0, tct = 0, assa = 0, dev = 0, sco = 0, hon = 0, ve = 0, ter = 0, oth = 0, drea = 0, vdrea = 0, codi = 0, lexi = 0, lib = 0, tech = 0, sgt = 0, vet_sgt = 0, champ = 0;
     // vehicle types
-    var rhi = 0, pre = 0, lrad = 0, lspi = 0, whi = 0, unit;
+    var rhi = 0, pre = 0, lrad = 0, lspi = 0, whi = 0, vindi = 0, stalon = 0, sraven = 0, fell = 0, unit;
     // non chapter units
     otha = 0;
 
@@ -95,6 +95,18 @@ if ((menu == eMENU.MANAGE) && (managing > 0)) {
                 }
                 if (ma_role[f] == "Whirlwind") {
                     whi += 1;
+                }
+                if (ma_role[f] == "Vindicator") {
+                    vindi += 1;
+                }
+                if (ma_role[f] == "Stormtalon") {
+                    stalon += 1;
+                }
+                if (ma_role[f] == "Stormraven") {
+                    sraven += 1;
+                }
+                if (ma_role[f] == "Fellblade") {
+                    fell += 1;
                 }
             }
         }
@@ -267,6 +279,34 @@ if ((menu == eMENU.MANAGE) && (managing > 0)) {
     if (lspi > 0) {
         selecting_dudes += string(lspi) + " Land Speeder";
         if (lspi > 1) {
+            selecting_dudes += "s";
+        }
+        selecting_dudes += ", ";
+    }
+    if (vindi > 0) {
+        selecting_dudes += string(vindi) + " Vindicator";
+        if (vindi > 1) {
+            selecting_dudes += "s";
+        }
+        selecting_dudes += ", ";
+    }
+    if (stalon > 0) {
+        selecting_dudes += string(stalon) + " Stormtalon";
+        if (stalon > 1) {
+            selecting_dudes += "s";
+        }
+        selecting_dudes += ", ";
+    }
+    if (sraven > 0) {
+        selecting_dudes += string(sraven) + " Stormraven";
+        if (sraven > 1) {
+            selecting_dudes += "s";
+        }
+        selecting_dudes += ", ";
+    }
+    if (fell > 0) {
+        selecting_dudes += string(fell) + " Fellblade";
+        if (fell > 1) {
             selecting_dudes += "s";
         }
         selecting_dudes += ", ";

@@ -224,6 +224,10 @@ predators = 0;
 land_raiders = 0;
 land_speeders = 0;
 whirlwinds = 0;
+vindicators = 0;
+stormtalons = 0;
+stormravens = 0;
+fellblades = 0;
 
 enemy_dudes = 0;
 

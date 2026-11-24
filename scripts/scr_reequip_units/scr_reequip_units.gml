@@ -7,6 +7,10 @@ enum eEQUIP_TARGET_TYPE {
     PREDATOR = 52,
     LAND_SPEEDER = 53,
     WHIRLWIND = 54,
+    VINDICATOR = 55,
+    STORMTALON = 56,
+    STORMRAVEN = 57,
+    FELLBLADE = 58,
 }
 
 /// @self Asset.GMObject.obj_popup Asset.GMObject.obj_creation_popup
@@ -159,6 +163,14 @@ function set_up_equip_popup() {
                     equip_target_type = eEQUIP_TARGET_TYPE.LAND_SPEEDER;
                 } else if (ma_role[f] == "Whirlwind") {
                     equip_target_type = eEQUIP_TARGET_TYPE.WHIRLWIND;
+                } else if (ma_role[f] == "Vindicator") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.VINDICATOR;
+                } else if (ma_role[f] == "Stormtalon") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.STORMTALON;
+                } else if (ma_role[f] == "Stormraven") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.STORMRAVEN;
+                } else if (ma_role[f] == "Fellblade") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.FELLBLADE;
                 }
                 prev_role = ma_role[f];
             }

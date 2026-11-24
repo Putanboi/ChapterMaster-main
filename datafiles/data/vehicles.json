@@ -8,6 +8,12 @@
     "Land Speeder": {
         "value": 120
     },
+    "Fellblade": {
+        "requires_to_forge": [
+            "vehicle_forging_2"
+        ],
+        "value": 1200
+    },
     "Predator": {
         "requires_to_forge": [
             "armour_1"
@@ -19,6 +25,24 @@
             "armour_1"
         ],
         "value": 120
+    },
+    "Stormraven": {
+        "requires_to_forge": [
+            "vehicle_forging_2"
+        ],
+        "value": 1000
+    },
+    "Stormtalon": {
+        "requires_to_forge": [
+            "armour_2"
+        ],
+        "value": 600
+    },
+    "Vindicator": {
+        "requires_to_forge": [
+            "armour_2"
+        ],
+        "value": 350
     },
     "Whirlwind": {
         "requires_to_forge": [

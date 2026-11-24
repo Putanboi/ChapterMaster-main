@@ -48,7 +48,11 @@ function scr_vehicle_order(company_number) {
             || veh_role[company_number][i] == "Predator"
             || veh_role[company_number][i] == "Whirlwind"
             || veh_role[company_number][i] == "Land Speeder"
-            || veh_role[company_number][i] == "Land Raider";
+            || veh_role[company_number][i] == "Land Raider"
+            || veh_role[company_number][i] == "Vindicator"
+            || veh_role[company_number][i] == "Stormtalon"
+            || veh_role[company_number][i] == "Stormraven"
+            || veh_role[company_number][i] == "Fellblade";
 
         if (_is_vehicle_role) {
             temp_race[company_number][vehicle_count] = veh_race[company_number][i];
