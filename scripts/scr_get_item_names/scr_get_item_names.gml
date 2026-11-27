@@ -263,7 +263,7 @@ function push_land_raider_pintle_item_names(_item_names) {
 /// @param {array} _item_names - The list to append to.
 /// @returns {void}
 function push_rhino_weapons_item_names(_item_names) {
-    var item_count = 5;
+    var item_count = 8;
     var _initial_size = array_length(_item_names);
     array_resize(_item_names, _initial_size + item_count);
 
@@ -272,7 +272,10 @@ function push_rhino_weapons_item_names(_item_names) {
     _item_names[@ index++] = "Combiflamer";
     _item_names[@ index++] = "Twin Linked Bolters";
     _item_names[@ index++] = "Storm Bolter";
-    _item_names[@ index++] = "HK Missile"; // 5
+    _item_names[@ index++] = "HK Missile";
+    _item_names[@ index++] = "Twin Linked Heavy Bolter Mount";
+    _item_names[@ index++] = "Twin Linked Assault Cannon Mount";
+    _item_names[@ index++] = "Twin Linked Lascannon Mount"; // 8
 }
 
 function push_rhino_side_item_names(_item_names) {
@@ -638,7 +641,7 @@ function get_slot_name(_role, _slot) {
         case eROLE.VINDICATOR:
             switch (_slot) {
                 case 0:
-                    return "Demolisher Cannon";
+                    return "Main Armament";
                 case 1:
                     return "Hunter-killer Missile";
                 case 2:
@@ -1047,6 +1050,7 @@ function scr_get_item_names(_item_names, _role, _slot, _engagement, _include_com
             switch (_slot) {
                 case eEQUIPMENT_SLOT.WEAPON_ONE:
                     array_push(_item_names, "Demolisher Cannon");
+                    array_push(_item_names, "Neutron Blaster Turret");
                     break;
                 case eEQUIPMENT_SLOT.WEAPON_TWO:
                     array_push(_item_names, "HK Missile");

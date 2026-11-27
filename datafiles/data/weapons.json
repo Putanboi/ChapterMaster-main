@@ -41,7 +41,6 @@
         "spli": 20,
         "tags": [
             "heavy_ranged",
-            "terminator_only",
             "dreadnought"
         ],
         "value": 75
@@ -569,7 +568,7 @@
         "maintenance": 0.1,
         "melee_hands": 1.5,
         "range": 15,
-        "ranged_hands": 2.5,
+        "ranged_hands": 2,
         "spli": 20,
         "tags": [
             "heavy_ranged",
@@ -586,9 +585,9 @@
             "standard": 800
         },
         "description": "This power pack mounted weapon is capable of unleashing a hail of either armor-piercing or fragmentation rockets. It's ammunition is limited by what the bearer has carried with them.",
-        "melee_hands": 1,
+        "melee_hands": 0,
         "range": 8,
-        "ranged_hands": 2,
+        "ranged_hands": 1,
         "spli": 20,
         "tags": [
             "heavy_ranged",
@@ -731,9 +730,9 @@
             "standard": 450
         },
         "description": "A heavy two-handed power axe used to rend armor and tear through multiple infantry at once.",
-        "melee_hands": 2.5,
+        "melee_hands": 2,
         "range": 1,
-        "ranged_hands": 2,
+        "ranged_hands": 0,
         "spli": 5,
         "tags": [
             "power",
@@ -1614,7 +1613,7 @@
         },
         "buyable": false,
         "description": "Wreathed in glowing smoke, these massive weapons are as sinister in aspect as they are lethal in application, and are capable of obliterating even the mightiest heretics in a blaze of killing light.",
-        "melee_hands": 2.25,
+        "melee_hands": 2,
         "range": 1,
         "ranged_hands": 2,
         "req_exp": 100,
@@ -1776,6 +1775,9 @@
         "melee_hands": 0,
         "range": 20,
         "ranged_hands": 1,
+        "requires_to_forge": [
+            "vehicle_armaments_1"
+        ],
         "spli": 2,
         "tags": [
             "vehicle",
@@ -2065,7 +2067,7 @@
             "standard": 400
         },
         "description": "Commonly referred to as Power Maul, is a blunt weapon surrounded by a power field. It's quite different from the less lethal Shock Maul, which is a similar type of close combat weapon. In the hands of a skilled warrior, the Power Mace is not just a weapon, it's a statement of power and authority in the grim darkness of far future.",
-        "melee_hands": 2.25,
+        "melee_hands": 2,
         "range": 1,
         "ranged_hands": 2,
         "req_exp": 100,
@@ -3167,22 +3169,22 @@
     },
     "Demolisher Cannon": {
         "abbreviation": "DemCnn",
-        "ammo": 3,
+        "ammo": 6,
         "arp": 4,
         "attack": {
-            "artifact": 700,
-            "master_crafted": 600,
-            "standard": 500
+            "artifact": 1000,
+            "master_crafted": 875,
+            "standard": 750
         },
         "description": "A short-range siege cannon firing heavy shells designed to breach fortifications and destroy armoured targets.",
         "melee_hands": 0,
-        "range": 2,
+        "range": 6,
         "ranged_hands": 0,
         "requires_to_forge": [
             "heavy_1",
             "vehicle_armaments_1"
         ],
-        "spli": 8,
+        "spli": 16,
         "tags": [
             "vehicle",
             "heavy_ranged",
@@ -3194,13 +3196,14 @@
     "Fellblade Accelerator Cannon": {
         "abbreviation": "FellAcc",
         "ammo": 6,
-        "arp": 5,
+        "arp": 4,
         "attack": {
             "artifact": 1600,
             "master_crafted": 1400,
             "standard": 1200
         },
         "description": "A twin-linked accelerator cannon that launches high-velocity shells from the Fellblade's turret.",
+        "maintenance": 1,
         "melee_hands": 0,
         "range": 24,
         "ranged_hands": 0,
@@ -3221,7 +3224,7 @@
     "Quad Linked Lascannon Sponsons": {
         "abbreviation": "QdLascnns",
         "ammo": 5,
-        "arp": 5,
+        "arp": 4,
         "attack": {
             "artifact": 1600,
             "master_crafted": 1400,
@@ -3232,7 +3235,6 @@
         "range": 24,
         "ranged_hands": 0,
         "requires_to_forge": [
-            "vehicle_forging_2",
             "vehicle_armaments_1",
             "laser_1"
         ],
@@ -3261,7 +3263,6 @@
         "range": 24,
         "ranged_hands": 0,
         "requires_to_forge": [
-            "heavy_1",
             "vehicle_armaments_1"
         ],
         "spli": 8,
@@ -3275,7 +3276,7 @@
     },
     "Stormstrike Missile Launcher": {
         "abbreviation": "StrmStrk",
-        "ammo": 2,
+        "ammo": 4,
         "arp": 4,
         "attack": {
             "artifact": 1200,
@@ -3287,7 +3288,6 @@
         "range": 30,
         "ranged_hands": 0,
         "requires_to_forge": [
-            "vehicle_forging_2",
             "vehicle_armaments_1"
         ],
         "spli": 4,
@@ -3301,7 +3301,7 @@
     "Typhoon Missile Launcher": {
         "abbreviation": "TyphMssl",
         "ammo": 6,
-        "arp": 3,
+        "arp": 2,
         "attack": {
             "artifact": 1000,
             "master_crafted": 850,
@@ -3312,10 +3312,9 @@
         "range": 24,
         "ranged_hands": 0,
         "requires_to_forge": [
-            "heavy_1",
             "vehicle_armaments_1"
         ],
-        "spli": 10,
+        "spli": 16,
         "tags": [
             "vehicle",
             "heavy_ranged",

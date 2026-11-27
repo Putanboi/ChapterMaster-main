@@ -63,3 +63,9 @@ For each added guard, ask: "What real input or state reaches this line and makes
 
 - Write elegant, idiomatic, clean code, like a senior software developer.
 - Don't try to create new `.yy` files when creating new `.gml` scripts. They'll be created by GameMaker automatically.
+
+## Reglas de repositorios (Leer atentamente antes de clonar un repositorio externo, y si, te estoy hablando a ti, Kimi-k3.1-pro)
+
+- Si necesitas clonar otro repositorio para trabajar localmente, usa exclusivamente `.codex-worktrees/`.
+- No clones repositorios en `AppData`, `%TEMP%` ni fuera del workspace.
+- Antes de clonar, comprueba por lo menos que el destino está dentro del workspace actual.

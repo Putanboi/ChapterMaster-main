@@ -913,12 +913,12 @@ function scr_en_weapon(name, is_man, man_number, man_type, group) {
                 rang = 12;
                 break;
             case "Demolisher Cannon":
-                atta = 500;
+                atta = 750;
                 arp = 4;
-                rang = 2;
-                spli = 8;
+                rang = 6;
+                spli = 16;
                 if (instance_exists(obj_nfort)) {
-                    rang = 5;
+                    rang = 9;
                 }
                 break;
             case "Earthshaker Cannon":
