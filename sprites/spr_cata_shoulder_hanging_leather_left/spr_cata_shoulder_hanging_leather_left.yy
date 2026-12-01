@@ -3,8 +3,8 @@
   "%Name":"spr_cata_shoulder_hanging_leather_left",
   "bboxMode":0,
   "bbox_bottom":86,
-  "bbox_left":122,
-  "bbox_right":159,
+  "bbox_left":132,
+  "bbox_right":172,
   "bbox_top":47,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

@@ -3,8 +3,8 @@
   "%Name":"spr_cata_left_arm",
   "bboxMode":0,
   "bbox_bottom":115,
-  "bbox_left":122,
-  "bbox_right":162,
+  "bbox_left":132,
+  "bbox_right":176,
   "bbox_top":59,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

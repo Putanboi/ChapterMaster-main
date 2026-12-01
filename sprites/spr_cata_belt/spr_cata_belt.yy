@@ -3,8 +3,8 @@
   "%Name":"spr_cata_belt",
   "bboxMode":0,
   "bbox_bottom":112,
-  "bbox_left":59,
-  "bbox_right":111,
+  "bbox_left":64,
+  "bbox_right":120,
   "bbox_top":97,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

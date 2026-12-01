@@ -3,8 +3,8 @@
   "%Name":"spr_cata_left_trim_2",
   "bboxMode":0,
   "bbox_bottom":59,
-  "bbox_left":118,
-  "bbox_right":152,
+  "bbox_left":128,
+  "bbox_right":165,
   "bbox_top":31,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

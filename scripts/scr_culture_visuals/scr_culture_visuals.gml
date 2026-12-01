@@ -1256,6 +1256,17 @@ global.modular_drawing_items = [
         sprite: spr_cyclone_launcher,
         body_types: [2],
         position: "backpack_augment",
+        offsets: {
+            "Terminator Armour": {
+                x: 8,
+            },
+            "Tartaros": {
+                x: 7,
+            },
+            "Cataphractii": {
+                x: 9,
+            },
+        },
         equipped: {
             "mobi": "Cyclone Missile System",
         },
@@ -1729,6 +1740,10 @@ global.modular_drawing_items = [
                 y: -10,
                 x: -15,
             },
+            "Cataphractii": {
+                y: -10,
+                x: -15,
+            },
             "Tartaros": {
                 x: -8,
             },
@@ -1751,6 +1766,9 @@ global.modular_drawing_items = [
             "Terminator Armour": {
                 y: -6,
             },
+            "Cataphractii": {
+                y: -6,
+            },
             "Tartaros": {
                 y: -6,
             },
@@ -1762,6 +1780,9 @@ global.modular_drawing_items = [
         role_type: [SPECIALISTS_APOTHECARIES],
         offsets: {
             "Terminator Armour": {
+                y: -22,
+            },
+            "Cataphractii": {
                 y: -22,
             },
             "Tartaros": {

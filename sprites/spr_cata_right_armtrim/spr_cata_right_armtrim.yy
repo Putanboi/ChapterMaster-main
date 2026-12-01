@@ -3,8 +3,8 @@
   "%Name":"spr_cata_right_armtrim",
   "bboxMode":0,
   "bbox_bottom":93,
-  "bbox_left":14,
-  "bbox_right":35,
+  "bbox_left":15,
+  "bbox_right":38,
   "bbox_top":77,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

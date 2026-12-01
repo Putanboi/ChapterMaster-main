@@ -3,8 +3,8 @@
   "%Name":"spr_cata_shoulder_hanging_mail_left",
   "bboxMode":0,
   "bbox_bottom":87,
-  "bbox_left":122,
-  "bbox_right":160,
+  "bbox_left":132,
+  "bbox_right":173,
   "bbox_top":48,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

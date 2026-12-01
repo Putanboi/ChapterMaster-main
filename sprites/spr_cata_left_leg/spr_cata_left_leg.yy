@@ -3,8 +3,8 @@
   "%Name":"spr_cata_left_leg",
   "bboxMode":0,
   "bbox_bottom":230,
-  "bbox_left":98,
-  "bbox_right":155,
+  "bbox_left":106,
+  "bbox_right":168,
   "bbox_top":122,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

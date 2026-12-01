@@ -311,7 +311,7 @@ function scr_draw_unit_image(_background = false) {
             // Draw Techmarine gear
             if ((servo_arm > 0 || servo_harness > 0) && (!arm_bypass)) {
                 var arm_offset_y = 0;
-                if (unit_armour == "Terminator Armour" || unit_armour == "Tartaros") {
+                if (unit_armour == "Terminator Armour" || unit_armour == "Tartaros" || unit_armour == "Cataphractii") {
                     arm_offset_y -= 18;
                 }
 
@@ -361,14 +361,13 @@ function scr_draw_unit_image(_background = false) {
                     if (array_contains(["Raven Guard", "Dark Angels"], unit_chapter)) {
                         halo_color = 1;
                     }
-                    if (unit_armour == "Terminator Armour") {
+                    if (array_contains(["Terminator Armour", "Tartaros", "Cataphractii"], unit_armour)) {
                         halo_type = 2;
                         halo_offset_x += 7;
                         halo_offset_y -= 20;
-                    } else if (unit_armour == "Tartaros") {
-                        halo_type = 2;
-                        halo_offset_x += 7;
-                        halo_offset_y -= 20;
+                        if (unit_armour == "Cataphractii") {
+                            halo_offset_x += 2;
+                        }
                     }
                     draw_sprite(spr_gear_halo, halo_type + halo_color, x_surface_offset + halo_offset_x, y_surface_offset + halo_offset_y);
                 }

@@ -3,8 +3,8 @@
   "%Name":"spr_cata_right_knee",
   "bboxMode":0,
   "bbox_bottom":187,
-  "bbox_left":31,
-  "bbox_right":72,
+  "bbox_left":34,
+  "bbox_right":78,
   "bbox_top":142,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

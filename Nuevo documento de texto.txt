@@ -1,0 +1,260 @@
+"C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133/bin/igor/windows/x64/Igor.exe"  -j=8  -options="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\build.bff" -v -- Windows Run
+
+Loaded Macros from C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\macros.json
+Options: C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133\bin\platform_setting_defaults.json
+Options: C:\Users\Putan\AppData\Roaming/GameMakerStudio2-Beta\josemunivecr_5152420\local_settings.json
+Options: C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\targetoptions.json
+Setting up the Asset compiler
+C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133/bin/assetcompiler/windows/x64/GMAssetCompiler.dll  /c /mv=1 /zpex /iv=0 /rv=0 /bv=0 /j=8  /gn="ChapterMaster" /td="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP" /cd="C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8" /rtp="C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133" /zpuf="C:\Users\Putan\AppData\Roaming/GameMakerStudio2-Beta\josemunivecr_5152420" /prefabs="C:\ProgramData/GameMakerStudio2-Beta/Prefabs" /projecttool="C:\Users\Putan\gmpm-beta\GMTools\gm-tools\project-tool-win-x64\ProjectTool.exe"   /ffe="cXc3a39+cjd2eXFzeDZ3e35+Nmt/bnN5N3CCNnl6b3xrcYI3g4NtNnN4fm92dnN9b3h9bzZ4f3Z2c31yNnZ5cXN4aX19eTZ+b31+Nm1/fX55d2lveIA2cHN2fjVwgjZxgml3eW5pgWt2dnprem98NnGCaXd5bmlxa3dvfX58c3o2dnOAb2mBa3Z2emt6b3xpfX9sfW18c3p+c3l4Nnx5dnZsa211Nm15bm83b25zfnl8Nm18eXh/fTZ9bXxzen43dH02fX58c3ppf3h/fW9uaWt9fW9+fTZ/em5rfm83enx5bW99fTZ6fG9wa2w3dnNsfGt8gzZ9gHE2fG9ubnN+Nnp8b3BrbDdsf3
+N2bm98NoF5fHV9emttbzdrfG9rN35zdnN4cQ==" /m=llvm-win /tgt=64 /llvmSource="C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133/yyc/"  /nodnd /cfg="Default" /o="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\ChapterMaster_76FDCB08_YYC" /sh=True /optionsini="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\ChapterMaster_76FDCB08_YYC\options.ini" /baseproject="C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133\BaseProject\BaseProject.yyp" "C:\Users\Putan\Documents\ChapterMaster-main\ChapterMaster.yyp" /preprocess="C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8"
+Found Project Format 2
+Core Resources : Info - +++ GMSC serialisation:  SUCCESSFUL LOAD AND LINK TIME: 1366.3157ms
+Success
+finished merging assets from C:/Users/Putan/Documents/ChapterMaster-main/prefabs/io.gamemaker.sdfshaders-1.0.0/io.gamemaker.sdfshaders-1.0.0.yyp.
+finished merging assets from C:/Users/Putan/Documents/ChapterMaster-main/ChapterMaster.yyp.
+Release build
+Options: C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\ExtensionOptions.json
+OptionsIni
+Options: C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\PlatformOptions.json
+[Compile] Run asset compiler (YYC)
+C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133/bin/assetcompiler/windows/x64/GMAssetCompiler.dll  /c /mv=1 /zpex /iv=0 /rv=0 /bv=0 /j=8  /gn="ChapterMaster" /td="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP" /cd="C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8" /rtp="C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133" /zpuf="C:\Users\Putan\AppData\Roaming/GameMakerStudio2-Beta\josemunivecr_5152420" /prefabs="C:\ProgramData/GameMakerStudio2-Beta/Prefabs" /projecttool="C:\Users\Putan\gmpm-beta\GMTools\gm-tools\project-tool-win-x64\ProjectTool.exe"   /ffe="cXc3a39+cjd2eXFzeDZ3e35+Nmt/bnN5N3CCNnl6b3xrcYI3g4NtNnN4fm92dnN9b3h9bzZ4f3Z2c31yNnZ5cXN4aX19eTZ+b31+Nm1/fX55d2lveIA2cHN2fjVwgjZxgml3eW5pgWt2dnprem98NnGCaXd5bmlxa3dvfX58c3o2dnOAb2mBa3Z2emt6b3xpfX9sfW18c3p+c3l4Nnx5dnZsa211Nm15bm83b25zfnl8Nm18eXh/fTZ9bXxzen43dH02fX58c3ppf3h/fW9uaWt9fW9+fTZ/em5rfm83enx5bW99fTZ6fG9wa2w3dnNsfGt8gzZ9gHE2fG9ubnN+Nnp8b3BrbDdsf3
+N2bm98NoF5fHV9emttbzdrfG9rN35zdnN4cQ==" /m=llvm-win /tgt=64 /llvmSource="C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133/yyc/"  /nodnd /cfg="Default" /o="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\ChapterMaster_76FDCB08_YYC" /sh=True /optionsini="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\ChapterMaster_76FDCB08_YYC\options.ini" /baseproject="C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133\BaseProject\BaseProject.yyp" "C:\Users\Putan\Documents\ChapterMaster-main\ChapterMaster.yyp" /debug /bt=run /rt=yyc /arch=32
+Looking for built-in fallback image in C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133\bin\BuiltinImages
+Compile Constants...finished.
+Remove DnD...finished.
+Compile Scripts...finished.
+Compile Rooms...finished..... 0 CC empty
+finished..... 0 CC empty
+Compile Objects...finished.... 9 empty events
+Compile Timelines...finished.
+Compile Triggers...finished.
+Compile Extensions...Compile UI Layers...finished.
+Global scripts...finished.
+collapsing enums.
+Final Compile...Final Compile finished.
+Looking for built-in particle images in C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133\bin\assetcompiler\ParticleImages
+saving file C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\ChapterMaster_76FDCB08_YYC\ChapterMaster.win
+Writing Chunk... GEN8 size ... -0.00 MB
+option_game_speed=30
+Writing Chunk... OPTN size ... 0.00 MB
+Writing Chunk... LANG size ... 0.00 MB
+Writing Chunk... EXTN size ... 0.00 MB
+Writing Chunk... SOND size ... 0.00 MB
+Converting snd_battle to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_click_small to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_click to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_end_turn to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_blood to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_diboz to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_buzz to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_defeat to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_stc to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_legal to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_prologue to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_postbattle to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_identify to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_error to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_vode to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_royal to Ogg with quality 6, stereo @ 44100Hz
+Converting snd_redownload to Ogg with quality 6, stereo @ 44100Hz
+Writing Chunk... AGRP size ... 0.00 MB
+Writing Chunk... SPRT size ... 0.00 MB
+Writing Chunk... BGND size ... 0.13 MB
+Writing Chunk... PATH size ... 0.00 MB
+Writing Chunk... SCPT size ... 0.00 MB
+Writing Chunk... GLOB size ... 0.06 MB
+Writing Chunk... SHDR size ... 0.00 MB
+Compiling Shader Shader___yy_sdf_blur_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader___yy_sdf_blur_shader... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader___yy_sdf_effect_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader___yy_sdf_effect_shader... compiled with ps_4_0_level_9_3 (optimised)
+Compiling Shader Shader___yy_sdf_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader___yy_sdf_shader... compiled with ps_4_0_level_9_3 (optimised)
+Compiling Shader Shader_armour_texture... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_armour_texture... compiled with ps_4_0_level_9_3 (optimised)
+Compiling Shader Shader_full_livery_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_full_livery_shader... compiled with ps_4_0 (optimised)
+Compiling Shader Shader_helm_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_helm_shader... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader_light_dark_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_light_dark_shader... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader_reverse_draw_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_reverse_draw_shader... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader_right_left_swap_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_right_left_swap_shader... compiled with ps_4_0_level_9_3 (optimised)
+Compiling Shader Shader_shd_multiply_blend... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_shd_multiply_blend... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader_Ship_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_Ship_shader... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader_skin_tone_shader... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_skin_tone_shader... compiled with ps_4_0_level_9_1 (optimised)
+Compiling Shader Shader_sReplaceColor... compiled with vs_4_0_level_9_1 (optimised)
+Compiling Shader Shader_sReplaceColor... compiled with ps_4_0 (optimised)
+Writing Chunk... FONT size ... 0.11 MB
+Writing Chunk... TMLN size ... 0.05 MB
+Writing Chunk... OBJT size ... 0.00 MB
+Writing Chunk... FEDS size ... 0.04 MB
+Writing Chunk... ACRV size ... 0.00 MB
+Writing Chunk... SEQN size ... 0.00 MB
+Writing Chunk... TAGS size ... 0.00 MB
+Writing Chunk... ROOM size ... 0.00 MB
+Writing Chunk... UILR size ... 0.00 MB
+Writing Chunk... DAFL size ... 0.00 MB
+Writing Chunk... EMBI size ... 0.00 MB
+Writing Chunk... PSEM size ... 0.00 MB
+Writing Chunk... PSYS size ... 0.00 MB
+Writing Chunk... TPAGE size ... 0.00 MB
+Texture Group - __YY__0fallbacktexture.png_YYG_AUTO_GEN_TEX_GROUP_NAME_
+Texture Group - Unused
+Texture Group - MarineViewer
+Texture Group - Default
+Texture Group - NavalCombat
+Writing Chunk... TGIN size ... 0.08 MB
+Writing Chunk... FEAT size ... 0.00 MB
+Writing Chunk... STRG size ... 0.00 MB
+Writing Chunk... TXTR size ... 0.86 MB
+0 Compressing texture... writing texture __yy__0fallbacktexture.png_yyg_auto_gen_tex_group_name__0.yytex... 
+1 Compressing texture... writing texture default_0.yytex... 
+2 Compressing texture... writing texture default_1.yytex... 
+3 Compressing texture... writing texture default_2.yytex... 
+4 Compressing texture... writing texture default_3.yytex... 
+5 Compressing texture... writing texture default_4.yytex... 
+6 Compressing texture... writing texture default_5.yytex... 
+7 Compressing texture... writing texture default_6.yytex... 
+8 Compressing texture... writing texture default_7.yytex... 
+9 Compressing texture... writing texture marineviewer_0.yytex... 
+10 Compressing texture... writing texture marineviewer_1.yytex... 
+11 Compressing texture... writing texture marineviewer_2.yytex... 
+12 Compressing texture... writing texture marineviewer_3.yytex... 
+13 Compressing texture... writing texture marineviewer_4.yytex... 
+14 Compressing texture... writing texture marineviewer_5.yytex... 
+15 Compressing texture... writing texture marineviewer_6.yytex... 
+16 Compressing texture... writing texture marineviewer_7.yytex... 
+17 Compressing texture... writing texture marineviewer_8.yytex... 
+18 Compressing texture... writing texture navalcombat_0.yytex... 
+19 Compressing texture... writing texture unused_0.yytex... 
+20 Compressing texture... writing texture unused_1.yytex... 
+Writing Chunk... AUDO size ... 14.37 MB
+Writing Audio Group 'audiogroup_sfx'
+Writing Audio Group 'audiogroup_music'
+Stats : GMA : Elapsed=152614.0712
+Stats : GMA : sp=905,au=17,bk=0,pt=0,sc=5011,sh=13,fo=18,tl=0,ob=85,ro=5,da=487,ex=0,ma=6,fm=0xD040B39D7FFF7EB1
+About to execute:C:\Windows\system32\cmd.exe  /c ""C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\VsDevCmd.bat"
+C:\Windows\system32\cmd.exe /c ""C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\VsDevCmd.bat" -host_arch=amd64 && C: && cd "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln" && set && msbuild /m:%NUMBER_OF_PROCESSORS% "ChapterMaster.sln" /p:Configuration=Release /p:Platform=x64 /t:build /verbosity:normal"
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.12.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+ALLUSERSPROFILE=C:\ProgramData
+APPDATA=C:\Users\Putan\AppData\Roaming
+CommandPromptType=Cross
+CommonProgramFiles=C:\Program Files\Common Files
+CommonProgramFiles(x86)=C:\Program Files (x86)\Common Files
+CommonProgramW6432=C:\Program Files\Common Files
+COMPUTERNAME=DESKTOP-MP6289D
+ComSpec=C:\Windows\system32\cmd.exe
+DevEnvDir=C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\
+DOTNET_DbgEnableMiniDump=1
+DOTNET_DbgMiniDumpName=C:\ProgramData\GameMakerStudio2-Beta\Dumps\gmdump.%p.dmp
+DOTNET_DbgMiniDumpType=1
+DriverData=C:\Windows\System32\Drivers\DriverData
+ExtensionSdkDir=C:\Program Files (x86)\Microsoft SDKs\Windows Kits\10\ExtensionSDKs
+EXTERNAL_INCLUDE=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt
+Framework40Version=v4.0
+FrameworkDir=C:\Windows\Microsoft.NET\Framework64\
+FrameworkDir32=C:\Windows\Microsoft.NET\Framework\
+FrameworkDir64=C:\Windows\Microsoft.NET\Framework64\
+FrameworkVersion=v4.0.30319
+FrameworkVersion32=v4.0.30319
+FrameworkVersion64=v4.0.30319
+GMAssetLogLoc=C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8
+HOMEDRIVE=C:
+HOMEPATH=\Users\Putan
+INCLUDE=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt
+LIB=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x86;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\lib\x86;C:\Program Files (x86)\Windows Kits\10\lib\10.0.26100.0\ucrt\x86;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.26100.0\\um\x86
+LIBPATH=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x86;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\lib\x86;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+LOCALAPPDATA=C:\Users\Putan\AppData\Local
+LOGONSERVER=\\DESKTOP-MP6289D
+MAGICK_TEMPORARY_PATH=C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache
+MONO_IOMAP=all
+NUMBER_OF_PROCESSORS=12
+OneDrive=C:\Users\Putan\OneDrive
+OS=Windows_NT
+Path=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x86;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\HostX64\x64;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\VC\VCPackages;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\TestWindow;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\TeamFoundation\Team Explorer;C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\bin\Roslyn;C:\Program Files\Microsoft Visual Studio\18\Community\Team Tools\DiagnosticsHub\Collector;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Extensions\Microsoft\CodeCoverage.Console;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\\x64;C:\Program Files (x86)\Windows Kits\10\bin\\x64;C:\Program Files\Microsoft Visual Studio\18\Community\\MSBuild\Current\Bin\amd64;C:\Windows\Microsoft.NET\Framework64\v4.0.30319;C:\P
+rogram Files\Microsoft Visual Studio\18\Community\Common7\IDE\;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\Program Files (x86)\Mikero\DePboTools\bin;C:\Program Files (x86)\ZeroTier\One\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Users\Putan\AppData\Local\Microsoft\WindowsApps;C:\Users\Putan\AppData\Local\GitHubDesktop\bin;C:\Users\Putan\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Putan\AppData\Local\Python\bin;C:\Program Files (x86)\Mikero\DePboTools\bin;C:\Users\Putan\AppData\Local\Programs\Ollama;C:\Users\Putan\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Putan\AppData\Local\Programs\opencode;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;C:\Program Files\Microsoft Visual Studio\18\Co
+mmunity\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja;C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\VC\Linux\bin\ConnectionManagerExe;C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg
+PATHEXT=.COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC
+PreferredToolArchitecture=x64
+PROCESSOR_ARCHITECTURE=AMD64
+PROCESSOR_IDENTIFIER=AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD
+PROCESSOR_LEVEL=23
+PROCESSOR_REVISION=6001
+ProgramData=C:\ProgramData
+ProgramFiles=C:\Program Files
+ProgramFiles(x86)=C:\Program Files (x86)
+ProgramW6432=C:\Program Files
+PROMPT=$P$G
+PSModulePath=C:\Program Files\WindowsPowerShell\Modules;C:\Windows\system32\WindowsPowerShell\v1.0\Modules
+PUBLIC=C:\Users\Public
+SESSIONNAME=Console
+SystemDrive=C:
+SystemRoot=C:\Windows
+TEMP=C:\Users\Putan\AppData\Local\Temp
+TMP=C:\Users\Putan\AppData\Local\Temp
+UCRTVersion=10.0.26100.0
+UniversalCRTSdkDir=C:\Program Files (x86)\Windows Kits\10\
+USERDOMAIN=DESKTOP-MP6289D
+USERDOMAIN_ROAMINGPROFILE=DESKTOP-MP6289D
+USERNAME=Putan
+USERPROFILE=C:\Users\Putan
+VBOX_HWVIRTEX_IGNORE_SVM_IN_USE=1
+VCIDEInstallDir=C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\VC\
+VCINSTALLDIR=C:\Program Files\Microsoft Visual Studio\18\Community\VC\
+VCPKG_ROOT=C:\Program Files\Microsoft Visual Studio\18\Community\VC\vcpkg
+VCToolsInstallDir=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\
+VCToolsRedistDir=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Redist\MSVC\14.52.37025\
+VCToolsVersion=14.52.37025
+VisualStudioVersion=18.0
+VS180COMNTOOLS=C:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\
+VSCMD_ARG_app_plat=Desktop
+VSCMD_ARG_HOST_ARCH=x64
+VSCMD_ARG_TGT_ARCH=x86
+VSCMD_VER=18.12.1
+VSINSTALLDIR=C:\Program Files\Microsoft Visual Studio\18\Community\
+windir=C:\Windows
+WindowsLibPath=C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0
+WindowsSdkBinPath=C:\Program Files (x86)\Windows Kits\10\bin\
+WindowsSdkDir=C:\Program Files (x86)\Windows Kits\10\
+WindowsSDKLibVersion=10.0.26100.0\
+WindowsSdkVerBinPath=C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\
+WindowsSDKVersion=10.0.26100.0\
+__DOTNET_ADD_32BIT=1
+__DOTNET_ADD_64BIT=1
+__DOTNET_PREFERRED_BITNESS=64
+__VSCMD_PREINIT_PATH=C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\Program Files (x86)\Mikero\DePboTools\bin;C:\Program Files (x86)\ZeroTier\One\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Users\Putan\AppData\Local\Microsoft\WindowsApps;C:\Users\Putan\AppData\Local\GitHubDesktop\bin;C:\Users\Putan\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Putan\AppData\Local\Python\bin;C:\Program Files (x86)\Mikero\DePboTools\bin;C:\Users\Putan\AppData\Local\Programs\Ollama;C:\Users\Putan\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\Putan\AppData\Local\Programs\opencode
+Versión de MSBuild 18.12.3-1.26559.12+8df097b6f para .NET Framework
+Compilación iniciada a las 27/11/2026 8:05:51 a. m..
+
+     1>Proyecto "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.sln" en el nodo 1 (build destinos).
+     1>ValidateSolutionConfiguration:
+         Compilando la configuración de soluciones "Release|x64".
+     1>El proyecto "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.sln" (1) está compilando "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.vcxproj" (2) en el nodo 1 (destinos predeterminados).
+     2>C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(475,5): error MSB8020: No se pueden encontrar las herramientas de compilación para Visual Studio 2019 (Conjunto de herramientas de la plataforma = 'v142'). Para compilar con las herramientas de compilación v142, instale las herramientas de compilación Visual Studio 2019. También puede actualizar a las herramientas actuales de Visual Studio. Para ello, seleccione el menú Proyecto o haga clic con el botón secundario en la solución y, a continuación, seleccione "Actualizar solución". [C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.vcxproj]
+     2>Compilación del proyecto terminada "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.vcxproj" (destinos predeterminados) -- ERROR.
+     1>Compilación del proyecto terminada "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.sln" (build destinos) -- ERROR.
+
+ERROR al compilar.
+
+       "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.sln" (build destino) (1) ->
+       "C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.vcxproj" (destino predeterminado) (2) ->
+       (PrepareForBuild destino) -> 
+         C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(475,5): error MSB8020: No se pueden encontrar las herramientas de compilación para Visual Studio 2019 (Conjunto de herramientas de la plataforma = 'v142'). Para compilar con las herramientas de compilación v142, instale las herramientas de compilación Visual Studio 2019. También puede actualizar a las herramientas actuales de Visual Studio. Para ello, seleccione el menú Proyecto o haga clic con el botón secundario en la solución y, a continuación, seleccione "Actualizar solución". [C:\Users\Putan\AppData\Roaming\GameMakerStudio2-Beta\Cache\GMS2CACHE\ChapterMas_D71F74B8\Default\Scripts\llvm-win\Sln\ChapterMaster.vcxproj]
+
+    0 Advertencia(s)
+    1 Errores
+
+Tiempo transcurrido 00:00:02.66
+C:\Windows\system32\cmd.exe exited with non-zero status (1)
+elapsed time 00:02:47.8974360s for command "C:\ProgramData/GameMakerStudio2-Beta/Cache/runtimes\runtime-2026.100.0.1133/bin/igor/windows/x64/Igor.exe" -j=8  -options="C:\Users\Putan\AppData\Local\GameMakerStudio2-Beta\GMS2TEMP\build.bff" -v -- Windows Run started at 11/27/2026 08:03:06, exited with 1
+FAILED: Run Program Complete
+For the details of why this build failed, please review the whole log above and also see your Compile Errors window.

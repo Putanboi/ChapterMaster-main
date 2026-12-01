@@ -3,8 +3,8 @@
   "%Name":"spr_cata_cowl_trim",
   "bboxMode":0,
   "bbox_bottom":43,
-  "bbox_left":57,
-  "bbox_right":113,
+  "bbox_left":62,
+  "bbox_right":123,
   "bbox_top":6,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }

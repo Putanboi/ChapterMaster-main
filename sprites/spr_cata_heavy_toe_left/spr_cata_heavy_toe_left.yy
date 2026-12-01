@@ -3,8 +3,8 @@
   "%Name":"spr_cata_heavy_toe_left",
   "bboxMode":0,
   "bbox_bottom":230,
-  "bbox_left":104,
-  "bbox_right":151,
+  "bbox_left":113,
+  "bbox_right":164,
   "bbox_top":221,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -88,5 +88,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":167,
+  "width":181,
 }
