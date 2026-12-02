@@ -1678,12 +1678,10 @@ global.modular_drawing_items = [
         body_types: [2],
         armours: ["Cataphractii"],
         overides: {
-            "right_pauldron_embeleshments": spr_cata_shoulder_hanging_leather_right,
             "tabbard": spr_cata_tabbard_leather,
         },
         subcomponents: [
             [
-                spr_blank,
                 spr_cata_shoulder_hanging_leather_right_tips,
             ],
         ],
@@ -1695,12 +1693,10 @@ global.modular_drawing_items = [
         body_types: [2],
         armours: ["Cataphractii"],
         overides: {
-            "left_pauldron_embeleshments": spr_cata_shoulder_hanging_leather_left,
             "tabbard": spr_cata_tabbard_leather,
         },
         subcomponents: [
             [
-                spr_blank,
                 spr_cata_shoulder_hanging_leather_left_tips,
             ],
         ],
