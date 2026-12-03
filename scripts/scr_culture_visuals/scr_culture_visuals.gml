@@ -1680,11 +1680,7 @@ global.modular_drawing_items = [
         overides: {
             "tabbard": spr_cata_tabbard_leather,
         },
-        subcomponents: [
-            [
-                spr_cata_shoulder_hanging_leather_right_tips,
-            ],
-        ],
+        subcomponents: [[spr_cata_shoulder_hanging_leather_right_tips]],
         flip: false,
     },
     {
@@ -1695,11 +1691,7 @@ global.modular_drawing_items = [
         overides: {
             "tabbard": spr_cata_tabbard_leather,
         },
-        subcomponents: [
-            [
-                spr_cata_shoulder_hanging_leather_left_tips,
-            ],
-        ],
+        subcomponents: [[spr_cata_shoulder_hanging_leather_left_tips]],
         flip: false,
     },
     {

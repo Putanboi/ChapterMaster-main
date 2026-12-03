@@ -312,7 +312,11 @@ function Roster() constructor {
                 }
             }
 
-            var _raid_allowable = ["Land Speeder", "Stormtalon", "Stormraven"];
+            var _raid_allowable = [
+                "Land Speeder",
+                "Stormtalon",
+                "Stormraven",
+            ];
             for (var i = 0; i < array_length(obj_ini.veh_race[co]); i++) {
                 var _allow = false;
                 if (obj_ini.veh_race[co][i] == 0) {
