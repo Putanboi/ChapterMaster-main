@@ -14,7 +14,7 @@ if ((menu == eMENU.MANAGE) && (managing > 0)) {
         if (man_sel[f] == 1) {
             if (man[f] == "man") {
                 unit = display_unit[f];
-                if (ma_promote[f] == 0 && (!unit.IsSpecialist(SPECIALISTS_RANK_AND_FILE)) && (!unit.IsSpecialist(SPECIALISTS_SQUAD_LEADERS)) && (!unit.IsSpecialist(SPECIALISTS_VETERANS))) {
+                if (ma_promote[f] == 0 && (!unit.IsSpecialist(SPECIALISTS_RANK_AND_FILE)) && (!unit.IsSpecialist(SPECIALISTS_SQUAD_LEADERS)) && (!unit.IsSpecialist(SPECIALISTS_VETERANS)) && (!array_contains(auxilia_roles(), unit.role()))) {
                     sel_promoting = -1;
                 }
             }
@@ -23,6 +23,9 @@ if ((menu == eMENU.MANAGE) && (managing > 0)) {
                 otha = 1;
             }
             if ((ma_role[f] == "Sister of Battle") || (ma_role[f] == "Sister Hospitaler") || (ma_role[f] == "Ranger")) {
+                otha = 1;
+            }
+            if (array_contains(auxilia_roles(), ma_role[f])) {
                 otha = 1;
             }
             if (otha > 0) {

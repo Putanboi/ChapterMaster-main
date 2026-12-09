@@ -199,6 +199,36 @@
             "standard": 5
         }
     },
+    "Flak Armour": {
+        "abbreviation": "FlkArm",
+        "armour_value": {
+            "artifact": 12,
+            "master_crafted": 11,
+            "standard": 10
+        },
+        "damage_resistance_mod": {
+            "artifact": 0,
+            "master_crafted": 0,
+            "standard": 0
+        },
+        "description": "A simple flak jacket of ablative plates and ballistic weave, the standard protection of the Astra Militarum rank and file. It turns aside shrapnel and glancing hits but offers little against a determined blow.",
+        "hp_mod": {
+            "artifact": 0,
+            "master_crafted": 0,
+            "standard": 0
+        },
+        "melee_mod": {
+            "artifact": 0,
+            "master_crafted": 0,
+            "standard": 0
+        },
+        "ranged_mod": {
+            "artifact": 0,
+            "master_crafted": 0,
+            "standard": 0
+        },
+        "renegade_buy": true
+    },
     "Light Power Armour": {
         "abbreviation": "LPwrArm",
         "armour_value": {

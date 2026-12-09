@@ -78,6 +78,25 @@ function find_stack_index(weapon_name, head_role = false, unit = "none") {
     return final_index;
 }
 
+function find_capped_stack_index(weapon_name, cap) {
+    for (var si = 1; si < array_length(wep); si++) {
+        if (wep[si] == weapon_name && wep_title[si] == "" && wep_num[si] < cap) {
+            return si;
+        }
+    }
+    for (var si = 1; si < array_length(wep); si++) {
+        if (wep[si] == "" && wep_title[si] == "") {
+            return si;
+        }
+    }
+    for (var si = 1; si < array_length(wep); si++) {
+        if (wep[si] == weapon_name && wep_title[si] == "") {
+            return si;
+        }
+    }
+    return -1;
+}
+
 /// @self Asset.GMObject.obj_pnunit
 function player_head_role_stack(stack_index, unit) {
     wep_title[stack_index] = unit.role();
@@ -231,7 +250,12 @@ function scr_player_combat_weapon_stacks() {
                 }
                 if (marine_casting[g] == false) {
                     var primary_ranged = marine_ranged[g][3]; //collect unit ranged data
-                    var weapon_stack_index = find_stack_index(primary_ranged.name, head_role, unit);
+                    var weapon_stack_index;
+                    if (array_contains(auxilia_roles(), unit.role())) {
+                        weapon_stack_index = find_capped_stack_index(primary_ranged.name, GUARD_VOLLEY_SIZE);
+                    } else {
+                        weapon_stack_index = find_stack_index(primary_ranged.name, head_role, unit);
+                    }
                     if (weapon_stack_index > -1) {
                         add_data_to_stack(weapon_stack_index, primary_ranged, marine_ranged[g][0], head_role, unit);
                         if (head_role) {

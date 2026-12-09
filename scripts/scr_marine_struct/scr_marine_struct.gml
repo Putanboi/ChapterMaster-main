@@ -620,6 +620,11 @@ function TTRPG_stats(faction, comp, mar, class = "marine", other_spawn_data = {}
         var unit_role = role();
         var arm = armour();
         var sz = 1;
+        if (array_contains(auxilia_roles(), unit_role)) {
+            // Auxilia are individual human units, not Marine squads, so they use less transport space.
+            size = 0.1;
+            return size;
+        }
         if (string_count("Dread", arm) > 0) {
             sz += 5;
         } else if (array_contains(global.list_terminator_armour, arm)) {

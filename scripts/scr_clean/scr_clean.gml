@@ -278,6 +278,15 @@ function damage_infantry(_damage_data, _shots, _damage, _hostile_armour_pierce) 
             }
             _modified_damage = round(_modified_damage * (1 - damage_resistance));
         }
+        var _cover_save = 0;
+        if (array_contains(auxilia_roles(), marine.role())) {
+            _cover_save = GUARD_COVER_SAVE;
+        } else if (marine.base_group == "astartes") {
+            _cover_save = MARINE_COVER_SAVE;
+        }
+        if (_cover_save > 0) {
+            _modified_damage = round(_modified_damage * (1 - _cover_save));
+        }
         if (_modified_damage < 0 && hostile_weapon == "Fleshborer") {
             _modified_damage = 1.5;
         }

@@ -1,5 +1,5 @@
 /// @self Asset.GMObject.obj_controller
-function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption, other_gear, home_spot, other_data = {}) {
+function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption, other_gear, home_spot, other_data = {}, skip_company_order = false) {
     // TODO: Refactor into TTRPG_stats methods; current struct migration is ongoing.
 
     var non_marine_roles = [
@@ -11,6 +11,8 @@ function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption
         "Ranger",
         "Ork Sniper",
         "Flash Git",
+        "Guardsman",
+        "Guard Sergeant",
     ];
     var _gear = {};
 
@@ -24,6 +26,17 @@ function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption
         // TODO: Implement logic for Auxiliary Soldier (Race 2.5, Renegade stats)
 
         switch (man_role) {
+            case "Guardsman":
+                spawn_exp = 10;
+                _unit = new TTRPG_stats("imperial_guard", target_company, _company_slot, "guardsman");
+                if (irandom(99) < 20) {
+                    _unit.alter_equipment({wep1: "Autogun"}, false, false);
+                }
+                break;
+            case "Guard Sergeant":
+                spawn_exp = 10;
+                _unit = new TTRPG_stats("imperial_guard", target_company, _company_slot, "guard_sergeant");
+                break;
             case "Skitarii":
                 spawn_exp = 10;
                 _unit = new TTRPG_stats("mechanicus", target_company, _company_slot, "skitarii");
@@ -89,6 +102,10 @@ function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption
         case "Sister Hospitaler":
             _name = global.name_generator.GenerateFromSet("imperial_female");
             break;
+        case "Guardsman":
+        case "Guard Sergeant":
+            _name = global.name_generator.GenerateFromSet("imperial_male");
+            break;
     }
 
     if (!array_contains(non_marine_roles, man_role)) {
@@ -111,8 +128,10 @@ function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption
         _unit.born = obj_ini.sector_handler.get_creation_year(18);
     }
 
-    with (obj_ini) {
-        scr_company_order(target_company);
+    if (!skip_company_order) {
+        with (obj_ini) {
+            scr_company_order(target_company);
+        }
     }
     _unit.update_health(_unit.max_health());
     return _unit;

@@ -4,6 +4,8 @@
 #macro EQUIPMENT_UNCHANGED  "no change"
 #macro NO_ITEM_IN_ARMOURY  "no_items"
 #macro INVALID_ITEM "invalid item"
+#macro AUXILIA_WEAPON_NOT_ALLOWED "auxilia_weapon_not_allowed"
+#macro AUXILIA_ROLE_RESTRICTED "auxilia_role_restricted"
 
 function qualities_are_same(_old_qual = "any", _new_qual = "standard"){
     return _new_qual == "any" || _new_qual == _old_qual;
@@ -20,6 +22,15 @@ function equipment_unchanged(_old_e_raw, _new_e, _new_is_arti, _old_qual, _new_q
         return true;
     }
     return false;
+}
+
+function guard_weapon_permitted(_role, _weapon) {
+    // Keep this aligned with Auxilia start_gear; weapon tags do not form a complete whitelist.
+    static _guard_infantry_weapons = ["Lasgun", "Autogun", "Hellgun", "Bayonet", "Guard Chainsword", "Laspistol"];
+    if (!array_contains(auxilia_roles(), _role)) {
+        return true;
+    }
+    return _weapon == "" || _weapon == ITEM_NAME_NONE || array_contains(_guard_infantry_weapons, _weapon);
 }
 
 function EquipOutcome(_success = true, _outcome_string = "success") constructor {
@@ -149,6 +160,14 @@ function scr_update_unit_weapon_one(new_weapon, _from_armoury = true, _to_armour
         }
     }
 
+    if (!guard_weapon_permitted(role(), new_weapon)) {
+        return new EquipOutcome(false, AUXILIA_WEAPON_NOT_ALLOWED);
+    }
+    var _weapon_data = gear_weapon_data("weapon", new_weapon, "all");
+    if (array_contains(auxilia_roles(), role()) && is_struct(_weapon_data) && _weapon_data.has_tag("veteran_guard_only") && role() != "Veteran Guard") {
+        return new EquipOutcome(false, AUXILIA_ROLE_RESTRICTED);
+    }
+
     if (equipment_unchanged(weapon_one(true), new_weapon, _is_artifact, weapon_one_quality, _quality)){
         return new EquipOutcome(false, EQUIPMENT_UNCHANGED);
     }
@@ -204,6 +223,14 @@ function scr_update_unit_weapon_two(new_weapon, _from_armoury = true, _to_armour
         if (new_weapon == EQUIPMENT_UNCHANGED || new_weapon == NO_ITEM_IN_ARMOURY){
             return new EquipOutcome(false, new_weapon);
         }
+    }
+
+    if (!guard_weapon_permitted(role(), new_weapon)) {
+        return new EquipOutcome(false, AUXILIA_WEAPON_NOT_ALLOWED);
+    }
+    var _weapon_data = gear_weapon_data("weapon", new_weapon, "all");
+    if (array_contains(auxilia_roles(), role()) && is_struct(_weapon_data) && _weapon_data.has_tag("veteran_guard_only") && role() != "Veteran Guard") {
+        return new EquipOutcome(false, AUXILIA_ROLE_RESTRICTED);
     }
 
     if (equipment_unchanged(weapon_two(true), new_weapon, _is_artifact, weapon_two_quality, _quality)){
@@ -456,6 +483,10 @@ function alter_unit_equipment(update_equipment, _from_armoury = true, _to_armour
             }
             if (_outcome.outcome == NO_ITEM_IN_ARMOURY) {
                 _missing_items += $"{_missing_items == "" ? "" : ","} {localize(_item)}";
+            } else if (_outcome.outcome == AUXILIA_WEAPON_NOT_ALLOWED) {
+                _outcome_desc += $"{_outcome_desc == "" ? "" : " "}{localize("Auxilia may not equip {0}.", [localize(_item)])}";
+            } else if (_outcome.outcome == AUXILIA_ROLE_RESTRICTED) {
+                _outcome_desc += $"{_outcome_desc == "" ? "" : " "}{localize("Only Veteran Guard may equip {0}.", [localize(_item)])}";
             }
 
             if (_success && _outcome.outcome != EQUIPMENT_UNCHANGED){
@@ -831,6 +862,8 @@ function UnitEquipment(equipment_set, _unit = noone) constructor {
 
         var _found = 0;
         var _wanted_item = item_names[slot];
+        var _has_weapon_restriction = false;
+        var _has_role_restriction = false;
         if (_wanted_item == "Assortment") {
             equipment_found_and_valid[slot] = true;
             return;
@@ -876,6 +909,13 @@ function UnitEquipment(equipment_set, _unit = noone) constructor {
                         _marines_without_exp++;
                     }
                 }
+                if (!_is_set && (slot == eEQUIPMENT_SLOT.WEAPON_ONE || slot == eEQUIPMENT_SLOT.WEAPON_TWO) && array_contains(auxilia_roles(), _unit.role())) {
+                    if (!guard_weapon_permitted(_unit.role(), _wanted_item)) {
+                        _has_weapon_restriction = true;
+                    } else if (_item.has_tag("veteran_guard_only") && _unit.role() != "Veteran Guard") {
+                        _has_role_restriction = true;
+                    }
+                }
                 if (!_dread_warning_sorted) {
                     if (_unit.is_dreadnought() && !_is_set && !(_item).has_tag("dreadnought")) {
                         equipment_found_and_valid[slot] = false;
@@ -891,7 +931,16 @@ function UnitEquipment(equipment_set, _unit = noone) constructor {
             }
         }
 
-        if (_found < needed_count) {
+        if (_has_role_restriction) {
+            equipment_found_and_valid[slot] = false;
+            warning += localize("Only Veteran Guard may equip {0}.", [localize(_wanted_item)]);
+        }
+        if (_has_weapon_restriction) {
+            equipment_found_and_valid[slot] = false;
+            warning += localize("Auxilia may not equip {0}.", [localize(_wanted_item)]);
+        }
+
+        if (_found < needed_count && !_has_weapon_restriction && !_has_role_restriction) {
             equipment_found_and_valid[slot] = false;
             warning += localize("Not enough {0}; {1} more are required.", [localize(_wanted_item), needed_count - _found]);
         }

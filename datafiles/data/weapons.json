@@ -122,6 +122,44 @@
         ],
         "value": 30
     },
+    "Autogun": {
+        "abbreviation": "Autogun",
+        "ammo": 12,
+        "arp": 1,
+        "attack": {
+            "artifact": 80,
+            "master_crafted": 70,
+            "standard": 60
+        },
+        "description": "A rugged solid-slug rifle stamped out by the million on forge and hive worlds, the same pattern carried by cultist rabbles across the sector. Hits as hard as a Lasgun in a rattling burst, but the crude drum holds a dozen rounds, and past mid range the spray wanders where a las-bolt still flies true.",
+        "melee_hands": 0,
+        "range": 10,
+        "ranged_hands": 1,
+        "spli": 3,
+        "tags": [
+            "rifle"
+        ],
+        "value": 1
+    },
+    "Bayonet": {
+        "abbreviation": "Bynt",
+        "ammo": 0,
+        "arp": 1,
+        "attack": {
+            "artifact": 22,
+            "master_crafted": 20,
+            "standard": 18
+        },
+        "description": "A short blade clamped to the muzzle of a lasgun. It gives a Guardsman something to thrust with when the foe closes, but against anything tougher than a grot it is little more than a desperate inconvenience.",
+        "melee_hands": 0,
+        "range": 1,
+        "ranged_hands": 0,
+        "spli": 0,
+        "tags": [
+            "knife"
+        ],
+        "value": 1
+    },
     "Boarding Shield": {
         "abbreviation": "BrdShld",
         "armour_value": {
@@ -968,6 +1006,28 @@
         ],
         "value": 60
     },
+    "Guard Chainsword": {
+        "abbreviation": "GdChSw",
+        "ammo": 0,
+        "arp": 1,
+        "attack": {
+            "artifact": 190,
+            "master_crafted": 150,
+            "standard": 120
+        },
+        "description": "A mass-produced chainsword issued to Astra Militarum officers and sergeants. Cruder and less potent than an Astartes blade, but a brutal close-quarters weapon in a guardsman's hands.",
+        "melee_hands": 1,
+        "range": 1,
+        "ranged_hands": 0,
+        "spli": 4,
+        "tags": [
+            "chain",
+            "sword",
+            "savage",
+            "boarding 1"
+        ],
+        "value": 3
+    },
     "Hand Flamer": {
         "abbreviation": "HndFlmr",
         "ammo": 4,
@@ -1183,7 +1243,9 @@
         "ranged_hands": 1,
         "spli": 3,
         "tags": [
-            "las"
+            "las",
+            "veteran_guard_only",
+            "requires_power_pack"
         ]
     },
     "Hellrifle": {
@@ -1535,6 +1597,25 @@
             "siege"
         ],
         "value": 15
+    },
+    "Lasgun": {
+        "abbreviation": "Lasgun",
+        "ammo": 40,
+        "arp": 1,
+        "attack": {
+            "artifact": 130,
+            "master_crafted": 110,
+            "standard": 60
+        },
+        "description": "The standard-issue weapon of the Astra Militarum. A rugged two-handed las weapon firing coherent energy beams, prized for its reliability and the ease of recharging its power packs in the field. Common, dependable, and unremarkable on its own.",
+        "melee_hands": 0,
+        "range": 12,
+        "ranged_hands": 1,
+        "spli": 1,
+        "tags": [
+            "las"
+        ],
+        "value": 2
     },
     "Laspistol": {
         "abbreviation": "Lpstl",

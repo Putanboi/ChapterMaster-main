@@ -36,6 +36,15 @@ function scr_special_view(command_group) {
         }
     }
 
+    if ((command_group == 16) || (command_group == 0)) {
+        var _auxilia = collect_role_group("all", "", false, { roles: auxilia_roles() });
+        for (var i = 0; i < array_length(_auxilia); i++) {
+            unit = _auxilia[i];
+            array_push(_already_used, unit.marine_number);
+            add_man_to_manage_arrays(_auxilia[i]);
+        }
+    }
+
     if ((command_group == 13) || (command_group == 0)) {
         // Librarium
         var libs = collect_role_group([SPECIALISTS_LIBRARIANS, true]);
@@ -82,7 +91,7 @@ function scr_special_view(command_group) {
                 }
             }
 
-            yep = !(_unit.IsSpecialist(SPECIALISTS_TECHS) || _unit.IsSpecialist(SPECIALISTS_CHAPLAINS) || _unit.IsSpecialist(SPECIALISTS_LIBRARIANS) || _unit.IsSpecialist(SPECIALISTS_APOTHECARIES));
+            yep = !(_unit.IsSpecialist(SPECIALISTS_TECHS) || _unit.IsSpecialist(SPECIALISTS_CHAPLAINS) || _unit.IsSpecialist(SPECIALISTS_LIBRARIANS) || _unit.IsSpecialist(SPECIALISTS_APOTHECARIES)) && !array_contains(auxilia_roles(), _unit.role());
             if (yep) {
                 add_man_to_manage_arrays(_unit);
             }

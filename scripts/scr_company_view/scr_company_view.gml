@@ -524,11 +524,11 @@ function company_manage_actions() {
                 _new_view += _change_value;
             }
         }
-        if (_new_view > 15) {
+        if (_new_view > 16) {
             _new_view = 1;
         }
         if (_new_view == 0) {
-            _new_view = 15;
+            _new_view = 16;
         }
         switch_view_company(_new_view);
     }
@@ -553,6 +553,8 @@ function ui_manage_hotkeys() {
             switch_view_company(14);
         } else if (press_exclusive(ord("Y"))) {
             switch_view_company(15);
+        } else if (press_exclusive(ord("U"))) {
+            switch_view_company(16);
         }
     }
 }

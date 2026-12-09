@@ -1,7 +1,8 @@
 # Propuesta de fix: disposicion y compras de activos externos (fork Indomitus)
 
-Documento de trabajo interno. NO forma parte del juego y NO debe copiarse a `datafiles/`,
-`scripts/`, `objects/` ni `docs/` del proyecto.
+Documento de trabajo interno. NO forma parte del juego ni debe copiarse a `datafiles/`,
+`scripts/` u `objects/` como contenido del juego. Se conserva en `docs/` como referencia
+historica.
 
 Fecha de elaboracion: 2026-12-02.
 Base de trabajo: fork local `Otros Forks (NO TOCAR TODAVIA)/Chapter-Master-1.5-Adeptus-Indomitus-main`
@@ -9,6 +10,21 @@ Base de trabajo: fork local `Otros Forks (NO TOCAR TODAVIA)/Chapter-Master-1.5-A
 usuario del crash de dibujo (`grid_draw_unit`, `_x`/`_y` -> `_cx`/`_cy`).
 Alcance: solo `scripts/scr_trade/scr_trade.gml`, `scripts/scr_diplomacy_helpers/scr_diplomacy_helpers.gml`
 y `scripts/macros/macros.gml`. No toca el combate ni el grid.
+
+## Estado y alcance vigente
+
+Este documento conserva una propuesta historica de coste de disposicion con suelo; no es
+una especificacion aprobada para implementar. La decision posterior para la Auxilia esta
+en `PLAN_IMPLEMENTACION_AUXILIA.md`: la disposicion solo abre el acceso a la leva, y la
+compra de Guardsmen no la reduce. No se debe implementar `alter_disposition_floored` para
+la leva.
+
+La nota final del usuario expresa preferencia por no cobrar disposicion en las compras y
+por conservar los requisitos actuales. Por ello, la regla de coste con suelo de esta
+propuesta queda superada como politica de compra: no implementar el helper ni los costes
+de disposicion descritos abajo para Guardsmen, Leman Russ o Basilisk. Los cambios de
+limites de compra que solicita esa nota son un trabajo posterior y no estan especificados
+en este documento.
 
 ---
 
@@ -274,7 +290,11 @@ que no cobran disposicion (Skitarii 15, Techpriest 450, Hermanas 40, Hospitalero
 | Sistema de "credito" de favores (la disposicion gastada se recupera al ganar favor) | Es la solucion mas limpia a largo plazo, pero introduce estado nuevo en 4 sitios (creacion, combate, diplomacia, trade) y mas superficie de bugs. Se deja como posible segunda iteracion |
 | Cobrar todo en requisition y borrar el coste de disposicion | Pierde el sabor "el material de guerra de la Forja cuesta confianza", que es justo lo que el autor quiso contar en `scr_trade.gml:146-147` |
 
-## 7. Como verificar
+## 7. Verificacion de la propuesta original (historica)
+
+Los pasos siguientes verifican el diseno antiguo con coste de disposicion y suelo. Como
+ese diseno fue descartado por la nota final del usuario, no deben usarse como criterios de
+aceptacion de la Auxilia ni como autorizacion para implementar esos costes.
 
 El fork trae el cheatcode `dep` (`obj_controller/Step_0.gml:88-92`), que pone todas las
 disposiciones en 100: sirve para colocar cualquier caso de prueba sin tener que jugar hasta el
@@ -292,16 +312,19 @@ estado que interesa.
 6. Comprobar con un capitulo con rasgo de multiplicador de disposicion que el coste se multiplica pero
    no baja del suelo.
 
-## 8. Decisiones pendientes para el usuario
+## 8. Decisiones y seguimiento
 
-1. **El suelo, en el umbral exacto o un punto por encima.** Con el suelo en el umbral, una faccion
-   que esta justo en su umbral compra a coste cero de disposicion (el precio real es la requisicion).
-   Con el suelo en `umbral + 1`, la compra siempre muerde algo, pero una faccion en el umbral exacto
-   pierde el acceso a ese mismo activo tras la primera compra. La propuesta usa el umbral exacto.
-2. **El umbral del Basilisk**: 50 (recomendado, sin cambio) o 45 (mas accesible).
-3. **Si el cambio 4 entra o si la recuperacion de disposicion se deja como esta.** Sin cambio, la
-   disposicion sigue sin recuperarse sola: el suelo evita la trampa, pero un jugador que gaste su
-   margen sigue necesitando una audiencia, un regalo o un planeta que limpiar.
+Las alternativas de esta propuesta quedan resueltas por la respuesta final del usuario:
+
+1. **Coste de compra:** no cobrar disposicion. Se descarta el suelo y cualquier coste de
+   disposicion por unidad o por lote.
+2. **Requisitos:** conservar los requisitos actuales, incluido el gate de 50 para el
+   Basilisk. No se propone bajar ese umbral.
+3. **Recuperacion de disposicion:** no se cambia en este trabajo; al no cobrarla en las
+   compras, el modelo de recuperacion queda fuera del alcance.
+4. **Limites de compra:** revisar por separado los topes de cada unidad para permitir
+   compras en lote, en especial Techpriests y Skitarii. Este documento no especifica ese
+   cambio.
 
 ## Lo que dice el jugador profesional de 1200 turnos
 

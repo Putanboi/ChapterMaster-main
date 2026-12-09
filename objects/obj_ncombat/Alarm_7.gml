@@ -411,6 +411,16 @@ try {
         }
     }
 
+    if (!defeat && obj_ncombat.player_unit_index.has_role("Guardsman")) {
+        var _guardsmen = obj_ncombat.player_unit_index.role_index[$ "Guardsman"];
+        for (var gi = 0; gi < array_length(_guardsmen); gi++) {
+            var _guardsman = _guardsmen[gi];
+            if (_guardsman.hp() > 0) {
+                _guardsman.add_exp(GUARD_BATTLE_XP);
+            }
+        }
+    }
+
     if (combat_debugger.active) {
         combat_debugger.flush({enemy_name: enem, defeat: defeat, turns: turn_count, player_start: player_max, player_end: player_forces});
     }

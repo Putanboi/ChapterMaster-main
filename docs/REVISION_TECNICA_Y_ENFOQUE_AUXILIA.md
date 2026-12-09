@@ -12,11 +12,12 @@ Estado: analisis y enfoque propuesto. No se ha modificado codigo del juego.
 ## 2. Contexto de revision
 
 - Rama revisada: `Auxilia`.
-- HEAD al revisar: `39d75e21ccf1a619e70e5137cb3223c07cc9a00e` (`Parte 3.75`).
+- HEAD de codigo revisado antes de los cambios documentales: `3b1c271af`
+  (`Documentacion`).
 - El plan identifica como base `30fe9d09dca685316bbcd106461ef51bbb6a7b6e`.
-- La comparacion entre esa base y HEAD no muestra cambios de codigo fuente; los cambios
-  existentes son `.gitignore` y archivos PNG. Aun asi, cada fase debe partir del HEAD
-  real de la rama y registrar su commit base.
+- La comparacion entre esa base y HEAD no muestra cambios de codigo fuente; incluye
+  documentacion, `.gitignore` y archivos PNG. Cada fase debe partir del HEAD real de la
+  rama y registrar su commit base.
 - El plan ya incorpora decisiones de precio, disposicion, cover save, sargentos,
   promociones, retratos y limite de compra.
 
@@ -37,6 +38,21 @@ pero requieren decisiones y pruebas de balance propias.
 La implementacion debe seguir las dependencias del plan, no intentar completar toda la
 Auxilia en un solo cambio. Cada fase termina con una partida o prueba focalizada y un
 commit separado, segun la convencion del repositorio.
+
+Los "Pasos" de esta revision son una secuencia de preparacion y verificacion, no una
+segunda numeracion de fases. La numeracion canonica es la del plan:
+
+| Paso de esta revision | Fase canonica |
+|---|---|
+| 0. Preparar base y pruebas | Preparacion, no es una fase de implementacion |
+| 1. Datos y macros | Fase 0 |
+| 2. Creacion de unidades | Fase 1 |
+| 3. Compra y rendimiento | Fase 2 |
+| 4. Gestion y roster | Fases 3 y 4 |
+| 5. Combate y transporte | Fase 5 |
+| 6. Experiencia y promocion | Fase 6 |
+| 7. Restricciones de equipo | Fase 7 |
+| 8. Retratos, cheats y regresion final | Fases 8 y 9 |
 
 ### Paso 0. Confirmar la base y preparar la prueba
 
@@ -61,8 +77,10 @@ Salida esperada: datos cargados sin errores y equipo visible en el Armamentarium
 
 Anadir Guardsman y Guard Sergeant a la ruta de creacion existente. Comprobar el orden del
 constructor, el equipo inicial, `allegiance`, los nombres, salud, ubicacion y contadores
-de Marines. Para las creaciones en lote, omitir la ordenacion repetida y ejecutarla una
-vez al final.
+de Marines. Para las creaciones en lote, usar el parametro opcional
+`skip_company_order = false` de `scr_add_man`, pasar `true` y ejecutar la ordenacion una
+vez al final. No inspeccionar campos opcionales de `other_data` ni anadir guardas de tipo
+en esta ruta interna: los errores de contrato deben hacerse visibles.
 
 Salida esperada: se pueden crear unidades de prueba sin compra, sin congelar el juego y
 sin contarlas como Marines del Chapter.
@@ -108,12 +126,10 @@ Guardia, salvo el cambio de Astartes que el plan declara intencional.
 
 ### Paso 6. Experiencia y promocion
 
-Dar experiencia solo tras una victoria y solo a Guardsmen que sobrevivieron y realmente
-participaron. Antes de implementar, verificar si el indice de unidades de la batalla
-conserva esa lista despues de la limpieza. Usar solo `location_string == battle_loc`
-podria incluir unidades estacionadas en el lugar que no fueron desplegadas; si ese caso
-es posible, usar la lista de participantes o definir explicitamente que tambien reciben
-XP.
+Dar experiencia solo tras una victoria y solo a Guardsmen supervivientes del indice real
+de participantes (`obj_ncombat.player_unit_index`). `add_unit_to_battle` agrega ahi las
+unidades seleccionadas; usar solo `location_string == battle_loc` incluiria unidades
+estacionadas en el lugar que no fueron desplegadas.
 
 Probar muerto, superviviente desplegado, reserva en otra ubicacion y unidad no desplegada
 en la misma ubicacion. Confirmar que la promocion afecta solo a Guardsmen elegibles y que
@@ -129,12 +145,9 @@ inicio y los rechazos desde el Armamentarium. No reutilizar un mensaje que indiq
 objeto no esta en stock si el motivo real es que el rol no puede usarlo; usar un resultado
 de rechazo apropiado y localizado.
 
-**Bloqueo previo a la implementacion:** el Hellgun ya es equipo inicial del Skitarii en
-`datafiles/data/unit_stats.json`. El gate propuesto en la seccion 13.2 permite el Hellgun
-solo a Veteran Guard y, por tanto, puede impedir que Skitarii lo equipe. El permiso debe
-conservar el uso actual del Skitarii, ademas de permitirlo al Veteran Guard y denegarlo
-al Guardsman normal. Debe haber una prueba explicita de que un Skitarii sigue naciendo con
-Hellgun.
+**Correccion incorporada al plan:** el Hellgun debe seguir permitido para Skitarii, que
+lo tiene como equipo inicial, y para Veteran Guard; Guardsman basico no puede equiparlo.
+La prueba de regresion debe verificar que Skitarii nace con Hellgun.
 
 Salida esperada: las restricciones nuevas afectan solo a los roles previstos y no quitan
 equipo existente a otras facciones.
@@ -149,30 +162,36 @@ rendimiento.
 Salida esperada: flujo jugable completo y resultados de cada punto de la lista de
 verificacion del plan.
 
-## 5. Aclaraciones que recomiendo incorporar antes de implementar
+## 5. Resultado de la revision y puntos pendientes
 
-1. **Hellgun y Skitarii:** corregir la regla para conservar el equipo inicial del Skitarii
-   y anadir esa regresion a las pruebas.
-2. **XP por participacion:** precisar si la elegibilidad depende de haber sido desplegado
-   o solo de estar en la ubicacion de batalla. La verificacion del plan dice
-   "disputo el combate", que es mas restrictivo que una comprobacion de ubicacion.
-3. **Cover save:** describirlo como reduccion de dano determinista si se mantiene la
-   formula propuesta; evitar decir que se "tira" una salvacion.
-4. **Sargento:** con la decision actual de no dar ordenes, buffs ni aura, el sargento no
-   comanda mecanicamente una escuadra. Es una unidad individual incluida a razon de uno
-   por cada diez Guardsmen, no un lider al que el motor asigne hombres.
-5. **HWT:** la fase opcional mezcla Heavy Weapons Team y Guard Squad bajo vida agrupada.
-   Recomiendo evaluarlos por separado. Un HWT puede ser una sola entidad del roster que
-   representa una dotacion y un arma, mientras que Guard Squad representa varias armas
-   individuales y requiere modelar su fuerza restante. La dotacion exacta, el arma,
-   formacion, coste y reglas de equipo del HWT deben decidirse antes de esa fase.
-6. **Variedad de armas:** Plasma Gun y HWT con armas montadas no forman parte del alcance
-   base actual. Si se quieren incluir, anadir una fase posterior para composicion de
-   armas especiales y otra para HWT, con proporciones, limites y balance definidos.
-7. **Consistencia documental:** la seccion 19 se titula "Decisiones abiertas (Ya se
-   cerraron)" y aun contiene una frase que dice que ninguna decision bloquea las fases 0
-   y 1. Tambien queda una pregunta incrustada sobre el sargento. Limpiar esos textos para
-   que el documento sea una especificacion inequivoca.
+1. **JSON de Lasgun:** se corrigio el delimitador de cierre del objeto `attack`.
+2. **Hellgun y Skitarii:** el plan permite el arma a Skitarii y Veteran Guard y exige una
+   prueba de que el equipo inicial del Skitarii no cambia.
+3. **XP inicial:** Guardsman y Guard Sergeant reciben 10 XP al crearse. Con umbral 90 y
+   5 XP por victoria, se requieren 16 victorias adicionales, no 18.
+4. **Cover save:** es una reduccion determinista por impacto. La decision del 15% para
+   Astartes ya esta cerrada y es un cambio global intencional; no depende de reclutar
+   Auxilia.
+5. **Sargento:** no comanda mecanicamente una escuadra. Es una unidad individual; el ratio
+   de uno por diez no crea una asignacion de unidades.
+6. **HWT y variedad de armas:** Heavy Weapons Teams y Plasma Guns siguen fuera de la
+   primera entrega. Se recomienda separar el diseno del HWT del Guard Squad con vida
+   agrupada.
+7. **Disposicion:** la propuesta con suelo es historica y no debe implementarse. La
+   preferencia vigente es no cobrar disposicion en compras y conservar los requisitos;
+   los limites de compra de otras unidades quedan como seguimiento separado.
+8. **Informe del fork:** `Sarge.png` existe; el problema documentado es la diferencia de
+   mayusculas entre archivo y ruta solicitada.
+9. **Consistencia:** el plan ahora aclara las decisiones cerradas, la respuesta sobre el
+   sargento y que las diez fases obligatorias son 0-9. Las fases opcionales 10-13 y la
+   fase 14 fuera de plan se cuentan aparte.
+10. **AGENTS.md y revision de Codex:** al implementar, conservar comentarios solo cuando expliquen por que y
+    no anadir guardas defensivas para fallos hipoteticos. La optimizacion de `scr_add_man`
+    usa un parametro booleano opcional, sin `is_struct` ni `variable_struct_exists` sobre
+    `other_data`. Eliminar comprobaciones de tipo en referencias internas que el flujo ya
+    garantiza; conservarlas solo donde hay un caso real documentado, como una consulta de
+    arma que devuelve `false` si no encuentra el item. La carga dinamica de retratos debe
+    registrar un error si el recurso no existe.
 
 ## 6. Criterio para avanzar entre fases
 
@@ -189,6 +208,6 @@ alcance para ocultar un fallo ni revertir trabajo ajeno a la Auxilia.
 
 ## 7. Estado de esta revision
 
-Este documento registra un enfoque propuesto para recibir comentarios del equipo. No es
-aprobacion automatica del plan ni autorizacion para implementar sin revisar los puntos
-bloqueantes de la seccion 5. No se ha cambiado el plan original ni el codigo del juego.
+Este documento registra la revision y el enfoque propuesto para comentarios del equipo.
+La revision se actualizo contra HEAD `3b1c271af`. Los cambios de esta tarea corrigen
+documentacion; no se ha modificado codigo del juego.

@@ -476,6 +476,28 @@ function scr_draw_unit_image(_background = false) {
             draw_sprite(spr_skitarii, 0, x_surface_offset, y_surface_offset);
         }
     }
+    if (role() == "Guardsman" || role() == "Veteran Guard") {
+        if (!variable_global_exists("guardsman_portrait")) {
+            global.guardsman_portrait = sprite_add(working_directory + "/images/units/guardsman.png", 1, false, false, 0, 0);
+            if (!sprite_exists(global.guardsman_portrait)) {
+                LOGGER.error("Failed to load images/units/guardsman.png");
+            }
+        }
+        if (sprite_exists(global.guardsman_portrait)) {
+            draw_sprite(global.guardsman_portrait, 0, x_surface_offset, y_surface_offset);
+        }
+    }
+    if (role() == "Guard Sergeant") {
+        if (!variable_global_exists("sarge_portrait")) {
+            global.sarge_portrait = sprite_add(working_directory + "/images/units/sarge.png", 1, false, false, 0, 0);
+            if (!sprite_exists(global.sarge_portrait)) {
+                LOGGER.error("Failed to load images/units/sarge.png");
+            }
+        }
+        if (sprite_exists(global.sarge_portrait)) {
+            draw_sprite(global.sarge_portrait, 0, x_surface_offset, y_surface_offset);
+        }
+    }
     surface_reset_target();
     shader_reset();
 

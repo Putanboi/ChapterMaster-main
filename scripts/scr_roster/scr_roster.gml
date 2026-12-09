@@ -126,6 +126,9 @@ function Roster() constructor {
                             _valid_type = _allow_dreadnoughts;
                         }
                     }
+                    if (array_contains(auxilia_roles(), _unit.role())) {
+                        _valid_type = array_contains(_valid_squad_types, "guardsman");
+                    }
                 }
 
                 if (_unit.ship_location > -1) {
@@ -307,6 +310,10 @@ function Roster() constructor {
                                 array_push(_squads, "dreadnought");
                                 new_squad_button("Dreadnought", "dreadnought");
                             }
+                        }
+                        if (array_contains(auxilia_roles(), _unit.role()) && !array_contains(_squads, "guardsman")) {
+                            array_push(_squads, "guardsman");
+                            new_squad_button("Guardsman", "guardsman");
                         }
                     }
                 }
@@ -663,6 +670,9 @@ function add_unit_to_battle(unit, is_local) {
         }
         col = max(obj_controller.bat_assault_column, obj_controller.bat_command_column, obj_controller.bat_honor_column, obj_controller.bat_dreadnought_column, obj_controller.bat_veteran_column);
     }
+    if (array_contains(auxilia_roles(), _unit_role)) {
+        col = obj_controller.bat_hire_column;
+    }
 
     targ = instance_nearest(col * 10, 240, obj_pnunit);
 
@@ -786,4 +796,39 @@ function add_vehicle_to_battle(company, veh_index, is_local) {
             targ.veh_ac[targ.veh] = round(targ.veh_ac[targ.veh] * 1.1);
         }
     }
+
+}
+
+/// @function auxilia_roles
+/// @description Roles managed in the Auxilia view rather than Headquarters.
+/// @returns {array}
+function auxilia_roles() {
+    static _roles = ["Guardsman", "Guard Sergeant", "Veteran Guard"];
+    return _roles;
+}
+
+function promote_guardsman_to_veteran(_unit) {
+    _unit.update_role("Veteran Guard");
+    _unit.stat_boosts({
+        ballistic_skill: 8,
+        constitution: 6,
+        dexterity: 4
+    });
+}
+
+function promote_auxilia_to_veteran(_company = undefined) {
+    var _troops = collect_role_group("all", "", false, { roles: ["Guardsman"] });
+    var _count = 0;
+    for (var _i = 0; _i < array_length(_troops); _i++) {
+        var _unit = _troops[_i];
+        if (_company != undefined && _unit.company != _company) {
+            continue;
+        }
+        if (_unit.experience < GUARD_VETERAN_XP) {
+            continue;
+        }
+        promote_guardsman_to_veteran(_unit);
+        _count++;
+    }
+    return _count;
 }

@@ -37,9 +37,11 @@ El sistema 2 es infraestructura de regiones que **solo existe en Indomitus**. El
 | `scripts/macros/macros.gml` | 6 `GUARD_SQUAD_SIZE 10`, 11 `GUARD_HEAVY_WEAPONS_TEAM_SIZE 3`, 18 `GUARD_COVER_SAVE 0.4`, 19 `MARINE_COVER_SAVE 0.15`, 36 `GUARD_BATTLE_XP 5`, 37 `GUARD_KILL_XP 15`, 38 `GUARD_VETERAN_XP 90`, 196 `GUARD_DEFENCE_WEIGHT 3`, 473 `GUARD_VOLLEY_SIZE 100`, 485 `GUARD_DOOM 0.7` | Todos los numeros del sistema. |
 | `scripts/scr_boot_sequence/scr_boot_sequence.gml` | 80 | Carga `unit_stats.json` a `global.base_stats`. |
 
-Nota: **no existe `sarge.png`**. El retrato del sargento (linea 551 de
-`scr_draw_unit_image.gml`) intenta cargar `images/units/sarge.png`, falla en silencio y
-el sargento se dibuja sin retrato. Bug real del fork, no lo copies tal cual.
+Correccion de errata: el retrato del sargento si existe como
+`datafiles/images/units/Sarge.png`. El codigo del fork solicita `sarge.png`; la diferencia
+de mayusculas funciona en Windows, pero puede fallar en sistemas de archivos sensibles a
+mayusculas. Al portar el recurso, el nombre del archivo y la ruta solicitada deben
+coincidir exactamente.
 
 ### Capa 2. Creacion de la unidad
 
@@ -209,7 +211,7 @@ grid, aqui es donde se engancha la Guardia.
 | `guard_kills` y veterania | `objects/obj_ncombat/Create_0.gml`, `objects/obj_ncombat/Alarm_7.gml`, `scripts/scr_shoot/scr_shoot.gml` | |
 | Rama de promocion de la Auxilia | `scripts/scr_promote/scr_promote.gml` | |
 | Excepcion del veto de promocion | `objects/obj_controller/Alarm_6.gml` | |
-| Retratos | `datafiles/images/units/guardsman.png`, `guardsman_head.png` | Copiar del fork. `sarge.png` no existe en el fork, hay que crearlo o renunciar a el. |
+| Retratos | `datafiles/images/units/guardsman.png`, `guardsman_head.png` | Copiar del fork. Correccion: el retrato del sargento existe como `Sarge.png`; igualar las mayusculas de archivo y ruta al portarlo. |
 
 ---
 
@@ -307,6 +309,10 @@ Todo lo de la Capa 7, mas las reglas de cobertura del grid y el perfil `guardsme
 
 ## PARTE 4. Decisiones abiertas
 
+Esta lista describe preguntas abiertas durante la investigacion inicial. Las decisiones
+vigentes para la implementacion de la Auxilia estan cerradas en
+`PLAN_IMPLEMENTACION_AUXILIA.md`, que es la fuente de verdad para ese alcance.
+
 1. **Cuanto pesa una cabeza de guardia en requisition.** El fork usa 0.5 (500 por 1000) con
    override de probabilidad. Tu economia puede ser otra.
 2. **El gate de disposicion.** El fork pide 35 para la leva, 40 para el Leman Russ y 50
@@ -320,10 +326,12 @@ Todo lo de la Capa 7, mas las reglas de cobertura del grid y el perfil `guardsme
 4. **Si la leva incluye sargento, equipo pesado y Chimera.** El fork automatico mete 1
    sargento por 10, 1 HWT por 100 y 1 Chimera por 200. Es mucho peso logistico para lo que
    es una compra.
-5. **Que hace el sargento.** En el fork es un `Guard Squad` de 1 hombre con Chainsword, no
-   un oficial de mando: no da ordeles ni buffs. Es una foto de "mas dificil".
-6. **El retrato del sargento.** No existe `sarge.png` en el fork. O se crea, o el sargento
-   se dibuja con el retrato del guardsman.
+5. **Que hace el sargento.** `Guard Sergeant` es un rol individual distinto de
+   `Guard Squad`. El rol no da ordenes ni buffs; su plantilla tiene Chainsword y mejores
+   estadisticas que un Guardsman basico.
+6. **El retrato del sargento.** El fork incluye `Sarge.png`; el problema es que el codigo
+   solicita el nombre en minuscula. El plan de implementacion copia el archivo como
+   `sarge.png` para que coincidan.
 
 ---
 

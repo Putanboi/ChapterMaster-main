@@ -103,6 +103,40 @@ function scr_cheatcode(argument0) {
                         scr_add_man("Flash Git", 0, "", "", 0, true, "default");
                     }
                     break;
+                case "guardsman":
+                    repeat (real(cheat_arguments[0])) {
+                        scr_add_man("Guardsman", 0, "", "", 0, true, "home", {}, true);
+                    }
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                    break;
+                case "guardsquad":
+                    repeat (real(cheat_arguments[0])) {
+                        scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {}, true);
+                    }
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                    break;
+                case "veteranguard":
+                    var _vet_promoted = promote_auxilia_to_veteran();
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                    scr_popup(localize("Veteran Guard"), localize("Promoted {0} Guardsmen to Veteran Guard.", [_vet_promoted]), "");
+                    break;
+                case "guardxp":
+                    var _xp_amt = real(cheat_arguments[0]);
+                    if (_xp_amt <= 1) {
+                        _xp_amt = GUARD_VETERAN_XP;
+                    }
+                    var _grd_all = collect_role_group("all", "", false, { roles: ["Guardsman"] });
+                    for (var _gx = 0; _gx < array_length(_grd_all); _gx++) {
+                        _grd_all[_gx].add_exp(_xp_amt);
+                    }
+                    scr_popup(localize("Guard XP"), localize("Granted {0} experience to {1} Guardsmen.", [_xp_amt, array_length(_grd_all)]), "");
+                    break;
                 case "chaosfleetspawn":
                     spawn_chaos_warlord();
                     break;

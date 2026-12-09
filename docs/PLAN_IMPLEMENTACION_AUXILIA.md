@@ -2,22 +2,23 @@
 
 ## 0. Ficha del documento
 
-- Fecha: 2026-12-05. Revision 2: 2026-12-06. Revision 3: 2026-12-06 (ver seccion 24).
+- Fecha: 2026-12-05. Revisiones 2-5: 2026-12-06 a 2026-12-07. Revision 6: 2026-12-08
+  (ver seccion 24).
 - Estado: **plan solamente**. No se ha escrito codigo de juego. No hay commits de
   implementacion.
 - Destino: `ChapterMaster-main` (este repositorio), rama local.
 - Base del plan: `ChapterMaster-main` en `30fe9d09d` ("Ignore .codex-worktrees").
 - Origen del sistema: fork `Otros Forks (NO TOCAR TODAVIA)/Chapter-Master-1.5-Adeptus-Indomitus-main`
   (`refs/remotes/indomitus/main`, `d7d2023874c745f0d1652f87546f17b54dc5abb0`).
-- Informe previo: `Otros Forks (NO TOCAR TODAVIA)/GUARDIA_IMPERIAL_AUXILIA_INDOMITUS.md`
+- Informe previo: `docs/GUARDIA_IMPERIAL_AUXILIA_INDOMITUS.md`
   (mapa del sistema en el fork, 11 capas, lineas exactas).
-- Propuesta relacionada: `Otros Forks (NO TOCAR TODAVIA)/PROPUESTA_DISPOSICION_INDOMITUS.md`
+- Propuesta relacionada: `docs/PROPUESTA_DISPOSICION_INDOMITUS.md`
   (separar disposicion = permiso de requisicion = precio). Este plan aplica esa
   separacion al caso de la leva de Guardia.
 
-Este documento vive en la raiz de `Otros Forks (NO TOCAR TODAVIA)`, **fuera** de la carpeta
-del fork Indomitus. No es un asset del juego: no se copia a `datafiles/`, `scripts/`,
-`objects/` ni `docs/`.
+Este documento se conserva en `docs/`, separado de la carpeta del fork Indomitus. Es
+documentacion de planificacion, no un asset del juego: no se copia a `datafiles/`,
+`scripts/` ni `objects/`.
 
 ---
 
@@ -464,7 +465,7 @@ Bloques exactos (tomados del fork, con los numeros propuestos en la seccion 18):
             "artifact": 130,
             "master_crafted": 110,
             "standard": 60
-        ],
+        },
         "description": "The standard-issue weapon of the Astra Militarum. A rugged two-handed las weapon firing coherent energy beams, prized for its reliability and the ease of recharging its power packs in the field. Common, dependable, and unremarkable on its own.",
         "melee_hands": 0,
         "range": 12,
@@ -596,22 +597,27 @@ deja estado en el juego.
 crear N guardsmen es O(N^2). Con 1000 hombres eso es un freeze de varios segundos, y
 con 2000 es inservible.
 
-El fork Indomitus ya lo resolvio con una bandera `skip_company_order` en `other_data`.
-Se porta tal cual, porque es una optimizacion pura y no altera el resultado.
+Anadir a `scr_add_man` un parametro opcional `skip_company_order = false`, despues de
+`other_data`. El parametro explicito evita inspeccionar `other_data` o comprobar campos
+que pertenecen a un contrato interno; las llamadas existentes mantienen su comportamiento
+por el valor por defecto.
 
-En `scripts/scr_add_man/scr_add_man.gml`, sustituir las lineas 114-116:
+En `scripts/scr_add_man/scr_add_man.gml`, actualizar la firma y sustituir las lineas
+114-116:
 
 ```gml
-    // Re-sorting the whole company after every spawn is O(n) per call, which makes a
-    // bulk spawn O(n^2) and freezes at high counts. Callers doing a batch can pass
-    // other_data.skip_company_order and run scr_company_order once when finished.
-    var _skip_order = is_struct(other_data) && variable_struct_exists(other_data, "skip_company_order") && other_data.skip_company_order;
-    if (!_skip_order) {
+    if (!skip_company_order) {
         with (obj_ini) {
             scr_company_order(target_company);
         }
     }
 ```
+
+La firma queda `function scr_add_man(man_role, target_company, spawn_exp, spawn_name, corruption, other_gear, home_spot, other_data = {}, skip_company_order = false)`.
+Las llamadas que crean un lote pasan `{}` como `other_data` y `true` como noveno argumento,
+y llaman a `scr_company_order` una vez despues del lote. No anadir comprobaciones de tipo
+o de existencia de campos a esta ruta: si un llamador rompe el contrato, el error debe
+quedar visible.
 
 ### 7.2 Los roles de la Guardia
 
@@ -753,12 +759,12 @@ En `scripts/scr_trade/scr_trade.gml`, dentro de la rama `_opt.trade_type == "mer
                     // The Sector Governor raises the regiment straight from his homeworld
                     // PDF, so they muster at the chapter's home planet with no convoy.
                     repeat (_opt.number) {
-                        scr_add_man("Guardsman", 0, "", "", 0, true, "home", {skip_company_order: true});
+                        scr_add_man("Guardsman", 0, "", "", 0, true, "home", {}, true);
                     }
-                    // One Guard Sergeant musters with every full squad of GUARD_SQUAD_SIZE
-                    // guardsmen, raised from the same levy and attached to his men.
+                    // Muster one Guard Sergeant per full group of GUARD_SQUAD_SIZE
+                    // Guardsmen; this ratio does not assign a squad leader.
                     repeat (floor(_opt.number / GUARD_SQUAD_SIZE)) {
-                        scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {skip_company_order: true});
+                        scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {}, true);
                     }
                     with (obj_ini) {
                         scr_company_order(0);
@@ -883,8 +889,8 @@ esta variante.
    (`deal_chance = 0`, la tirada nunca es 0).
 5. La compra **no** baja la disposicion del Gobernador.
 6. Tras la compra hay 200 guardsmen en `obj_ini.TTRPG[0]`, mas 20 sargentos, y el juego
-   **no** se congela durante la compra (si se congela, falta el `skip_company_order` de
-   7.1).
+   **no** se congela durante la compra (si se congela, falta omitir la ordenacion por
+   unidad y ordenar una sola vez al final, como indica 7.1).
 
 ### 8.7 Rollback de la fase 2
 
@@ -1251,9 +1257,10 @@ hostile_damage, hostile_weapon, hostile_range, hostile_splash, hostile_armour_pi
 (`scr_clean.gml:136`) y `scr_shoot` (`scr_shoot.gml:97, 133, 184`) no calcula ninguna
 distancia.
 
-**Decision.** La primera version del cover save es **plana**, sin distancia: un
-porcentaje fijo del dano se pierde en cada disparo contra un guardia. No cambia ninguna
-firma de funcion, que es lo que hace que el cambio sea barato y reversible.
+**Decision.** La primera version del cover save es **plana**, sin distancia: reduce de
+forma determinista el dano de cada impacto. No es una tirada aleatoria para evitar el
+impacto. No cambia ninguna firma de funcion, que es lo que hace que el cambio sea barato
+y reversible.
 
 **Alcance (decision 3 de la seccion 19, cerrada):** el cover save alcanza a la Guardia
 (0.4) y a los Astartes (0.15). Ninguna otra unidad cambia.
@@ -1263,14 +1270,8 @@ despues de calcular `_modified_damage` (despues de la linea 280, antes del bloqu
 `Fleshborer`):
 
 ```gml
-        // Cover save. A fraction of incoming shots are treated as deflected by spacing,
-        // terrain and a low profile the model does not otherwise simulate. The Guard is
-        // trained to use cover and gets the full GUARD_COVER_SAVE; Astartes are bulky and
-        // hide poorly, so they get the weaker MARINE_COVER_SAVE. Rolled per shot, after
-        // armour, so it also blunts armour-piercing weapons that ignore flak entirely.
-        // Every other unit keeps the cover save it has today, which is none: the guard
-        // check has to be explicit, because unit_struct also holds Skitarii, Sororitas,
-        // Rangers and other auxiliaries that must not be touched.
+        // Keep this mitigation scoped to Guard roles and Astartes; other auxiliaries
+        // share this damage path but are not part of the balance change.
         var _cover_save = 0;
         if (array_contains(auxilia_roles(), marine.role())) {
             _cover_save = GUARD_COVER_SAVE;
@@ -1291,11 +1292,14 @@ dos grupos, porque el motor no tiene distancia (`scr_clean.gml:136` no la recibe
 `scr_shoot.gml:97, 133, 184` no la calcula):
 
 1. La Guardia (0.4), que es nueva: no hay balance existente que romper.
-2. Los Astartes (0.15), que es un **cambio de balance deliberado**: pasan a perder un 15%
-   del dano por impacto.
+2. Los Astartes (0.15), que reciben un **cambio de balance global deliberado**. Se aplica
+   tambien cuando el jugador no recluta ni despliega Guardia; no es un efecto condicionado
+   a que la Auxilia este presente.
 
 Todo lo demas (Skitarii, Sororitas, Rangers, Orks y cualquier otra unidad del jugador que
-comparte bloque) conserva el comportamiento actual, que es no tener cover save. Por eso
+comparte bloque) conserva el comportamiento actual, que es no tener cover save. La decision
+de dar el 15% a los Astartes ya esta cerrada y debe tratarse como un cambio global de balance.
+Por eso
 el `else if` tiene que comprobar `base_group == "astartes"` en vez de usar un `else`.
 
 La variante con distancia (la del fork) queda como mejora futura: requiere pasar la
@@ -1381,8 +1385,9 @@ misma pila. Para hacerlo bien habria que marcar cada pila con su propietario y r
 las bajas por rol, que es trabajo de motor y no de la Auxilia.
 
 Una regla entera (batallas sobrevividas) se puede explicar al jugador en una linea y no
-produce numeros raros. Con `GUARD_BATTLE_XP = 5` y `GUARD_VETERAN_XP = 90`, un
-guardsman necesita **18 victorias** para ascender.
+produce numeros raros. Con `GUARD_BATTLE_XP = 5` y `GUARD_VETERAN_XP = 90`, los
+Guardsmen se crean con 10 XP (`spawn_exp = 10` en la fase 1), por lo que necesitan
+**16 victorias adicionales** para llegar a 90 XP y ascender.
 
 **Consecuencia sobre los ficheros.** La fase 6 **no toca** `objects/obj_ncombat/Create_0.gml`
 ni `scripts/scr_shoot/scr_shoot.gml`. Solo toca `objects/obj_ncombat/Alarm_7.gml`,
@@ -1391,23 +1396,18 @@ ni `scripts/scr_shoot/scr_shoot.gml`. Solo toca `objects/obj_ncombat/Alarm_7.gml
 
 ### 12.2 El reparto de XP
 
-En `objects/obj_ncombat/Alarm_7.gml`, al final de la batalla, dar `GUARD_BATTLE_XP` a
-cada guardsman **superviviente** que estaba **en el lugar de la batalla**. Solo en
-victoria: si la batalla se pierde, nadie gana experiencia.
+En `objects/obj_ncombat/Alarm_7.gml`, al final de una victoria, dar `GUARD_BATTLE_XP`
+a cada Guardsman superviviente que participo en la batalla. La fuente de participantes
+debe ser `obj_ncombat.player_unit_index`, que se llena desde `add_unit_to_battle`;
+no se debe conceder XP solo por compartir `location_string` con `battle_loc`.
 
 El fork lo hace en sus lineas 11-23 (la parte de `GUARD_BATTLE_XP`); las lineas 25-43
 son la loteria de `GUARD_KILL_XP`, que no se portan.
 
-La estructura: recorrer las unidades que han estado en combate, filtrar las que siguen
-vivas, son de la Guardia y estan en el lugar de la batalla, y sumarles la experiencia.
-
-El "lugar de la batalla" se compara con `location_string` contra `obj_ncombat.battle_loc`,
-que es lo que hace el fork. En este repo `battle_loc` existe (`obj_ncombat/Create_0.gml:60`)
-y `location_string` es el campo de ubicacion del struct (`scr_marine_struct.gml:118`).
-
-Cuidado con **quien recibe el XP**: la leva de la Guardia que ha perdido (los muertos no
-reciben experiencia, como cualquier otra unidad) y las unidades que no han estado en la
-batalla (una leva en reserva no gana XP por una batalla que no disputo).
+La estructura: recorrer los Guardsmen indexados en `obj_ncombat.player_unit_index` (los
+roles se guardan en `role_index`), filtrar los que siguen vivos y sumarles la experiencia.
+Esto excluye tanto a los muertos como a las unidades que estaban en reserva o en la misma
+ubicacion pero no fueron seleccionadas para la batalla.
 
 ### 12.3 La promocion a Veterano
 
@@ -1468,7 +1468,7 @@ linea 2), anadir al principio:
         for (var _g = 0; _g < array_length(display_unit); _g++) {
             if (man_sel[_g] == 1 && man[_g] == "man" && ma_role[_g] == "Guardsman") {
                 var _grd = display_unit[_g];
-                if (is_struct(_grd) && _grd.experience >= GUARD_VETERAN_XP) {
+                if (_grd.experience >= GUARD_VETERAN_XP) {
                     promote_guardsman_to_veteran(_grd);
                     _vets++;
                 }
@@ -1508,11 +1508,12 @@ Ademas, los roles de la Guardia deben entrar en el recuento de "otros" (`otha`, 
 
 ### 12.6 Verificacion de la fase 6
 
-1. Tras ganar una batalla, los guardsmen **supervivientes y presentes en el lugar de la
-   batalla** ganan `GUARD_BATTLE_XP`.
+1. Tras ganar una batalla, los Guardsmen **supervivientes indexados como participantes**
+   en `obj_ncombat.player_unit_index` ganan `GUARD_BATTLE_XP`.
 2. Los guardsmen muertos en esa batalla **no** ganan experiencia.
-3. Los guardsmen que estaban en reserva en otro planeta **no** ganan experiencia.
-4. Con 90 de experiencia (18 victorias), el boton Promote de la vista 16 ofrece
+3. Los Guardsmen en reserva, incluso si comparten la ubicacion de batalla, **no** ganan
+   experiencia si no fueron incluidos en `player_unit_index`.
+4. Con 90 de experiencia (16 victorias desde los 10 XP iniciales), el boton Promote de la vista 16 ofrece
    "Veteran Guard".
 5. Al promover, el rol cambia a "Veteran Guard", las estadisticas suben y la unidad sigue
    en la Auxilia y en la linea Hirelings.
@@ -1541,9 +1542,8 @@ del fichero:
 ```gml
 /// @description Guard armoury discipline: auxilia infantry may only equip Guard-pattern
 /// weapons; every Astartes weapon (Bolters included) is off limits. Any role outside the
-/// Auxilia is unrestricted here. This gate also filters start_gear, so every weapon named
-/// in the guard unit templates (unit_stats.json) MUST stay on these lists or the unit
-/// spawns with an empty slot.
+/// Auxilia is unrestricted here. Every weapon named in the guard unit templates
+/// (unit_stats.json) must stay on these lists.
 /// @param {string} _role The unit role being equipped.
 /// @param {string} _weapon The weapon name being equipped.
 /// @returns {bool}
@@ -1580,16 +1580,21 @@ resolver el arma y antes de nada mas:
 
 ```gml
     var _weapon_data = gear_weapon_data("weapon", new_weapon, "all");
-    if (is_struct(_weapon_data) && _weapon_data.has_tag("veteran_guard_only") && (role() != "Veteran Guard")) {
+    if (array_contains(auxilia_roles(), role()) && is_struct(_weapon_data) && _weapon_data.has_tag("veteran_guard_only") && (role() != "Veteran Guard")) {
         return new EquipOutcome(false, NO_ITEM_IN_ARMOURY);
     }
 ```
 
+El gate de tag solo se aplica a roles de la Auxilia: Skitarii queda fuera de
+`auxilia_roles()` y conserva su Hellgun. Esto tambien importa al crear unidades: el
+constructor equipa `start_gear` antes de que `scr_add_man` asigne el rol, asi que la
+restriccion no debe bloquear el equipo inicial de roles ya existentes.
+
 **Firmas confirmadas en este repo**:
 - `gear_weapon_data(search_area, item, wanted_data, sub_class, quality_request, arti_struct)`
   (`scr_equipment_struct.gml:656`). Con `wanted_data = "all"` devuelve un
-  `EquipmentStruct`, que tiene `has_tag` (`:427`). Si el arma no existe, devuelve `false`,
-  asi que el `is_struct` es obligatorio.
+  `EquipmentStruct`, que tiene `has_tag` (`:427`). Si el arma no existe, devuelve `false`;
+  el `is_struct` documenta ese resultado real.
 - `EquipmentStruct` expone `tags` (`:49`), asi que el tag `veteran_guard_only` se puede
   leer directamente si hace falta.
 
@@ -1621,8 +1626,9 @@ implementa hasta que exista el item (fase opcional 11).
 
 1. Un guardsman no puede equiparse un Bolter desde el Armamentarium.
 2. Un Veteran Guard si puede.
-3. El mensaje de rechazo es claro.
-4. Las plantillas de `unit_stats.json` siguen siendo validas: el Guardsman nace con
+3. Un Skitarii sigue naciendo con Hellgun y puede volver a equiparlo.
+4. El mensaje de rechazo por arma no autorizada es claro y no se confunde con falta de stock.
+5. Las plantillas de `unit_stats.json` siguen siendo validas: el Guardsman nace con
    Lasgun y Bayonet (los dos en la lista), el sargento con Guard Chainsword y Laspistol
    (los dos en la lista). Si alguno no estuviera, la unidad naceria con el hueco vacio.
 
@@ -1637,7 +1643,7 @@ puro.
 
 ### 14.1 El retrato del guardsman
 
-Copiar del fork:
+El codigo espera estos archivos en el directorio de imagenes del juego:
 
 - `datafiles/images/units/guardsman.png`
 - `datafiles/images/units/guardsman_head.png` (solo para el grid, fase 14, fuera de plan)
@@ -1656,6 +1662,9 @@ Skitarii (linea 475-477) es el que se copia:
     if (role() == "Guardsman" || role() == "Veteran Guard") {
         if (!variable_global_exists("guardsman_portrait")) {
             global.guardsman_portrait = sprite_add(working_directory + "/images/units/guardsman.png", 1, false, false, 0, 0);
+            if (!sprite_exists(global.guardsman_portrait)) {
+                LOGGER.error("Failed to load images/units/guardsman.png");
+            }
         }
         if (sprite_exists(global.guardsman_portrait)) {
             draw_sprite(global.guardsman_portrait, 0, x_surface_offset, y_surface_offset);
@@ -1681,6 +1690,9 @@ pide en minuscula:
     if (role() == "Guard Sergeant") {
         if (!variable_global_exists("sarge_portrait")) {
             global.sarge_portrait = sprite_add(working_directory + "/images/units/sarge.png", 1, false, false, 0, 0);
+            if (!sprite_exists(global.sarge_portrait)) {
+                LOGGER.error("Failed to load images/units/sarge.png");
+            }
         }
         if (sprite_exists(global.sarge_portrait)) {
             draw_sprite(global.sarge_portrait, 0, x_surface_offset, y_surface_offset);
@@ -1708,7 +1720,7 @@ En `scripts/scr_cheatcode/scr_cheatcode.gml`, anadir casos junto a los demas mer
 ```gml
                 case "guardsman":
                     repeat (real(cheat_arguments[0])) {
-                        scr_add_man("Guardsman", 0, "", "", 0, true, "home", {skip_company_order: true});
+                        scr_add_man("Guardsman", 0, "", "", 0, true, "home", {}, true);
                     }
                     with (obj_ini) {
                         scr_company_order(0);
@@ -1716,7 +1728,7 @@ En `scripts/scr_cheatcode/scr_cheatcode.gml`, anadir casos junto a los demas mer
                     break;
                 case "guardsquad":
                     repeat (real(cheat_arguments[0])) {
-                        scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {skip_company_order: true});
+                        scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {}, true);
                     }
                     with (obj_ini) {
                         scr_company_order(0);
@@ -1828,7 +1840,7 @@ Resumen de todo lo que **no** se copia tal cual. Es la lista de trampas del port
 | `formation_block(ftype, col)` | `instance_nearest(col * 10, 240, obj_pnunit)` | `formation_block` no existe aqui |
 | `ftype = "hire"` / `"devastator"` | solo `col = obj_controller.bat_hire_column` | la columna ya codifica la posicion |
 | `scr_add_man(..., "home_planet", ...)` | `"home"` | el repo solo acepta `"home"`, `"default"` o un nombre de estrella |
-| `scr_add_man(..., {skip_company_order: true})` | igual, **pero hay que anadir el soporte** | el repo no tiene la bandera |
+| `scr_add_man(..., {}, true)` | nuevo parametro final `skip_company_order` | conservar `other_data` para su contrato actual y evitar introspeccion de campos |
 | `add_experience(n)` | `add_exp(n)` | el fork define las dos; este repo solo tiene `add_exp` (`scr_marine_struct.gml:1241`) |
 | `localize()` en algunos sitios, texto plano en otros | siempre `localize()`, tambien en `scr_popup` | `scr_popup` no traduce por si mismo (`scr_popup.gml:1`) |
 | `new_demand_buttons(35, ...)` con texto plano en el tooltip | `localize("{0} disposition required", ...)` | ya lo hace el repo en `scr_trade.gml:391` |
@@ -1855,7 +1867,7 @@ escriba la fase correspondiente.
 |---|---|---|---|
 | `GUARD_SQUAD_SIZE` | 10 | fork | un sargento por cada 10; tamano de escuadra |
 | `GUARD_BATTLE_XP` | 5 | fork | XP por batalla ganada |
-| `GUARD_VETERAN_XP` | 90 | fork | 18 victorias para ascender |
+| `GUARD_VETERAN_XP` | 90 | fork | 16 victorias desde los 10 XP iniciales |
 | `GUARD_VOLLEY_SIZE` | 100 | fork | disparadores por pila |
 | `GUARD_COVER_SAVE` | 0.4 | fork | 40% del dano reducido |
 | `MARINE_COVER_SAVE` | 0.15 | fork | 15% para los Astartes |
@@ -1906,10 +1918,10 @@ cheapos", D es la coherente, y es la que ha elegido el usuario (decision 1 de la
 
 ---
 
-## 19. Decisiones abiertas (Ya se cerraron)
+## 19. Decisiones cerradas
 
-Cada una tiene una propuesta por defecto en este plan. **Ninguna bloquea la fase 0 ni la
-fase 1**, asi que se pueden ir cerrando sobre la marcha.
+Las ocho decisiones de esta seccion estan cerradas por el usuario. No son preguntas
+pendientes para la implementacion.
 
 **Las ocho decisiones estan cerradas** por el usuario. Se dejan aqui con su eleccion y su
 por que, para que quede constancia y no como preguntas abiertas:
@@ -1953,9 +1965,9 @@ recibe 0.4 (es una unidad nueva, no hay balance existente que romper) y los Asta
 comparta bloque) conservan exactamente el comportamiento actual: **no tienen cover
 save**.
 
-El argumento del 15% para los Astartes: los Marines son enormes y developments, un cover
-save del 15% es plausible, y evita que el jugador note que sus Marines se vuelven mas
-fragiles en el momento en que aparece la Guardia.
+El 15% para los Astartes es un cambio global de balance elegido por el usuario. Se aplica
+tambien en partidas sin Guardia; no es una proteccion que se active o desactive al reclutar
+Auxilia.
 
 La alternativa (cover save **solo** para la Guardia) deja a los Astartes intactos. Es
 menos invasivo, pero hace que la Guardia sea artificialmente mas resistente que el resto
@@ -1982,9 +1994,9 @@ mas. El usuario lo eligio expresamente.
 
 Consecuencias: el sargento **no** entra en `SPECIALISTS_SQUAD_LEADERS`, no se registra
 como sargento de escuadra en el motor y no se le anade ningun bonus a los guardsmen de su
-escuadra. No hay que decidir alcance de aura ni como se propaga cuando las unidades se
-separan. Afecta a las fases 1 y 6.
-### Pregunta del usuario: Sigue comandando un squad cierto?
+escuadra. El ratio de uno por cada diez Guardsmen es solo la composicion de la leva: no
+crea una asignacion entre ese sargento y un grupo concreto. Por tanto, **no comanda una
+escuadra**, ni mecanicamente ni mediante una relacion de roster. Afecta a las fases 1 y 6.
 
 ### Decision 6. Retrato del sargento
 
@@ -2003,7 +2015,8 @@ lo eligio expresamente. Con 0.25 por cabeza, el maximo son 500 de requisicion y 
 sargentos.
 
 La optimizacion de `scr_add_man` de la seccion 7.1 es la que hace viable ese tope: sin
-`skip_company_order`, 2000 creaciones son O(N^2) y congelan el juego. Afecta a la fase 2.
+omitir la ordenacion por unidad, 2000 creaciones son O(N^2) y congelan el juego. Afecta
+a la fase 2.
 
 ### Decision 8. El contador de bajas de la Guardia
 
@@ -2099,10 +2112,11 @@ Explicitamente **no** se hace en este plan:
 
 ## 23. Resumen en una frase
 
-La Auxilia son **2 plantillas de rol** en `unit_stats.json`, **4 armas** y **1 armadura**,
-**9 macros**, un `switch` en `scr_add_man`, una rama en `scr_trade`, un grupo mas en la
-pantalla de gestion, dos ramas en el motor de combate y tres funciones de veterania: todo
-ello portable a este repo en 10 fases, cada una verificada y reversible por separado.
+La primera entrega tiene **10 fases obligatorias (0-9)**, cada una verificada y reversible
+por separado; las fases opcionales 10-13 y la fase 14 fuera de plan no forman parte de ese
+conteo. Incluye **2 plantillas de rol**, **4 armas** y **1 armadura**, **9 macros**, una
+ruta de creacion, una rama de comercio, una pantalla de gestion, cambios de combate y
+promocion a Veterano.
 
 ---
 
@@ -2115,6 +2129,8 @@ ello portable a este repo en 10 fases, cada una verificada y reversible por sepa
 | 3 | 2026-12-06 | Cierre de las decisiones 3 y 8 por el usuario: cover save para Guardia (0.4) y Astartes (0.15), y veterania solo por batallas sobrevividas. Ambas quedan marcadas como cerradas en la seccion 19. |
 | 4 | 2026-12-06 | Cierre de las decisiones 1 y 2 por el usuario: `GUARD_REQUISITION_PER_HEAD` = 0.25 (no 0.5 del fork) y disposicion solo como permiso (umbral 35, la compra no la baja). Se propagan a las secciones 3.6, 6.4, 8.1, 8.4, 8.6, 18.1, 18.2, 18.3, 19 y 20. |
 | 5 | 2026-12-07 | Cierre de las decisiones 4, 5, 6 y 7 por el usuario: un sargento por cada 10 guardsmen, sargento sin ordenes ni buffs ni aura, retrato `sarge.png` copiado del fork y `GUARD_TRADE_MAX` = 2000 (el tope del fork). Con el tope de 2000 se actualizan las secciones 6.4, 8.2, 8.4, 14.2, 18.1, 18.3, 19 y 20. La seccion 19 queda con las ocho decisiones cerradas. |
+| 6 | 2026-12-08 | Correcciones tecnicas: JSON de Lasgun; Hellgun permitido a Veteran Guard y Skitarii; progresion corregida a 16 victorias desde los 10 XP iniciales; XP limitado a supervivientes del indice real de participantes; cover save descrito como mitigacion determinista y cambio global deliberado para Astartes; respuesta explicita sobre el sargento; referencias de documentos y conteo de fases aclarados. |
+| 7 | 2026-12-08 | En respuesta a la revision de Codex, la optimizacion de `scr_add_man` usa el parametro opcional `skip_company_order` en lugar de inspeccionar `other_data`; se elimina la comprobacion defensiva sobre la referencia interna del Guardsman al promocionar. Se aclara que la proporcion de sargentos no crea una asignacion de escuadra. |
 
 
 

@@ -398,6 +398,9 @@ function company_specific_management() {
             case 15:
                 _company_name = localize("Armamentarium");
                 break;
+            case 16:
+                _company_name = localize("Auxilia");
+                break;
         }
     }
     // Draw the company followed by chapters name
@@ -1103,6 +1106,9 @@ function scr_ui_manage() {
                         break;
                     case 15:
                         fx = localize("Armamentarium");
+                        break;
+                    case 16:
+                        fx = localize("Auxilia");
                         break;
                     default:
                         fx = localize("Unknown");

@@ -25,6 +25,7 @@ function TradeAttempt(diplomacy) constructor {
         "Power Klaw": 50,
         "Ork Sniper": 30,
         "Flash Git": 60,
+        "Guardsman": GUARD_REQUISITION_PER_HEAD,
         "IOU": 1,
     };
     demand_options = [];
@@ -91,13 +92,25 @@ function TradeAttempt(diplomacy) constructor {
                 }
                 trading_object.requisition += _opt.number;
             } else if (_opt.trade_type == "merc") {
-                if (!struct_exists(trading_object, "mercenaries")) {
-                    trading_object.mercenaries = {};
+                if (_type == "Guardsman") {
+                    repeat (_opt.number) {
+                        scr_add_man("Guardsman", 0, "", "", 0, true, "home", {}, true);
+                    }
+                    repeat (floor(_opt.number / GUARD_SQUAD_SIZE)) {
+                        scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {}, true);
+                    }
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                } else {
+                    if (!struct_exists(trading_object, "mercenaries")) {
+                        trading_object.mercenaries = {};
+                    }
+                    trading_object.mercenaries[$ _type] = {
+                        quality: "standard",
+                        number: _opt.number,
+                    };
                 }
-                trading_object.mercenaries[$ _type] = {
-                    quality: "standard",
-                    number: _opt.number,
-                };
             } else if (_opt.trade_type == "arti") {
                 scr_add_artifact("random", "minor", true);
             } else if (_opt.trade_type == "planet_arti") {
@@ -406,6 +419,7 @@ function TradeAttempt(diplomacy) constructor {
             new_demand_buttons(0, "Recruiting Planet", "license", 1);
             new_demand_buttons(0, "License: Repair", "license", 1);
             new_demand_buttons(0, "License: Crusade", "license", 1);
+            new_demand_buttons(GUARD_DISPOSITION_GATE, "Guardsman", "merc", GUARD_TRADE_MAX);
             break;
         case 3:
             new_demand_buttons(40, "Minor Artifact", "arti", 1);
@@ -715,6 +729,35 @@ function TradeAttempt(diplomacy) constructor {
         }
 
         deal_chance = (100 - penalty) - (their_worth - (my_worth * dif_penalty));
+        if (diplomacy_faction == 2) {
+            var _guard_num = 0;
+            var _other_demand = false;
+            var _other_offer = false;
+            for (var gi = 0; gi < array_length(demand_options); gi++) {
+                if (demand_options[gi].number > 0) {
+                    if (demand_options[gi].data_label == "Guardsman") {
+                        _guard_num += demand_options[gi].number;
+                    } else {
+                        _other_demand = true;
+                    }
+                }
+            }
+            for (var oi = 0; oi < array_length(offer_options); oi++) {
+                if (offer_options[oi].number > 0 && offer_options[oi].trade_type != "req") {
+                    _other_offer = true;
+                    break;
+                }
+            }
+            if ((_guard_num > 0) && !_other_demand && !_other_offer) {
+                var _req_offered = 0;
+                for (var ri = 0; ri < array_length(offer_options); ri++) {
+                    if (offer_options[ri].data_label == "Requisition") {
+                        _req_offered += offer_options[ri].number;
+                    }
+                }
+                deal_chance = _req_offered >= ceil(_guard_num * GUARD_REQUISITION_PER_HEAD) ? 100 : 0;
+            }
+        }
         //LOGGER.debug($"{their_worth},{my_worth},{deal_chance}");
         var _chance = clamp(floor((deal_chance / 20)), 0, 6);
 

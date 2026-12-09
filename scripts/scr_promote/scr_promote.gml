@@ -1,5 +1,19 @@
 /// @self Id.Instance.obj_controller
 function setup_promotion_popup() {
+    if (managing == 16) {
+        var _vets = 0;
+        for (var _g = 0; _g < array_length(display_unit); _g++) {
+            if (man_sel[_g] == 1 && man[_g] == "man" && ma_role[_g] == "Guardsman") {
+                var _grd = display_unit[_g];
+                if (_grd.experience >= GUARD_VETERAN_XP) {
+                    promote_guardsman_to_veteran(_grd);
+                    _vets++;
+                }
+            }
+        }
+        scr_popup(localize("Veteran Guard"), localize("Promoted {0} Guardsmen to Veteran Guard.", [_vets]), "");
+        exit;
+    }
     if ((sel_promoting == 1) && (!instance_exists(obj_popup))) {
         /// @self Id.Instance.obj_popup
         var pip = instance_create(0, 0, obj_popup);
