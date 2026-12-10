@@ -10,6 +10,9 @@ function get_vehicle_size_map() {
         "Stormtalon": 10,
         "Stormraven": 20,
         "Fellblade": 30,
+        "Leman Russ": 10,
+        "Chimera": 10,
+        "Basilisk": 10,
         "Harlequin Troupe": 5,
     };
 

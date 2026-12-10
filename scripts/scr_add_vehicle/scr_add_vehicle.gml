@@ -152,6 +152,18 @@ function scr_add_vehicle(vehicle_type, target_company, otherdata = {}, weapon1 =
                     obj_ini.veh_wep2[target_company][good] = "Quad Linked Lascannon Sponsons";
                     obj_ini.veh_wep3[target_company][good] = "Twin Linked Heavy Bolter Mount";
                 }
+                if (vehicle_type == "Leman Russ") {
+                    obj_ini.veh_wep1[target_company][good] = "Battle Cannon";
+                    obj_ini.veh_wep2[target_company][good] = "Heavy Bolter";
+                }
+                if (vehicle_type == "Chimera") {
+                    obj_ini.veh_wep1[target_company][good] = "Multi-Laser";
+                    obj_ini.veh_wep2[target_company][good] = "Heavy Bolter";
+                }
+                if (vehicle_type == "Basilisk") {
+                    obj_ini.veh_wep1[target_company][good] = "Earthshaker Cannon";
+                    obj_ini.veh_wep2[target_company][good] = "Storm Bolter";
+                }
             }
 
             obj_ini.veh_hp[target_company][good] = 100;

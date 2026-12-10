@@ -108,6 +108,17 @@ function scr_company_order(company) {
             }
         }
 
+        // Auxilia squads contain ten Guardsmen and one Guard Sergeant.
+        _squadless_index = _squadless.index_roles();
+        _squadless = _squadless_index.turn_to_UnitGroup();
+        while (_squadless_index.role_count("Guardsman") >= GUARD_SQUAD_SIZE && _squadless_index.role_count("Guard Sergeant") > 0) {
+            var _aux_squad_result = _squadless.create_squad("guardsman_squad", false, "", false);
+            if (!_aux_squad_result[0]) {
+                break;
+            }
+            _squadless_index = _squadless.index_roles();
+        }
+
         _squadless = _squadless_index.turn_to_UnitGroup();
 
         if (_squadless.number() > 3) {
@@ -190,6 +201,9 @@ function role_hierarchy() {
         _roles[eROLE.SCOUT],
         _roles[eROLE.DREADNOUGHT],
         "Skitarii",
+        "Guard Sergeant",
+        "Guardsman",
+        "Veteran Guard",
         "Crusader",
         "Ranger",
         "Sister of Battle",

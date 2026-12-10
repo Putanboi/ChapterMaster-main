@@ -697,6 +697,17 @@ function add_vehicle_to_battle(company, veh_index, is_local) {
             col = obj_controller.bat_predator_column;
             new_combat.predators++;
             break;
+        case "Leman Russ":
+            col = obj_controller.bat_predator_column;
+            new_combat.predators++;
+            break;
+        case "Chimera":
+            col = obj_controller.bat_rhino_column;
+            new_combat.rhinos++;
+            break;
+        case "Basilisk":
+            col = obj_controller.bat_whirlwind_column;
+            break;
         case "Land Raider":
             col = obj_controller.bat_landraider_column;
             new_combat.land_raiders++;
@@ -752,6 +763,18 @@ function add_vehicle_to_battle(company, veh_index, is_local) {
         targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 3;
         targ.veh_hp_multiplier[targ.veh] = 3;
         targ.veh_ac[targ.veh] = 40;
+    } else if (obj_ini.veh_role[company][v] == "Leman Russ") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 3;
+        targ.veh_hp_multiplier[targ.veh] = 3;
+        targ.veh_ac[targ.veh] = 40;
+    } else if (obj_ini.veh_role[company][v] == "Chimera") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 2;
+        targ.veh_hp_multiplier[targ.veh] = 2;
+        targ.veh_ac[targ.veh] = 30;
+    } else if (obj_ini.veh_role[company][v] == "Basilisk") {
+        targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 1.5;
+        targ.veh_hp_multiplier[targ.veh] = 1.5;
+        targ.veh_ac[targ.veh] = 30;
     } else if (obj_ini.veh_role[company][v] == "Land Raider") {
         targ.veh_hp[targ.veh] = obj_ini.veh_hp[company][v] * 4;
         targ.veh_hp_multiplier[targ.veh] = 4;

@@ -436,6 +436,9 @@ function create_vehicle_ram_weapon(veh_type) {
         case "Whirlwind":
         case "Predator":
         case "Vindicator":
+        case "Leman Russ":
+        case "Chimera":
+        case "Basilisk":
         case "Stormraven":
             return new EquipmentStruct(
                 {

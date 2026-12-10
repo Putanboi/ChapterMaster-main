@@ -127,6 +127,9 @@ function add_vehicles_to_recovery() {
     var _vehicles_priority = {
         "Land Raider": 10,
         "Predator": 5,
+        "Leman Russ": 5,
+        "Chimera": 3,
+        "Basilisk": 3,
         "Whirlwind": 4,
         "Rhino": 3,
         "Land Speeder": 3,

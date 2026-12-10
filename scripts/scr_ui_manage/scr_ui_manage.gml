@@ -727,7 +727,7 @@ function scr_ui_manage() {
             squad_sel = -1;
             squad_sel_action = -1;
         }
-        if (man_size < 1) {
+        if (!array_contains(man_sel, 1)) {
             reset_manage_selections();
         }
         var unit;

@@ -74,6 +74,9 @@ function scr_start_load(fleet, load_from_star, load_options) {
         "Stormtalon",
         "Stormraven",
         "Fellblade",
+        "Leman Russ",
+        "Chimera",
+        "Basilisk",
     ];
     function load_vehicles(_companies, _equip, _ship, size) {
         obj_ini.veh_wid[_companies][_equip] = 0;

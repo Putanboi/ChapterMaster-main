@@ -114,6 +114,9 @@ function scr_management(argument0) {
             var nam = [
                 "Land Raider",
                 "Predator",
+                "Leman Russ",
+                "Chimera",
+                "Basilisk",
                 "Rhino",
                 "Land Speeder",
                 "Whirlwind",

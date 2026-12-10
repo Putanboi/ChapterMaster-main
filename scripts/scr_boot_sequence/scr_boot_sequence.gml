@@ -61,6 +61,8 @@ function boot_sequence() {
         global.update_checker.check();
     } else {
         global.update_checker.compiled = true;
+        global.logger.active_level = eLOG_LEVEL.DEBUG;
+        global.logger.file_logging_level = eLOG_LEVEL.DEBUG;
     }
 
     // Phase 4: Data loading (JSON, traits, dialogue)

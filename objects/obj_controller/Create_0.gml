@@ -1364,6 +1364,9 @@ if (_honour_guard_count > 0) {
 var _vehicle_display = [
     "Land Raider",
     "Predator",
+    "Leman Russ",
+    "Chimera",
+    "Basilisk",
     "Whirlwind",
     "Rhino",
     "Land Speeder",

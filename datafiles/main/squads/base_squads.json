@@ -65,6 +65,24 @@
     }
   },
 
+  "guardsman_squad": {
+    "Guardsman": {
+      "max": 10,
+      "min": 10
+    },
+    "Guard Sergeant": {
+      "max": 1,
+      "min": 1
+    },
+    "type_data": {
+      "display_data": "Guardsman {squad_name}",
+      "formation_options": [
+        "guardsman"
+      ],
+      "base": "tactical"
+    }
+  },
+
   "terminator_squad": {
     "Veteran Sergeant": {
       "max": 1,

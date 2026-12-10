@@ -52,7 +52,10 @@ function scr_vehicle_order(company_number) {
             || veh_role[company_number][i] == "Vindicator"
             || veh_role[company_number][i] == "Stormtalon"
             || veh_role[company_number][i] == "Stormraven"
-            || veh_role[company_number][i] == "Fellblade";
+            || veh_role[company_number][i] == "Fellblade"
+            || veh_role[company_number][i] == "Leman Russ"
+            || veh_role[company_number][i] == "Chimera"
+            || veh_role[company_number][i] == "Basilisk";
 
         if (_is_vehicle_role) {
             temp_race[company_number][vehicle_count] = veh_race[company_number][i];

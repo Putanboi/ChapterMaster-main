@@ -3379,6 +3379,69 @@
         ],
         "value": 100
     },
+    "Battle Cannon": {
+        "abbreviation": "BtlCannon",
+        "ammo": 12,
+        "arp": 4,
+        "attack": {
+            "artifact": 800,
+            "master_crafted": 700,
+            "standard": 650
+        },
+        "description": "A powerful battle tank cannon designed to destroy armoured targets and crush infantry formations.",
+        "melee_hands": 0,
+        "range": 18,
+        "ranged_hands": 0,
+        "spli": 8,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "explosive"
+        ],
+        "value": 40
+    },
+    "Earthshaker Cannon": {
+        "abbreviation": "Earthshkr",
+        "ammo": 8,
+        "arp": 3,
+        "attack": {
+            "artifact": 850,
+            "master_crafted": 750,
+            "standard": 700
+        },
+        "description": "A long-range artillery cannon designed to bombard targets from beyond the reach of most direct-fire weapons.",
+        "melee_hands": 0,
+        "range": 24,
+        "ranged_hands": 0,
+        "spli": 12,
+        "tags": [
+            "vehicle",
+            "heavy_ranged",
+            "explosive",
+            "siege"
+        ],
+        "value": 50
+    },
+    "Multi-Laser": {
+        "abbreviation": "MultiLaser",
+        "ammo": 18,
+        "arp": 2,
+        "attack": {
+            "artifact": 250,
+            "master_crafted": 200,
+            "standard": 150
+        },
+        "description": "A vehicle-mounted laser weapon that fires multiple beams in rapid succession.",
+        "melee_hands": 0,
+        "range": 10,
+        "ranged_hands": 0,
+        "spli": 8,
+        "tags": [
+            "vehicle",
+            "heavy_ranged"
+        ],
+        "value": 20
+    },
     "Typhoon Missile Launcher": {
         "abbreviation": "TyphMssl",
         "ammo": 6,

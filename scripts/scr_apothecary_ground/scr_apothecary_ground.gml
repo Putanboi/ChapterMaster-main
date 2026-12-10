@@ -220,7 +220,7 @@ function process_specialist_points() {
         if (array_contains(["Land Raider", "Stormraven", "Fellblade"], _role)) {
             forge_veh_maintenance.land_raider = (forge_veh_maintenance[$ "land_raider"] ?? 0) + VEHICLE_MAINTENANCE_BIG;
             _pool.forge -= VEHICLE_MAINTENANCE_BIG;
-        } else if (array_contains(["Rhino", "Predator", "Whirlwind", "Vindicator", "Stormtalon"], _role)) {
+        } else if (array_contains(["Rhino", "Predator", "Leman Russ", "Chimera", "Basilisk", "Whirlwind", "Vindicator", "Stormtalon"], _role)) {
             forge_veh_maintenance.small_vehicles = (forge_veh_maintenance[$ "small_vehicles"] ?? 0) + VEHICLE_MAINTENANCE_SMALL;
             _pool.forge -= VEHICLE_MAINTENANCE_SMALL;
         }

@@ -192,6 +192,7 @@ Los popups de la Auxilia que se crean nuevos son:
 | 12 | Opcional: vista colapsada por escuadra | 1 | medio | 3 |
 | 13 | Opcional: reclutamiento planetario | 2 | medio | 2 |
 | 14 | Fuera de plan: grid de combate | - | muy alto | - |
+| 11 bis | Escuadras de la Auxilia y compra por escuadras | `docs/PLAN_IMPLEMENTACION_ESCUADRAS_AUXILIA.md` | medio | 2 |
 
 Cada fase se cierra con su checklist de verificacion y tiene su criterio de rollback
 (seccion 21).
@@ -718,6 +719,12 @@ nueva**, no solo revertir el fichero.
 ---
 
 ## 8. Fase 2. La compra
+
+> **Actualizado.** Esta fase se implemento tal cual, pero la unidad de compra ha cambiado:
+> ahora se compran **escuadras** (10 guardias y 1 sargento) y no guardias sueltos. El
+> detalle esta en `docs/PLAN_IMPLEMENTACION_ESCUADRAS_AUXILIA.md`, fase 2. El bono de
+> "1 sargento por cada 10 guardias" desaparece: el sargento viaja con la escuadra.
+> Lo que sigue describe el estado original de la fase, como referencia historica.
 
 ### 8.1 El precio
 
@@ -1797,6 +1804,13 @@ estan marcados como "RESERVED, not used in normal play". Es una funcion, no una 
   `scr_trade.gml:485-486`, con `veh_race = eFACTION.IMPERIUM`).
 - El item "Power Pack" y la degradacion del Hellgun sin mochila (`requires_power_pack`).
 - El tag `veteran_guard_only` para el Hellgun ya esta en la fase 7.
+
+La parte de vehiculos de esta fase esta desarrollada en
+`docs/PROPUESTA_VEHICULOS_GUARDIA.md`, que la divide en tres subfases (11A Leman Russ,
+11B Chimera, 11C Basilisk) y deja doce decisiones abiertas por resolver. La Chimera,
+que el plan no detallaba, se incorpora alli. El aviso del plan sobre
+`veh_race = eFACTION.IMPERIUM` sigue siendo valido: ese valor no se puede portar tal
+cual, porque `scr_count_forces.gml:29` solo cuenta vehiculos con `veh_race == 1`.
 
 ### 16.3 Fase 12. Vista colapsada por escuadra
 

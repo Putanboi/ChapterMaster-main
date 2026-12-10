@@ -284,7 +284,15 @@ deserialize = function(save_data) {
         variable_instance_set(id, "complex_livery_data", save_data.complex_livery_data);
     }
     if (struct_exists(save_data, "squad_types")) {
-        variable_instance_set(id, "squad_types", save_data.squad_types);
+        var _saved_squad_types = save_data.squad_types;
+        var _default_squad_type_names = struct_get_names(squad_types);
+        for (var i = 0; i < array_length(_default_squad_type_names); i++) {
+            var _squad_type_name = _default_squad_type_names[i];
+            if (!struct_exists(_saved_squad_types, _squad_type_name)) {
+                _saved_squad_types[$ _squad_type_name] = squad_types[$ _squad_type_name];
+            }
+        }
+        variable_instance_set(id, "squad_types", _saved_squad_types);
     }
 
     if (struct_exists(save_data, "player_role_data")) {

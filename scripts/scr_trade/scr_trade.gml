@@ -26,6 +26,9 @@ function TradeAttempt(diplomacy) constructor {
         "Ork Sniper": 30,
         "Flash Git": 60,
         "Guardsman": GUARD_REQUISITION_PER_HEAD,
+        "Leman Russ": 150,
+        "Chimera": 75,
+        "Basilisk": 200,
         "IOU": 1,
     };
     demand_options = [];
@@ -98,6 +101,27 @@ function TradeAttempt(diplomacy) constructor {
                     }
                     repeat (floor(_opt.number / GUARD_SQUAD_SIZE)) {
                         scr_add_man("Guard Sergeant", 0, "", "", 0, true, "home", {}, true);
+                    }
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                } else if (_type == "Leman Russ") {
+                    repeat (_opt.number) {
+                        scr_add_vehicle("Leman Russ", 0);
+                    }
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                } else if (_type == "Chimera") {
+                    repeat (_opt.number) {
+                        scr_add_vehicle("Chimera", 0);
+                    }
+                    with (obj_ini) {
+                        scr_company_order(0);
+                    }
+                } else if (_type == "Basilisk") {
+                    repeat (_opt.number) {
+                        scr_add_vehicle("Basilisk", 0);
                     }
                     with (obj_ini) {
                         scr_company_order(0);
@@ -425,6 +449,9 @@ function TradeAttempt(diplomacy) constructor {
             new_demand_buttons(40, "Minor Artifact", "arti", 1);
             new_demand_buttons(25, "Skitarii", "merc", 200);
             new_demand_buttons(55, "Techpriest", "merc", 3);
+            new_demand_buttons(40, "Leman Russ", "merc", 10);
+            new_demand_buttons(40, "Chimera", "merc", 10);
+            new_demand_buttons(50, "Basilisk", "merc", 5);
             break;
         case 4:
             new_demand_buttons(25, "Crusader", "merc", 5);
