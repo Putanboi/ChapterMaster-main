@@ -62,6 +62,9 @@ enum eROLE {
     STORMTALON = 56,
     STORMRAVEN = 57,
     FELLBLADE = 58,
+    LEMANRUSS = 59,
+    CHIMERA = 60,
+    BASILISK = 61,
 }
 enum eMENU {
     DEFAULT = 0,

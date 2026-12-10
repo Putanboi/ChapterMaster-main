@@ -13,7 +13,10 @@ if (beg != 0) {
                 //^have this be the same as roomSettings Height and Width or fleets will auto end!
 
                 combat_end -= 1;
-                LOGGER.info("Fleet Combat Ended- Loss - Enemy:" + string(enemy[1]));
+                if (!combat_loss_logged) {
+                    combat_loss_logged = true;
+                    LOGGER.info("Fleet Combat Ended- Loss - Enemy:" + string(enemy[1]));
+                }
             }
         }
     }

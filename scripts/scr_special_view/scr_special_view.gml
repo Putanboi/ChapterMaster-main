@@ -102,10 +102,14 @@ function scr_special_view(command_group) {
     last_man = b;
     last_vehicle = 0;
 
-    for (var i = 0; i < array_length(obj_ini.veh_race[company]); i++) {
-        // 100
-        if (obj_ini.veh_race[company][i] != 0) {
-            add_vehicle_to_manage_arrays([company, i]);
+    if (command_group == 16) {
+        for (var i = 0; i < array_length(obj_ini.veh_race[company]); i++) {
+            if (obj_ini.veh_race[company][i] != 0) {
+                var _vehicle_role = obj_ini.veh_role[company][i];
+                if (array_contains(["Leman Russ", "Chimera", "Basilisk"], _vehicle_role)) {
+                    add_vehicle_to_manage_arrays([company, i]);
+                }
+            }
         }
     }
 

@@ -11,6 +11,9 @@ enum eEQUIP_TARGET_TYPE {
     STORMTALON = 56,
     STORMRAVEN = 57,
     FELLBLADE = 58,
+    LEMANRUSS = 59,
+    CHIMERA = 60,
+    BASILISK = 61,
 }
 
 /// @self Asset.GMObject.obj_popup Asset.GMObject.obj_creation_popup
@@ -171,6 +174,12 @@ function set_up_equip_popup() {
                     equip_target_type = eEQUIP_TARGET_TYPE.STORMRAVEN;
                 } else if (ma_role[f] == "Fellblade") {
                     equip_target_type = eEQUIP_TARGET_TYPE.FELLBLADE;
+                } else if (ma_role[f] == "Leman Russ") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.LEMANRUSS;
+                } else if (ma_role[f] == "Chimera") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.CHIMERA;
+                } else if (ma_role[f] == "Basilisk") {
+                    equip_target_type = eEQUIP_TARGET_TYPE.BASILISK;
                 }
                 prev_role = ma_role[f];
             }

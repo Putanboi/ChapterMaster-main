@@ -692,6 +692,47 @@ function get_slot_name(_role, _slot) {
                 default:
                     return "Unknown";
             }
+        case eROLE.LEMANRUSS:
+            switch (_slot) {
+                case 0:
+                    return "Main Armament";
+                case 1:
+                    return "Hull Weapon";
+                case 2:
+                    return "Pintle";
+                case 3:
+                    return "Upgrade";
+                case 4:
+                    return "Accessory";
+                default:
+                    return "Unknown";
+            }
+        case eROLE.CHIMERA:
+            switch (_slot) {
+                case 0:
+                    return "Turret";
+                case 1:
+                    return "Hull Weapon";
+                case 3:
+                    return "Upgrade";
+                case 4:
+                    return "Accessory";
+                default:
+                    return "Unknown";
+            }
+        case eROLE.BASILISK:
+            switch (_slot) {
+                case 0:
+                    return "Main Armament";
+                case 1:
+                    return "Pintle";
+                case 3:
+                    return "Upgrade";
+                case 4:
+                    return "Accessory";
+                default:
+                    return "Unknown";
+            }
         default:
             return "Unknown";
     }
@@ -1139,6 +1180,77 @@ function scr_get_item_names(_item_names, _role, _slot, _engagement, _include_com
                     break;
                 default:
                     ERROR_HANDLER.assert_popup($"Invalid slot for Fellblade: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.LEMANRUSS:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Battle Cannon");
+                    array_push(_item_names, "Demolisher Cannon");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    array_push(_item_names, "Heavy Bolter");
+                    array_push(_item_names, "Lascannon");
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                    push_predator_pintle_item_names(_item_names);
+                    break;
+                case eEQUIPMENT_SLOT.GEAR:
+                    push_tank_upgrade_item_names(_item_names, false);
+                    break;
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    push_tank_accessory_item_names(_item_names, false, false);
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Leman Russ: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.CHIMERA:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Multi-Laser");
+                    array_push(_item_names, "Heavy Flamer");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    array_push(_item_names, "Heavy Bolter");
+                    array_push(_item_names, "Heavy Flamer");
+                    break;
+                case eEQUIPMENT_SLOT.GEAR:
+                    push_tank_upgrade_item_names(_item_names, false);
+                    break;
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    push_tank_accessory_item_names(_item_names, false, false);
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Chimera: {_slot}");
+                    return;
+            }
+            break;
+        case eROLE.BASILISK:
+            get_none_or_any_item_names(_item_names, _with_none_if_not_skip, false);
+            switch (_slot) {
+                case eEQUIPMENT_SLOT.WEAPON_ONE:
+                    array_push(_item_names, "Earthshaker Cannon");
+                    break;
+                case eEQUIPMENT_SLOT.WEAPON_TWO:
+                    push_predator_pintle_item_names(_item_names);
+                    break;
+                case eEQUIPMENT_SLOT.GEAR:
+                    push_tank_upgrade_item_names(_item_names, false);
+                    break;
+                case eEQUIPMENT_SLOT.MOBILITY:
+                    push_tank_accessory_item_names(_item_names, false, false);
+                    break;
+                case eEQUIPMENT_SLOT.ARMOUR:
+                    break;
+                default:
+                    ERROR_HANDLER.assert_popup($"Invalid slot for Basilisk: {_slot}");
                     return;
             }
             break;

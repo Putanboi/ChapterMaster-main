@@ -50,6 +50,7 @@ player_lasers_target = 0;
 pla_fleet = instance_nearest(x, y, obj_p_fleet);
 ene_fleet = instance_nearest(x, y, obj_en_fleet);
 victory = false;
+combat_loss_logged = false;
 
 instance_deactivate_all_safe();
 

@@ -285,11 +285,12 @@ deserialize = function(save_data) {
     }
     if (struct_exists(save_data, "squad_types")) {
         var _saved_squad_types = save_data.squad_types;
-        var _default_squad_type_names = struct_get_names(squad_types);
+        var _default_squad_types = json_to_gamemaker(working_directory + $"main/squads/base_squads.json", json_parse);
+        var _default_squad_type_names = struct_get_names(_default_squad_types);
         for (var i = 0; i < array_length(_default_squad_type_names); i++) {
             var _squad_type_name = _default_squad_type_names[i];
             if (!struct_exists(_saved_squad_types, _squad_type_name)) {
-                _saved_squad_types[$ _squad_type_name] = squad_types[$ _squad_type_name];
+                _saved_squad_types[$ _squad_type_name] = _default_squad_types[$ _squad_type_name];
             }
         }
         variable_instance_set(id, "squad_types", _saved_squad_types);
