@@ -378,6 +378,23 @@ gene_tithe = 24;
 gene_iou = 0;
 draw_helms = true;
 
+// ========== M0 RUNNER VARS ==========
+m0_mode = false;
+m0_active = false;
+m0_fixture_name = "";
+m0_target_turn = 0;
+m0_political_state = undefined;
+m0_snapshots = [];
+m0_rng_baseline = [];
+m0_rng_index = 0;
+m0_original_seed = 0;
+m0_current_fixture = "";
+m0_turns_remaining = 0;
+m0_start_turn = 0;
+m0_batch_queue = [];
+m0_batch_turns = 0;
+m0_batch_index = 0;
+
 // ** Sets default views and in game values on creation **
 managing = 0;
 formating = 0;

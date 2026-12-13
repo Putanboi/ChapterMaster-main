@@ -31,4 +31,4 @@ scr_random_event
 ## Formato de salida
 JSON array en `tools/m0_harness/audit_raw/dialogue.json`
 
-Ver `../contracts/audit_template.md` para columnas exactas y ejemplo.
+Ver `../contracts/ .md` para columnas exactas y ejemplo.

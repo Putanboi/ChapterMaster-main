@@ -486,6 +486,14 @@ try {
     if (menu == eMENU.DEFAULT && !instances_exist_any([obj_ncombat, obj_fleet_controller])) {
         chapter_master.check_alive();
     }
+    // M0 RUNNER - Trigger con Shift+<
+    if (keyboard_check_pressed(vk_shift) && keyboard_check_pressed(ord(","))) {
+        scr_m0_runner("save_principio", 10);
+    }
+    // Captura snapshot cada frame si M0 activo
+    if (variable_instance_exists(id, "m0_mode") && obj_controller.m0_mode) {
+        scr_m0_capture_snapshot();
+    }
 } catch (_exception) {
     ERROR_HANDLER.handle_exception(_exception);
 }
