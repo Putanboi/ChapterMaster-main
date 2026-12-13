@@ -298,6 +298,15 @@ function UnitGroup(units = []) constructor {
 
         var _squadless = get_from({squadless: true, roles: squad_unit_types});
 
+        if (squad_type == "guardsman_squad") {
+            var _available_guard_sergeant = _squadless.get_from({role: "Guard Sergeant", max_wanted: 1});
+            if (_available_guard_sergeant.number() > 0) {
+                squad.add_member(_available_guard_sergeant.units[0]);
+                squad_fulfilment[$ "Guard Sergeant"] = (squad_fulfilment[$ "Guard Sergeant"] ?? 0) + 1;
+                sergeant_found = true;
+            }
+        }
+
         for (var s = 0; s < 2; s++) {
             var _sgt_type = sgt_types[s];
             var _available_sgt = _squadless.get_from({role: _sgt_type, max_wanted: 1});

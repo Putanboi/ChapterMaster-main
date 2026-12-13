@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chapter Master Canonical Snapshot",
+  "type": "object",
+  "required": ["turn", "actors", "relations", "facts", "ownership", "random_state"],
+  "properties": {
+    "turn": { "type": "integer", "minimum": 0 },
+    "actors": {
+      "type": "array",
+      "description": "Ordenados por actor_id estable",
+      "items": {
+        "type": "object",
+        "required": ["actor_id", "actor_type", "faction_ref", "capabilities", "goals"],
+        "properties": {
+          "actor_id": { "type": "string" },
+          "actor_type": { "type": "string", "enum": ["player_chapter", "npc_chapter", "imperial_authority", "compatibility_macro"] },
+          "faction_ref": { "type": "integer" },
+          "display_name": { "type": "string" },
+          "home_system_id": { "type": "string" },
+          "capabilities": { "type": "object" },
+          "goals": { "type": "array" },
+          "memory_fact_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "description": "Relaciones dirigidas, ordenadas por pair key (from|to)",
+      "items": {
+        "type": "object",
+        "required": ["from_actor_id", "to_actor_id", "dimensions", "confidence", "stance"],
+        "properties": {
+          "from_actor_id": { "type": "string" },
+          "to_actor_id": { "type": "string" },
+          "dimensions": {
+            "type": "object",
+            "properties": {
+              "opinion": { "type": "number" },
+              "trust": { "type": "number" },
+              "fear": { "type": "number" },
+              "respect": { "type": "number" },
+              "affinity": { "type": "number" },
+              "hostility": { "type": "number" },
+              "tension": { "type": "number" }
+            }
+          },
+          "confidence": {
+            "type": "object",
+            "properties": {
+              "opinion": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "trust": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "fear": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "respect": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "affinity": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "hostility": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "tension": { "type": "integer", "minimum": 0, "maximum": 100 }
+            }
+          },
+          "stance": { "type": "string" },
+          "last_interaction_turn": { "type": "integer" }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "description": "Hechos globales, ordenados por fact_id",
+      "items": {
+        "type": "object",
+        "required": ["fact_id", "scope", "confirmed", "content"],
+        "properties": {
+          "fact_id": { "type": "string" },
+          "scope": { "type": "string", "enum": ["global", "actor", "location"] },
+          "subject_id": { "type": ["string", "null"] },
+          "confirmed": { "type": "boolean" },
+          "content": { "type": "object" },
+          "source_turn": { "type": "integer" }
+        }
+      }
+    },
+    "ownership": {
+      "type": "array",
+      "description": "p_owner_actor por localización, ordenados por system_id",
+      "items": {
+        "type": "object",
+        "required": ["system_id", "owner_actor_id", "controller_actor_id", "occupant_actor_id"],
+        "properties": {
+          "system_id": { "type": "string" },
+          "owner_actor_id": { "type": ["string", "null"] },
+          "controller_actor_id": { "type": ["string", "null"] },
+          "occupant_actor_id": { "type": ["string", "null"] },
+          "recognized_by": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "random_state": {
+      "type": "object",
+      "required": ["campaign_seed", "turn_counter"],
+      "properties": {
+        "campaign_seed": { "type": "integer" },
+        "turn_counter": { "type": "integer" }
+      }
+    }
+  }
+}

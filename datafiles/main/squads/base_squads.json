@@ -68,18 +68,25 @@
   "guardsman_squad": {
     "Guardsman": {
       "max": 10,
-      "min": 10
+      "min": 8
     },
     "Guard Sergeant": {
       "max": 1,
       "min": 1
     },
+    "Veteran Guard": {
+      "max": 1,
+      "min": 0
+    },
     "type_data": {
       "display_data": "Guardsman {squad_name}",
       "formation_options": [
-        "guardsman"
+        "hire"
       ],
-      "base": "tactical"
+      "base": "tactical",
+      "class": [
+        "troop"
+      ]
     }
   },
 

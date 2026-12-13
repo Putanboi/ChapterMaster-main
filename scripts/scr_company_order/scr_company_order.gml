@@ -108,18 +108,20 @@ function scr_company_order(company) {
             }
         }
 
-        // Auxilia squads contain ten Guardsmen and one Guard Sergeant.
-        _squadless_index = _squadless.index_roles();
-        _squadless = _squadless_index.turn_to_UnitGroup();
-        while (_squadless_index.role_count("Guardsman") >= GUARD_SQUAD_SIZE && _squadless_index.role_count("Guard Sergeant") > 0) {
-            var _aux_squad_result = _squadless.create_squad("guardsman_squad", false, "", false);
+        // Auxilia squads contain up to ten Guardsmen and one Guard Sergeant.
+        var _aux_squadless = _company_marines.get_from({squadless: true, roles: ["Guardsman", "Guard Sergeant", "Veteran Guard"]});
+        var _aux_squadless_index = _aux_squadless.index_roles();
+        while (_aux_squadless_index.role_count("Guardsman") >= GUARD_SQUAD_MIN_SIZE && _aux_squadless_index.role_count("Guard Sergeant") > 0) {
+            var _aux_squad_result = _aux_squadless_index.turn_to_UnitGroup().create_squad("guardsman_squad", false, "", false);
             if (!_aux_squad_result[0]) {
                 break;
             }
-            _squadless_index = _squadless.index_roles();
+            fetch_squad(_aux_squad_result[1]).base_company = co;
+            _aux_squadless = _company_marines.get_from({squadless: true, roles: ["Guardsman", "Guard Sergeant", "Veteran Guard"]});
+            _aux_squadless_index = _aux_squadless.index_roles();
         }
 
-        _squadless = _squadless_index.turn_to_UnitGroup();
+        _squadless = _company_marines.get_from({squadless: true}).index_roles().turn_to_UnitGroup();
 
         if (_squadless.number() > 3) {
             var _squad_index = _company_marines.index_squads();

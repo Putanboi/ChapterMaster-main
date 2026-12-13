@@ -117,7 +117,9 @@ function Roster() constructor {
                 if (!array_contains(_valid_companies, _unit.company)) {
                     continue;
                 }
-                if (_unit.squad_type() != "none") {
+                if (array_contains(auxilia_roles(), _unit.role())) {
+                    _valid_type = array_contains(_valid_squad_types, "guardsman");
+                } else if (_unit.squad_type() != "none") {
                     _valid_type = array_contains(_valid_squad_types, _unit.squad_type());
                 } else {
                     var _armour_data = _unit.get_armour_data();
@@ -125,9 +127,6 @@ function Roster() constructor {
                         if (_armour_data.has_tag("dreadnought")) {
                             _valid_type = _allow_dreadnoughts;
                         }
-                    }
-                    if (array_contains(auxilia_roles(), _unit.role())) {
-                        _valid_type = array_contains(_valid_squad_types, "guardsman");
                     }
                 }
 
@@ -298,10 +297,12 @@ function Roster() constructor {
                     if (_unit.squad != "none") {
                         var _squad_type = _unit.squad_type();
                         if (_squad_type != "none") {
-                            if (!array_contains(_squads, _squad_type)) {
-                                array_push(_squads, _squad_type);
+                            var _roster_squad_type = _squad_type == "guardsman_squad" ? "guardsman" : _squad_type;
+                            if (!array_contains(_squads, _roster_squad_type)) {
+                                array_push(_squads, _roster_squad_type);
                                 var _squad = fetch_squad(_unit.squad);
-                                new_squad_button(_squad.display_name, _squad_type);
+                                var _squad_label = _roster_squad_type == "guardsman" ? "Guardsman" : _squad.display_name;
+                                new_squad_button(_squad_label, _roster_squad_type);
                             }
                         }
                     } else {

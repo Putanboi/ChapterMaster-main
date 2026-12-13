@@ -293,6 +293,7 @@ deserialize = function(save_data) {
                 _saved_squad_types[$ _squad_type_name] = _default_squad_types[$ _squad_type_name];
             }
         }
+        _saved_squad_types.guardsman_squad = _default_squad_types.guardsman_squad;
         variable_instance_set(id, "squad_types", _saved_squad_types);
     }
 

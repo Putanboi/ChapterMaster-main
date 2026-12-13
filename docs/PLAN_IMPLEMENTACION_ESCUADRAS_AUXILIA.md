@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Estado | Plan. Sin codigo de juego. |
+| Estado | Implementado. Pendiente de prueba en runtime. |
 | Alcance | Escuadras de la Auxilia (10 guardias + 1 sargento) y compra de infanteria por escuadras |
 | Base | Rama `Auxilia`, HEAD `46b8c390b` ("Parte 1") |
 | Documentos relacionados | `docs/PLAN_IMPLEMENTACION_AUXILIA.md` (fases 1 a 10 cerradas), `docs/INFORME_REVISION_POST_IMPLEMENTACION_AUXILIA.md` (H2 y H3 abiertos), `docs/PROPUESTA_VEHICULOS_GUARDIA.md` (fase 11, vehiculos) |
@@ -140,7 +140,7 @@ mantiene.
 
 ## 4. Fases de implementacion
 
-### Fase 1: escuadras (base de Codex + correcciones)
+### Fase 1: escuadras (implementada)
 
 **Objetivo:** que la Auxilia forme escuadras de 10 + 1 que sobrevivan a las bajas y que
 se comporten como escuadras de verdad en la interfaz.
@@ -198,7 +198,7 @@ se comporten como escuadras de verdad en la interfaz.
 - El boton "Make Sgt" no aparece en la vista de una escuadra de la Auxilia.
 - La escuadra se despliega en la columna "hire" y no en una columna "guardsman".
 
-### Fase 2: compra por escuadras
+### Fase 2: compra por escuadras (implementada)
 
 **Objetivo:** que la infanteria de la Auxilia se compre por escuadras y no por guardias
 sueltos, con la misma economia actual.
@@ -257,7 +257,7 @@ con el sargento de regalo. Solo cambia la granularidad.
 - La disposicion del Imperium no baja por la compra.
 - Comprar 4 escuadras deja 44 unidades de la Auxilia, con 4 sargentos.
 
-### Fase 3: limpieza de interfaz
+### Fase 3: limpieza de interfaz (implementada)
 
 **Objetivo:** que la Auxilia no genere controles duplicados ni etiquetas rotas.
 
@@ -368,3 +368,10 @@ error: fallan en silencio.
 
 Todo cambio de este plan se anota en `AQUI VAN LOS CAMBIOS.txt` con el formato del
 proyecto: modelo de IA, ficheros modificados, por que, para que, fecha y hora local.
+
+## 10. Estado posterior a la implementacion
+
+Las fases 1 a 3 estan implementadas en el codigo actual. La validacion estatica confirma
+que los scripts modificados no tienen errores en el editor y que `git diff --check` esta
+limpio. Falta probar dentro de GameMaker la compra de escuadras, las bajas y el filtro del
+roster, porque este entorno no incluye el ejecutable de GameMaker.

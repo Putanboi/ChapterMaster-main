@@ -14,14 +14,15 @@
 
 // The Auxilia uses these limits to keep mass infantry viable without competing with Astartes.
 #macro GUARD_SQUAD_SIZE 10
+#macro GUARD_SQUAD_MIN_SIZE 8
 #macro GUARD_BATTLE_XP 5
 #macro GUARD_VETERAN_XP 90
 #macro GUARD_VOLLEY_SIZE 100
 #macro GUARD_COVER_SAVE 0.4
 #macro MARINE_COVER_SAVE 0.15
-#macro GUARD_REQUISITION_PER_HEAD 0.25
+#macro GUARD_SQUAD_VALUE 2.5
 #macro GUARD_DISPOSITION_GATE 35
-#macro GUARD_TRADE_MAX 2000
+#macro GUARD_SQUAD_TRADE_MAX 200
 
 // First candidate TTF used when a language needs CJK glyphs that the latin fonts lack.
 #macro STR_CJK_FALLBACK_FONT "fonts/simhei.ttf"
