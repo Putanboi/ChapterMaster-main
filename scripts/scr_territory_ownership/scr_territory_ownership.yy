@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_territory_ownership",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_territory_ownership",
+  "parent":{
+    "name":"save_load",
+    "path":"folders/Scripts/save_load.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

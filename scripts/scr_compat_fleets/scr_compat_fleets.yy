@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_compat_fleets",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_compat_fleets",
+  "parent":{
+    "name":"save_load",
+    "path":"folders/Scripts/save_load.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_political_schema",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_political_schema",
+  "parent":{
+    "name":"save_load",
+    "path":"folders/Scripts/save_load.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -78,6 +78,9 @@ function scr_save(save_part, save_id, autosaving = false) {
             var obj_controller_json = obj_controller.serialize();
             obj_saveload.GameSave.Controller = obj_controller_json;
             LOGGER.info($"Saving to slot {save_id} - obj_controller is serialized and stored!");
+
+            political_save_write(obj_controller.turn);
+            LOGGER.info($"Saving to slot {save_id} - political state is serialized and stored!");
         }
 
         if (save_part == 4 || autosaving) {

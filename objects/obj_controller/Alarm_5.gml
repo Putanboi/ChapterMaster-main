@@ -639,10 +639,10 @@ try {
         }
     }
     location_viewer.update_fleet_table();
-        // M0 RUNNER - fin de turno
+    // M0 RUNNER - fin de turno
     if (variable_instance_exists(id, "m0_mode") && obj_controller.m0_mode) {
         scr_m0_check_turn_end();
-    }   
+    }
 } catch (_exception) {
     ERROR_HANDLER.handle_exception(_exception);
 }

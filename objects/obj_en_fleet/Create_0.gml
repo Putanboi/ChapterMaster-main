@@ -1,4 +1,6 @@
 owner = 0;
+actor_id = "";
+strategic_order = "none";
 capital_number = 0;
 frigate_number = 0;
 escort_number = 0;

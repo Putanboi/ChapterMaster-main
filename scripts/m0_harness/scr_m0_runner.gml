@@ -11,12 +11,29 @@ function scr_m0_runner(_fixture_name, _turns = 10) {
         return false;
     }
     
-    var _turns = max(1, floor(_turns));
-    var _path = "tools/m0_harness/fixtures/" + _fixture_name + ".json";
+    _turns = max(1, floor(_turns));
     
-    // ========== 1. CARGAR FIXTURE ==========
+    // ========== 1. COPIAR FIXTURE AL SANDBOX ==========
+    var _src_path = program_directory + "/tools/m0_harness/fixtures/" + _fixture_name + ".json";
+    var _dst_path = working_directory + "/m0_fixtures/" + _fixture_name + ".json";
+    
+    // Crear directorio destino si no existe
+    if (!directory_exists(working_directory + "/m0_fixtures")) {
+        directory_create(working_directory + "/m0_fixtures");
+    }
+    
+    // Copiar fixture al sandbox si no existe o es más viejo
+    if (!file_exists(_dst_path) || file_get_modified_time(_src_path) > file_get_modified_time(_dst_path)) {
+        if (!file_copy(_src_path, _dst_path, true)) {
+            show_debug_message("[M0] ERROR: No se pudo copiar fixture al sandbox");
+            return false;
+        }
+    }
+    
+    var _path = working_directory + "/m0_fixtures/" + _fixture_name + ".json";
+    
     if (!file_exists(_path)) {
-        show_debug_message("[M0] ERROR: Fixture no encontrado: " + _path);
+        show_debug_message("[M0] ERROR: Fixture no encontrado en sandbox: " + _path);
         return false;
     }
     
@@ -284,7 +301,7 @@ function scr_m0_finish_run() {
 
 /// ========== HOOK EN obj_controller ==========
 /// En obj_controller Step_0 (al final, antes del catch):
-/// if (keyboard_check_pressed(ord(","))) { scr_m0_runner("save_principio", 10); }
+/// if (keyboard_check_pressed(ord("L"))) { scr_m0_runner("save_principio", 3); }
 ///
 /// ========== HOOK EN obj_controller Alarm_5 (al final, antes del catch):
 /// if (obj_controller.m0_mode) { scr_m0_check_turn_end(); }

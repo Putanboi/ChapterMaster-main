@@ -15,6 +15,8 @@ name = "";
 star = noone;
 planets = 0;
 owner = eFACTION.IMPERIUM;
+// Durable political identity; generated on demand from `name` (scr_location_ids).
+system_id = "";
 image_speed = 0;
 image_alpha = 0;
 x2 = 0;
@@ -40,6 +42,7 @@ planet = array_create(PLANET_ARRAY_SIZE, 0);
 dispo = array_create(PLANET_ARRAY_SIZE, -50);
 p_type = array_create(PLANET_ARRAY_SIZE, "");
 p_owner = array_create(PLANET_ARRAY_SIZE, 0);
+p_planet_index = array_create(PLANET_ARRAY_SIZE, 0);
 p_first = array_create(PLANET_ARRAY_SIZE, 0);
 p_population = array_create(PLANET_ARRAY_SIZE, 0);
 p_max_population = array_create(PLANET_ARRAY_SIZE, 0);

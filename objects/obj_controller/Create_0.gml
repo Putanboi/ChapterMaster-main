@@ -378,7 +378,6 @@ gene_tithe = 24;
 gene_iou = 0;
 draw_helms = true;
 
-// ========== M0 RUNNER VARS ==========
 m0_mode = false;
 m0_active = false;
 m0_fixture_name = "";
@@ -1104,6 +1103,10 @@ if (global.load >= 0) {
 ///! ************************************************************ */
 ///! ************************************************************ */
 ///! ************************************************************ */
+
+// Loading exits above, so this reset only runs for a new game and clears any state left in memory.
+political_state_reset(turn);
+compat_adapter_init();
 
 global.custom = eCHAPTER_TYPE.RANDOM;
 

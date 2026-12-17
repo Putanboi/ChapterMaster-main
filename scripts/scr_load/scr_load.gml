@@ -111,6 +111,11 @@ function scr_load(save_part, save_id) {
             sanitize_stored_formation_ids();
         }
         LOGGER.info("CONTROLLER loaded");
+
+        political_load_from_game_save(obj_saveload.GameSave);
+        LOGGER.info("POLITICAL state loaded");
+        compat_adapter_init();
+        LOGGER.info("POLITICAL legacy projections synchronized");
     }
 
     if ((save_part == 4) || (save_part == 0)) {
@@ -158,6 +163,7 @@ function scr_load(save_part, save_id) {
         with (obj_star) {
             post_load();
         }
+        political_load_validate_post_load();
     }
 
     var t2 = get_timer();

@@ -5,6 +5,7 @@ GameSave.PlayerFleet = [];
 GameSave.EnemyFleet = [];
 GameSave.Ini = {};
 GameSave.Controller = {};
+GameSave.Political = political_save_write(0);
 GameSave.EventLog = [];
 
 menu = 0; // 1 : save, 2: load
