@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_npc_internal_politics",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_npc_internal_politics",
+  "parent":{
+    "name":"save_load",
+    "path":"folders/Scripts/save_load.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

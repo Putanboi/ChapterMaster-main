@@ -39,6 +39,7 @@ good_log = 1;
 // Set player star
 /// @type {Id.Instance.obj_star}
 var _player_star = find_player_spawn_star();
+player_home_star = _player_star;
 
 // Set player homeworld
 if (obj_ini.fleet_type == ePLAYER_BASE.HOME_WORLD) {
@@ -56,12 +57,12 @@ with (_player_star) {
     for (var f = 1; f <= planets; f++) {
         if ((array_length(search_planet_features(p_feature[f], eP_FEATURES.MONASTERY)) > 0) && (array_length(search_planet_features(p_feature[f], eP_FEATURES.RECRUITING_WORLD)) > 0)) {
             if (p_owner[f] == eFACTION.PLAYER) {
-                p_owner[f] = eFACTION.IMPERIUM;
+                compat_adapter_set_planet_owner(self, f, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "controller faction reset");
             }
         }
         if (array_length(search_planet_features(p_feature[f], eP_FEATURES.MONASTERY)) > 0) {
             if (p_owner[f] != eFACTION.PLAYER) {
-                p_owner[f] = eFACTION.PLAYER;
+                compat_adapter_set_planet_owner(self, f, eFACTION.PLAYER, TERRITORY_TRANSFER_CAPTURE, "controller faction restore");
             }
             owner = eFACTION.PLAYER;
         }
@@ -153,7 +154,7 @@ with (_current_system) {
 
     for (var p = 1; p <= planets; p++) {
         if (p_type[p] == "Forge" || p_type[p] == "Ice") {
-            p_owner[p] = eFACTION.MECHANICUS;
+            compat_adapter_set_planet_owner(self, p, eFACTION.MECHANICUS, TERRITORY_TRANSFER_CAPTURE, "forge ownership");
             p_first[p] = p_owner[p];
         }
     }
@@ -166,7 +167,7 @@ if (tau == 1) {
 
     with (_current_system) {
         planet[1] = 1;
-        p_owner[1] = eFACTION.TAU;
+        compat_adapter_set_planet_owner(self, 1, eFACTION.TAU, TERRITORY_TRANSFER_CAPTURE, "tau ownership");
         p_type[1] = "Desert";
         _xx = x;
         _yy = y;
@@ -180,7 +181,7 @@ if (tau == 1) {
         _current_system = instance_nearest(_xx, _yy, obj_star);
         with (_current_system) {
             if ((planets > 0) && (_current_system.p_type[1] != "Dead") && (_current_system.owner == eFACTION.IMPERIUM)) {
-                p_owner[1] = eFACTION.TAU;
+                compat_adapter_set_planet_owner(self, 1, eFACTION.TAU, TERRITORY_TRANSFER_CAPTURE, "tau ownership");
                 owner = eFACTION.TAU;
                 p_influence[1][eFACTION.TAU] = 70;
             }
@@ -208,7 +209,7 @@ with (obj_star) {
         if (rando) {
             owner = eFACTION.CHAOS;
             for (var i = 1; i <= planets; i++) {
-                p_owner[i] = eFACTION.CHAOS;
+                compat_adapter_set_planet_owner(self, i, eFACTION.CHAOS, TERRITORY_TRANSFER_CAPTURE, "chaos ownership");
                 p_heresy[i] = floor(random_range(75, 100));
                 p_traitors[i] = 6;
                 p_fortified[i] = choose(4, 5, 5, 4, 4, 3, 6);
@@ -261,7 +262,7 @@ if (_total_weight > 0) {
 
             _current_system.owner = _faction.faction_id;
             for (var p = 1; p <= _current_system.planets; p++) {
-                _current_system.p_owner[p] = _current_system.owner;
+            compat_adapter_set_planet_owner(_current_system, p, _current_system.owner, TERRITORY_TRANSFER_CAPTURE, "system owner projection");
             }
 
             array_delete(_imperial_systems, s, 1);
@@ -280,7 +281,7 @@ repeat (choose(3, 4, 5)) {
         _current_system.planet[forge_planet] = 1;
         _current_system.p_type[forge_planet] = "Forge";
         _current_system.owner = eFACTION.MECHANICUS;
-        _current_system.p_owner[forge_planet] = _current_system.owner;
+        compat_adapter_set_planet_owner(_current_system, forge_planet, _current_system.owner, TERRITORY_TRANSFER_CAPTURE, "forge owner projection");
         _current_system.p_first[forge_planet] = _current_system.owner;
     }
     instance_deactivate_object(_current_system);

@@ -486,15 +486,6 @@ try {
     if (menu == eMENU.DEFAULT && !instances_exist_any([obj_ncombat, obj_fleet_controller])) {
         chapter_master.check_alive();
     }
-// M0 RUNNER - Trigger con tecla L
-    if (keyboard_check_pressed(ord("L"))) {
-        show_debug_message("[M0] Tecla L detectada - iniciando runner");
-        scr_m0_runner("save_principio", 3);
-    }
-    // Captura snapshot cada frame si M0 activo
-    if (variable_instance_exists(id, "m0_mode") && obj_controller.m0_mode) {
-        scr_m0_capture_snapshot();
-    }
 } catch (_exception) {
     ERROR_HANDLER.handle_exception(_exception);
 }

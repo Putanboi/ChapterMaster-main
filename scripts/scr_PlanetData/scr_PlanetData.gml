@@ -253,7 +253,7 @@ function PlanetData(_planet, _system) constructor {
     };
 
     static set_new_owner = function(new_owner) {
-        system.p_owner[planet] = new_owner;
+        compat_adapter_set_planet_owner(system, planet, new_owner, TERRITORY_TRANSFER_CAPTURE, "planet data owner change");
         current_owner = new_owner;
     };
 

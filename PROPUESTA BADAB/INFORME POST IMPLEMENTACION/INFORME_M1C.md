@@ -243,3 +243,17 @@ Estado tras las correcciones: contrato funcional del prompt cumplido; las unicas
 2. Cargar una partida migrada: confirmar `POLITICAL ownership projected to legacy p_owner` en el log y que `p_owner` no cambio (migracion -> ownership -> proyeccion es un no-op).
 3. Correr las pruebas de la seccion 9 y guardar/cargar tras una transfer.
 4. Continuar con **M1-D** (`scr_compat_adapter`, `scr_compat_disposition`, `scr_compat_faction_status`, `scr_compat_fleets`).
+
+---
+
+## 12. Correcciones post revision M1-C/M1-G
+
+- `territory_transfer()` reutiliza `fact_registry_create()` para el fact de auditoria y
+  `fact_registry_destroy()` en el rollback, eliminando la mutacion directa de `facts` y el
+  helper defectuoso bajo copy-on-write.
+- `compat_adapter_project_system()` limpia a `eFACTION.NONE` los planetas sin clave en el
+  registro, de modo que la proyeccion es simetrica.
+- `location_resolve_system_id()` devuelve intacto cualquier string con prefijo `system_`,
+  evitando reinterpretar IDs durables como nombres de estrella.
+- `compat_adapter_init()` ahora solo proyecta ownership; los arrays legacy de diplomacia no
+  se sobreescriben en carga (detalle en `INFORME_M1D.md`, seccion 9).

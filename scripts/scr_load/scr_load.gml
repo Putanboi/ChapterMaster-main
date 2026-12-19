@@ -115,7 +115,7 @@ function scr_load(save_part, save_id) {
         political_load_from_game_save(obj_saveload.GameSave);
         LOGGER.info("POLITICAL state loaded");
         compat_adapter_init();
-        LOGGER.info("POLITICAL legacy projections synchronized");
+        LOGGER.info("POLITICAL ownership projection synchronized");
     }
 
     if ((save_part == 4) || (save_part == 0)) {

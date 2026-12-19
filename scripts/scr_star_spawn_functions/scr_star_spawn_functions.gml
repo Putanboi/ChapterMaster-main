@@ -44,7 +44,7 @@ function planet_data_game_start_data() {
         set_pdf(0);
         system.p_eldar[planet] = 6;
         system.owner = eFACTION.ELDAR;
-        system.p_owner[1] = eFACTION.ELDAR;
+        compat_adapter_set_planet_owner(system, 1, eFACTION.ELDAR, TERRITORY_TRANSFER_CAPTURE, "craftworld ownership");
         system.warp_lanes = [];
         system.x2 = 0;
     }

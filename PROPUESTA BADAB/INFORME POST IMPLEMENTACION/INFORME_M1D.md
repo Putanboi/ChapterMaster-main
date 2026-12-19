@@ -17,7 +17,7 @@ M1-D agrega la fachada de compatibilidad entre el estado politico nuevo y los da
 - Las escrituras de disposition actualizan primero la relacion y despues la proyeccion legacy.
 - `faction_status[]` se deriva de `relation.stance` y `legal_status`; no existe un setter publico de status.
 - Las flotas tienen `actor_id` opcional y `strategic_order` almacenado, sin ejecutar ordenes hasta M4+.
-- `compat_adapter_sync_all()` sincroniza disposition, faction status y ownership sin cambiar la implementacion de M1-C.
+- `compat_adapter_sync_all()` sincroniza disposition, faction status y ownership solo como API opt-in; la inicializacion normal no pisa los arrays legacy de diplomacia.
 
 ---
 
@@ -49,8 +49,8 @@ Estas dos consultas eran necesarias para el contrato del adapter y sus pruebas; 
 
 | Funcion | Retorno | Semantica |
 |---|---|---|
-| `compat_adapter_init()` | Bool | Asegura el estado politico y ejecuta la sincronizacion completa |
-| `compat_adapter_sync_all()` | Bool | Proyecta disposition, faction status y ownership |
+| `compat_adapter_init()` | Bool | Asegura el estado politico y proyecta ownership, sin pisar diplomacia legacy |
+| `compat_adapter_sync_all()` | Bool | Proyeccion opt-in de disposition, faction status y ownership |
 | `compat_adapter_get_disposition(_faction)` | Real | Lee opinion desde relations, con fallback legacy |
 | `compat_adapter_set_disposition(_faction, _value)` | Bool | Escribe relation y proyecciones legacy |
 | `compat_adapter_get_faction_status(_faction)` | String | Deriva status desde stance y legal_status |
@@ -79,7 +79,7 @@ confidence.affinity = 100;
 confidence.hostility = 100;
 ```
 
-Las dimensiones sin fuente legacy (`trust`, `fear`, `respect` y `tension`) quedan en cero con confidence cero durante este mapeo. `stance` se recalcula con `political_relation_calculate_stance()`.
+Las dimensiones sin fuente legacy (`trust`, `fear`, `respect` y `tension`) conservan su valor y confidence actuales durante este mapeo; solo nacen en cero si la relation se crea en esa llamada. `stance` se recalcula con `political_relation_calculate_stance()`.
 
 Si los actores player y compat existen pero todavia no tienen relation, la escritura crea una con la forma valida de M1-A. Si falta alguno de los actores, la escritura falla loud en lugar de fingir una sincronizacion.
 
@@ -87,11 +87,11 @@ Si los actores player y compat existen pero todavia no tienen relation, la escri
 
 | Stance | Legal status | Resultado |
 |---|---|---|
-| `friendly` | `recognized` | `Allied` |
-| `friendly` | `unrecognized` | `Neutral` |
-| `neutral` | cualquiera | `Neutral` |
-| `strained` | cualquiera | `Antagonism` |
 | `hostile` | cualquiera | `War` |
+| `friendly`, `neutral`, `strained` | `hostile` | `War` |
+| `friendly`, `neutral`, `strained` | `recognized` | `Allied` |
+| `strained` | `neutral` o `unrecognized` | `Antagonism` |
+| `friendly`, `neutral` | `neutral` o `unrecognized` | `Neutral` |
 
 `legal_status` es un campo opcional de la relation. Si esta ausente se considera `unrecognized`. El estado plano de M1-A permite conservarlo en save/load sin instancias ni metodos.
 
@@ -131,12 +131,12 @@ Los campos nuevos de flota entran en `serialize()` mediante `copy_serializable_f
 ## 5. Decisiones y limites
 
 1. **Sin write legacy -> nuevo:** una asignacion directa a `disposition[]` no se importa a relations. El camino admitido es `compat_adapter_set_disposition()`.
-2. **Fallback de lectura:** si no existe relation, disposition y faction status conservan el valor legacy. Esto es necesario mientras M1-G no siembra todos los actores en partida nueva.
-3. **Sin setter de faction status:** el array se actualiza solo como proyeccion derivada.
+2. **Fallback de lectura:** si no existe relation, disposition y faction status conservan el valor legacy. El seed actual siembra todas las facciones; el fallback sigue cubriendo estados parciales y saves antiguos.
+3. **Sin setter de faction status:** el array se actualiza solo como proyeccion derivada opt-in.
 4. **Sin strategic AI en M1-D:** las ordenes se validan y persisten, pero no producen movimiento ni decisiones.
 5. **Sin ownership de flotas:** no se invento una coleccion nueva ni se reutilizo incorrectamente el ownership territorial.
-6. **Partida nueva:** el adapter funciona con el estado vacio actual y conserva los valores legacy hasta que M1-G cree los actores y relations iniciales.
-7. **Faction status derivado puede diferir del texto legacy:** es el comportamiento solicitado. Una relation friendly solo proyecta `Allied` cuando tiene `legal_status = "recognized"`.
+6. **Partida nueva:** `Create_0` inicializa un estado vacio seguro y `Alarm_2` ejecuta despues el seed completo con actores, relations y ownership del hogar real.
+7. **Faction status derivado:** `legal_status` conserva el baseline (`recognized` -> `Allied`, `hostile` -> `War`); para `neutral` y `unrecognized`, el stance decide entre `Neutral`, `Antagonism` y `War`.
 
 ---
 
@@ -203,3 +203,28 @@ Tambien falta comprobar en runtime:
 2. Cargar una partida migrada y ejecutar las pruebas de la seccion 7.
 3. Guardar y cargar para verificar la persistencia de los campos nuevos.
 4. Continuar con M1-E para relations/facts/knowledge y M1-G para el seed completo de partida nueva.
+
+---
+
+## 9. Revision post implementacion (Opcion B)
+
+Tras la revision M1-C/M1-G se corrigio la convivencia con el gameplay legacy:
+
+- `compat_adapter_init()` ya no llama a `compat_adapter_sync_all()`; solo asegura el estado
+  y proyecta ownership. Guardar y cargar ya no revierte `disposition[]` ni
+  `faction_status[]` legacy.
+- `compat_disposition_set()` dejo de proyectar `faction_status[]`; el status queda como
+  lectura derivada con fallback legacy.
+- `_compat_disposition_map_legacy_to_relation()` solo actualiza `opinion`, `affinity`,
+  `hostility` y sus confidences; conserva las demas dimensiones.
+- `compat_faction_status_to_legal_status()` mapea el texto legacy a `legal_status` para el
+  seed y la migracion.
+- `_compat_faction_status_derive()` prioriza `legal_status`: `hostile` -> `War`;
+  `recognized` -> `Allied`; `neutral` o `unrecognized` se derivan del stance
+  (`strained` -> `Antagonism`, resto -> `Neutral`, `hostile` -> `War`). Con el baseline
+  legacy, el getter reproduce `Allied`, `Neutral`, `Antagonism` y `War` en partida nueva y
+  en saves migrados.
+- `compat_adapter_sync_all()` queda como API explicita opt-in; las pruebas runtime de la
+  seccion 7 que la usan deben ejecutarse solo en sesiones controladas.
+- La proyeccion de ownership limpia `p_owner` de planetas ausentes del registro para evitar
+  valores obsoletos.

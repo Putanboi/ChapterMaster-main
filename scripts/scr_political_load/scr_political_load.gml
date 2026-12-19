@@ -17,7 +17,7 @@ function political_load_is_absent(_section) {
 /// @param {Struct} _section The Political section.
 /// @returns {Bool}
 function political_load_section_has_data(_section) {
-    var _fields = ["actors", "relations", "facts", "knowledge", "ownership"];
+    var _fields = ["actors", "relations", "facts", "knowledge", "ownership", "npc_chapters", "npc_goals", "npc_grievances", "npc_fleet_orders", "npc_offscreen_log"];
     for (var i = 0; i < array_length(_fields); i++) {
         if (struct_exists(_section, _fields[i])) {
             return true;
@@ -142,6 +142,9 @@ function political_validate_cross_references(_state) {
         for (var n = 0; n < array_length(_ownership.recognized_by); n++) {
             political_validate_actor_reference(_actor_ids, _ownership.recognized_by[n], $"{_ownership_path}.recognized_by[{n}]");
         }
+    }
+    if (political_state_has_npc_data(_state)) {
+        npc_state_validate_cross_references(_state);
     }
     return true;
 }

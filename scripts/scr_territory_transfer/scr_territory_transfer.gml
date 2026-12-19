@@ -24,7 +24,8 @@ function territory_transfer_types() {
 /// @desc Executes an atomic territory transfer and records its audit trail.
 /// @param {String} _system_id Durable system ID.
 /// @param {String} _planet_key Canonical 0-based planet key.
-/// @param {String} _new_owner_actor_id Active actor that receives the territory.
+/// @param {String} _new_owner_actor_id Active actor that receives the territory, or
+/// an empty string to make the planet unowned.
 /// @param {String} _transfer_type One of territory_transfer_types().
 /// @param {Struct|Undefined} _options Optional: previous_owner_actor_id, reason, force.
 /// @returns {Struct} success, operation_id, previous_owner, new_owner, system_id,
@@ -34,8 +35,8 @@ function territory_transfer(_system_id, _planet_key, _new_owner_actor_id, _trans
     if (!is_string(_planet_key)) {
         throw "[Territory] transfer: planet_key must be a string";
     }
-    if (!is_string(_new_owner_actor_id) || _new_owner_actor_id == "") {
-        throw "[Territory] transfer: new_owner_actor_id must be a non-empty string";
+    if (!is_string(_new_owner_actor_id)) {
+        throw "[Territory] transfer: new_owner_actor_id must be a string";
     }
     if (!is_string(_transfer_type) || !array_contains(territory_transfer_types(), _transfer_type)) {
         throw $"[Territory] transfer: unknown transfer type '{_transfer_type}'";
@@ -83,7 +84,7 @@ function territory_transfer(_system_id, _planet_key, _new_owner_actor_id, _trans
         LOGGER.debug($"[Territory] transfer rejected: planet key '{_planet_key}' cannot belong to '{_system_id}'");
         return _result;
     }
-    if (!territory_owner_validate(_new_owner_actor_id)) {
+    if (_new_owner_actor_id != "" && !territory_owner_validate(_new_owner_actor_id)) {
         _result.reason = "invalid_new_owner";
         LOGGER.debug($"[Territory] transfer rejected: '{_new_owner_actor_id}' is not an active actor");
         return _result;
@@ -109,7 +110,12 @@ function territory_transfer(_system_id, _planet_key, _new_owner_actor_id, _trans
     var _operation_id = territory_transfer_operation_id(_system_id, _planet_key, _turn);
     var _fact_id = "fact_" + _operation_id;
 
-    territory_owner_set(_system_id, _planet_key, _new_owner_actor_id);
+    if (_new_owner_actor_id == "") {
+        variable_struct_remove(_entry.planet_owner_actor_id, _planet_key);
+        _entry.last_transfer_turn = _turn;
+    } else {
+        territory_owner_set(_system_id, _planet_key, _new_owner_actor_id);
+    }
     var _system_owner_changed = false;
     if (_planet_key == location_planet_key(0)) {
         _entry.system_owner_actor_id = _new_owner_actor_id;
@@ -117,7 +123,7 @@ function territory_transfer(_system_id, _planet_key, _new_owner_actor_id, _trans
     }
     _entry.contested = false;
 
-    array_push(political_state_get().facts, {
+    fact_registry_create({
         fact_id: _fact_id,
         scope: "location",
         subject_id: _system_id,
@@ -151,14 +157,14 @@ function territory_transfer(_system_id, _planet_key, _new_owner_actor_id, _trans
         }
         _entry.contested = _previous_contested;
         _entry.last_transfer_turn = _previous_transfer_turn;
-        territory_transfer_remove_fact(_fact_id);
+        fact_registry_destroy(_fact_id);
         throw _sync_error;
     }
 
     scr_event_log("", localize("Territory transferred: {0} from {1} to {2} via {3}", [
         territory_transfer_planet_label(_system_id, _planet_key),
         territory_transfer_actor_label(_previous_owner),
-        actor_registry_get(_new_owner_actor_id).display_name,
+        territory_transfer_actor_label(_new_owner_actor_id),
         _transfer_type,
     ]));
     LOGGER.info($"[Territory] transferred {_system_id} planet {_planet_key}: {_previous_owner} -> {_new_owner_actor_id} ({_transfer_type}) at turn {_turn}");
@@ -193,20 +199,6 @@ function territory_transfer_fact_exists(_fact_id) {
     var _facts = political_state_get().facts;
     for (var i = 0; i < array_length(_facts); i++) {
         if (_facts[i].fact_id == _fact_id) {
-            return true;
-        }
-    }
-    return false;
-}
-
-/// @desc Removes the audit fact of a rolled-back transfer.
-/// @param {String} _fact_id The fact ID to remove.
-/// @returns {Bool}
-function territory_transfer_remove_fact(_fact_id) {
-    var _facts = political_state_get().facts;
-    for (var i = 0; i < array_length(_facts); i++) {
-        if (_facts[i].fact_id == _fact_id) {
-            array_delete(_facts, i, 1);
             return true;
         }
     }

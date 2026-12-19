@@ -433,17 +433,17 @@ if (defeat == 0 && reduce_power) {
                 if (make_alert) {
                     if (p_first[battle_planet] == eFACTION.PLAYER) {
                         who_return = "your";
-                        p_owner[battle_planet] = eFACTION.PLAYER;
+                        compat_adapter_set_planet_owner(self, battle_planet, eFACTION.PLAYER, TERRITORY_TRANSFER_CAPTURE, "tyranid cleanse");
                     } else if (p_first[battle_planet] == eFACTION.MECHANICUS || p_type[battle_planet] == "Forge") {
                         who_return = "mechanicus";
                         obj_controller.disposition[3] += 10;
-                        p_owner[battle_planet] = eFACTION.MECHANICUS;
+                        compat_adapter_set_planet_owner(self, battle_planet, eFACTION.MECHANICUS, TERRITORY_TRANSFER_CAPTURE, "forge cleanse");
                     } else if (p_type[battle_planet] != "Dead") {
                         who_return = "the governor";
                         if (who_cleansed == "tau") {
                             who_return = "a more suitable governer";
                         }
-                        p_owner[battle_planet] = eFACTION.IMPERIUM;
+                        compat_adapter_set_planet_owner(self, battle_planet, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "planet cleanse");
                     }
                     scr_gov_disp(name, battle_planet, 10);
                     scr_event_log("", $"{who_cleansed} cleansed from {planet_string}", name);

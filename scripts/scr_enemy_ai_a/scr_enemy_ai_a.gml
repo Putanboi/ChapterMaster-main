@@ -56,13 +56,13 @@ function scr_enemy_ai_a() {
 
         if (array_length(present_forces) == 1 && !p_pdf[_run]) {
             // if there is only one faction with present forces the planet belongs ot that faction
-            p_owner[_run] = present_forces[0];
+            compat_adapter_set_planet_owner(self, _run, present_forces[0], TERRITORY_TRANSFER_CAPTURE, "single faction remains");
             stop = 1;
             continue;
         } else if ((planet_forces[eFACTION.PLAYER] <= 0) && (planet_forces[eFACTION.ORK] > 0)) {
             //orks prevail  over other factions
             if (p_owner[_run] == eFACTION.IMPERIUM || p_owner[_run] == eFACTION.ELDAR) {
-                p_owner[_run] = eFACTION.ORK;
+                compat_adapter_set_planet_owner(self, _run, eFACTION.ORK, TERRITORY_TRANSFER_CAPTURE, "ork control");
             }
         }
         if (!stop) {
@@ -465,7 +465,7 @@ function scr_enemy_ai_a() {
                     }
                     if ((p_pdf[_run] == 0) && pdf_with_player) {
                         if ((!_planet_data.has_feature(eP_FEATURES.MONASTERY)) && (p_player[_run] <= 0)) {
-                            p_owner[_run] = eFACTION.IMPERIUM;
+        compat_adapter_set_planet_owner(self, _run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "enemy control");
                             dispo[_run] = -50;
                         }
                     }
@@ -1190,18 +1190,18 @@ function scr_enemy_ai_a() {
 
             if (make_alert) {
                 if (p_first[_run] == eFACTION.PLAYER) {
-                    p_owner[_run] = eFACTION.PLAYER;
+            compat_adapter_set_planet_owner(self, _run, eFACTION.PLAYER, TERRITORY_TRANSFER_CAPTURE, "player control");
                     who_return = "your";
                 } else if (p_first[_run] == eFACTION.MECHANICUS || p_type[_run] == "Forge") {
                     who_return = "mechanicus";
                     obj_controller.disposition[3] += 10;
-                    p_owner[_run] = eFACTION.MECHANICUS;
+            compat_adapter_set_planet_owner(self, _run, eFACTION.MECHANICUS, TERRITORY_TRANSFER_CAPTURE, "mechanicus control");
                 } else if (p_type[_run] != "Dead") {
                     who_return = "the governor";
                     if (who_cleansed == "tau") {
                         who_return = "a more suitable governer";
                     }
-                    p_owner[_run] = eFACTION.IMPERIUM;
+            compat_adapter_set_planet_owner(self, _run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "imperial control");
                 }
                 scr_gov_disp(name, _run, 10);
                 scr_event_log("", $"{who_cleansed} cleansed from {planet_string}", name);
@@ -1224,7 +1224,7 @@ function scr_enemy_ai_a() {
     for (var i = 1; i <= planets; i++) {
         if (p_type[i] == "Daemon") {
             p_heresy[i] = 200;
-            p_owner[i] = eFACTION.CHAOS;
+            compat_adapter_set_planet_owner(self, i, eFACTION.CHAOS, TERRITORY_TRANSFER_CAPTURE, "chaos control");
         }
 
         if ((p_population[i] <= 0) && (p_large[i] == 0) && (p_chaos[i] == 0) && (p_traitors[i] == 0) && (p_tau[i] == 0) && (p_type[i] != "Daemon")) {

@@ -150,6 +150,9 @@ function location_resolve_system_id(_star_or_name) {
         if (location_find_star_by_system_id(_star_or_name) != noone) {
             return _star_or_name;
         }
+        if (string_starts_with(_star_or_name, LOCATION_ID_PREFIX)) {
+            return _star_or_name;
+        }
         var _star = location_find_star_by_name(_star_or_name);
         if (_star != noone) {
             return location_ensure_system_id(_star);

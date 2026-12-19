@@ -20,24 +20,22 @@ function _compat_disposition_relation_ensure(_faction) {
     return relation_create(POLITICAL_PLAYER_ACTOR_ID, _actor_id);
 }
 
-/// @desc Maps legacy disposition to opinion, affinity, hostility, and confidence.
-/// Dimensions without a legacy source remain zero with zero confidence.
+/// @desc Maps legacy disposition to opinion, affinity, and hostility.
+/// Dimensions and confidence without a legacy source keep their current values.
 /// @param {Real} _faction An eFACTION value other than PLAYER.
 /// @param {Real} _value Legacy disposition in the -100..100 range.
 /// @returns {Struct} The updated relation.
 function _compat_disposition_map_legacy_to_relation(_faction, _value) {
     var _relation = _compat_disposition_relation_ensure(_faction);
-    var _dimensions = political_relation_default_dimensions();
+    var _dimensions = _relation.dimensions;
     _dimensions.opinion = _value;
     _dimensions.affinity = max(_value, 0);
     _dimensions.hostility = max(-_value, 0);
-    _relation.dimensions = _dimensions;
 
-    var _confidence = political_relation_default_confidence();
+    var _confidence = _relation.confidence;
     _confidence.opinion = 100;
     _confidence.affinity = 100;
     _confidence.hostility = 100;
-    _relation.confidence = _confidence;
     _relation.stance = political_relation_calculate_stance(_relation);
     _relation.last_interaction_turn = political_runtime_turn();
     return _relation;
@@ -66,7 +64,6 @@ function compat_disposition_set(_faction, _value) {
     var _mapped_value = clamp(_value, -100, 100);
     _compat_disposition_map_legacy_to_relation(_faction, _mapped_value);
     obj_controller.disposition[_faction] = _mapped_value;
-    compat_faction_status_project(_faction);
     return true;
 }
 

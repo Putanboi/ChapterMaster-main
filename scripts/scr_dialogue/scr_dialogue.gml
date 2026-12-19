@@ -1189,9 +1189,9 @@ function scr_dialogue(diplo_keyphrase, data = {}) {
                         if (planets >= p) {
                             if ((p_owner[p] == eFACTION.PLAYER) && (dispo[p] < 100) && (planet_feature_bool(p_feature[p], eP_FEATURES.MONASTERY) == 0)) {
                                 if (p_first[p] != eFACTION.PLAYER) {
-                                    p_owner[p] = p_first[p];
+                                    compat_adapter_set_planet_owner(self, p, p_first[p], TERRITORY_TRANSFER_CAPTURE, "dialogue control loss");
                                 } else {
-                                    p_owner[p] = eFACTION.IMPERIUM;
+                                    compat_adapter_set_planet_owner(self, p, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "dialogue control loss");
                                 }
                                 scr_alert("red", "blarg", "Control of " + string(name) + " " + scr_roman(p) + " lost!", x, y);
                                 scr_event_log("red", "Control of " + string(name) + " " + scr_roman(p) + " lost!");

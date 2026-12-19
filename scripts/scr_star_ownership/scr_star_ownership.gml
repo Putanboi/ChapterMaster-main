@@ -23,54 +23,54 @@ function scr_star_ownership(argument0) {
 
         if (p_owner[run] == eFACTION.PLAYER) {
             if (dispo[run] < 95 && !planet_feature_bool(p_feature[run], eP_FEATURES.MONASTERY)) {
-                p_owner[run] = eFACTION.IMPERIUM;
+                compat_adapter_set_planet_owner(self, run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "player control lost");
             }
         }
 
         if (p_owner[run] == eFACTION.ORK && p_orks[run] <= 0) {
-            p_owner[run] = p_first[run];
+            compat_adapter_set_planet_owner(self, run, p_first[run], TERRITORY_TRANSFER_CAPTURE, "ork control lost");
             if (p_owner[run] == eFACTION.ORK) {
-                p_owner[run] = eFACTION.IMPERIUM;
+                compat_adapter_set_planet_owner(self, run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "ork control fallback");
             }
         }
 
         if (p_owner[run] == eFACTION.TYRANIDS && p_tyranids[run] <= 0) {
-            p_owner[run] = p_first[run];
+            compat_adapter_set_planet_owner(self, run, p_first[run], TERRITORY_TRANSFER_CAPTURE, "tyranid control lost");
             if (p_owner[run] == eFACTION.TYRANIDS) {
-                p_owner[run] = eFACTION.IMPERIUM;
+                compat_adapter_set_planet_owner(self, run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "tyranid control fallback");
             }
         }
 
         if (p_owner[run] == eFACTION.CHAOS && p_chaos[run] == 0 && p_traitors[run] == 0 && p_population[run] <= 0) {
-            p_owner[run] = p_first[run];
+            compat_adapter_set_planet_owner(self, run, p_first[run], TERRITORY_TRANSFER_CAPTURE, "chaos control lost");
             p_heresy[run] = 0;
             if (p_owner[run] == eFACTION.CHAOS) {
-                p_owner[run] = eFACTION.IMPERIUM;
+                compat_adapter_set_planet_owner(self, run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "chaos control fallback");
             }
         }
 
         if (p_type[run] == "Dead" && p_owner[run] != eFACTION.IMPERIUM && p_first[run] != eFACTION.PLAYER && p_first[run] != eFACTION.ECCLESIARCHY) {
-            p_owner[run] = eFACTION.IMPERIUM;
+            compat_adapter_set_planet_owner(self, run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "dead planet control");
         }
 
         if (p_owner[run] == eFACTION.TAU && p_tau[run] == 0 && p_pdf[run] == 0) {
-            p_owner[run] = eFACTION.IMPERIUM;
+            compat_adapter_set_planet_owner(self, run, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "tau control lost");
             p_influence[run][eFACTION.TAU] = round(p_influence[run][eFACTION.TAU] / 2);
         }
 
         if (p_type[run] == "Daemon") {
-            p_owner[run] = eFACTION.CHAOS;
+            compat_adapter_set_planet_owner(self, run, eFACTION.CHAOS, TERRITORY_TRANSFER_CAPTURE, "daemon control");
         }
 
         var _nid_chosen = false;
         if (planet_feature_bool(p_feature[run], eP_FEATURES.GENE_STEALER_CULT)) {
             if (p_influence[run][eFACTION.TYRANIDS] > 50) {
-                p_owner[run] = eFACTION.TYRANIDS;
+                compat_adapter_set_planet_owner(self, run, eFACTION.TYRANIDS, TERRITORY_TRANSFER_CAPTURE, "gene cult control");
                 tyranids_owner++;
                 _nid_chosen = true;
             }
         } else if (p_tyranids[run] >= 5 && p_population[run] == 0) {
-            p_owner[run] = eFACTION.TYRANIDS;
+            compat_adapter_set_planet_owner(self, run, eFACTION.TYRANIDS, TERRITORY_TRANSFER_CAPTURE, "tyranid control");
             tyranids_owner++;
             _nid_chosen = true;
         }
@@ -84,7 +84,7 @@ function scr_star_ownership(argument0) {
                     if (p_type[run] != "Forge") {
                         imperium_owner++;
                     } else {
-                        p_owner[run] = eFACTION.MECHANICUS;
+                        compat_adapter_set_planet_owner(self, run, eFACTION.MECHANICUS, TERRITORY_TRANSFER_CAPTURE, "forge control");
                         forge_owner++;
                     }
                     break;
@@ -139,7 +139,7 @@ function scr_star_ownership(argument0) {
                         p_type[run] = "Daemon";
                         p_fortified[run] = 6;
                         p_traitors[run] = 7;
-                        p_owner[run] = eFACTION.CHAOS;
+                        compat_adapter_set_planet_owner(self, run, eFACTION.CHAOS, TERRITORY_TRANSFER_CAPTURE, "daemon incursion");
                         delete_features(p_feature[run], eP_FEATURES.DAEMONIC_INCURSION);
                     }
                 }

@@ -30,7 +30,7 @@ if (obj_controller.craftworld && (space_hulk == 0)) {
     planets = 1;
     p_type[1] = "Craftworld";
     heresy = -999;
-    p_owner[1] = eFACTION.ELDAR;
+    compat_adapter_set_planet_owner(self, 1, eFACTION.ELDAR, TERRITORY_TRANSFER_CAPTURE, "star bootstrap ownership");
     p_first[1] = eFACTION.ELDAR;
     owner = eFACTION.ELDAR;
     p_population[1] = floor(random_range(150000, 300000));
@@ -49,7 +49,7 @@ if (space_hulk == 1) {
     planets = 1;
     p_type[1] = "Space Hulk";
     heresy = -999;
-    p_owner[1] = eFACTION.IMPERIUM;
+    compat_adapter_set_planet_owner(self, 1, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "star bootstrap ownership");
     p_population[1] = 0;
     p_fortified[1] = 5;
 
@@ -68,7 +68,7 @@ if (space_hulk == 1) {
 
     old_x = x;
     old_y = y;
-    p_owner[1] = faction;
+    compat_adapter_set_planet_owner(self, 1, faction, TERRITORY_TRANSFER_CAPTURE, "star bootstrap ownership");
     vision = 1;
     exit;
 }
@@ -127,7 +127,7 @@ switch (star) {
             planet[rui] = 1;
             p_type[rui] = choose("Temperate", "Temperate", choose("Temperate", "Shrine"), "Feudal", "Agri", "Death", "Desert", "Ice", "Hive");
             if (p_type[rui] == "Agri" || p_type[rui] == "Hive") {
-                p_owner[rui] = eFACTION.IMPERIUM;
+    compat_adapter_set_planet_owner(self, rui, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "star bootstrap ownership");
                 p_first[rui] = eFACTION.IMPERIUM;
             }
         }
@@ -215,7 +215,7 @@ for (var pass = 0; pass < planets; pass++) {
     }
 }
 for (var i = 1; i <= planets; i++){
-    p_owner[i] = eFACTION.IMPERIUM;
+    compat_adapter_set_planet_owner(self, i, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "star bootstrap ownership");
     p_first[i] = eFACTION.IMPERIUM;
     p_heresy[i] = irandom(10)
 }

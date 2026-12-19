@@ -139,7 +139,7 @@ function scr_destroy_planet(destruction_method) {
     with (you) {
         p_type[baid] = "Dead";
         p_feature[baid] = [];
-        p_owner[baid] = eFACTION.NONE;
+        compat_adapter_set_planet_owner(self, baid, eFACTION.NONE, TERRITORY_TRANSFER_CAPTURE, "planet destroyed");
         p_first[baid] = eFACTION.NONE;
         p_population[baid] = 0;
         p_max_population[baid] = 0;

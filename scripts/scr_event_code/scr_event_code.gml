@@ -57,7 +57,7 @@ function event_end_turn_action() {
                     var twix = $"Inquisition executes Chapter Serf in control of {planet_numeral_name(_planet, _event_star)} and installs a new Planetary Governor.";
                     if (_event_star.p_owner[_planet] == eFACTION.PLAYER) {
                         _event_star.p_first[_planet] = eFACTION.IMPERIUM;
-                        _event_star.p_owner[_planet] = eFACTION.IMPERIUM;
+                        compat_adapter_set_planet_owner(_event_star, _planet, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "inquisition governor removal");
                     }
                     scr_alert("", "", twix, 0, 0);
                     scr_event_log("", twix, _star_name);

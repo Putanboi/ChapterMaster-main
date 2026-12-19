@@ -109,7 +109,7 @@ try {
             battle_object.p_traitors[battle_id] = 6;
             battle_object.p_chaos[battle_id] = 4;
             battle_object.p_pdf[battle_id] = 0;
-            battle_object.p_owner[battle_id] = eFACTION.CHAOS;
+            compat_adapter_set_planet_owner(battle_object, battle_id, eFACTION.CHAOS, TERRITORY_TRANSFER_CAPTURE, "chaos world reveal");
 
             var corro = 0;
 

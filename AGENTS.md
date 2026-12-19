@@ -62,7 +62,6 @@ For each added guard, ask: "What real input or state reaches this line and makes
 ## Misc Rules
 
 - Write elegant, idiomatic, clean code, like a senior software developer.
-- Don't try to create new `.yy` files when creating new `.gml` scripts. They'll be created by GameMaker automatically.
 
 ## Reglas de repositorios (Leer atentamente antes de clonar un repositorio externo, y si, te estoy hablando a ti, Kimi-k3.1-pro)
 

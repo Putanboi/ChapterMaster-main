@@ -114,6 +114,21 @@ function political_legacy_disposition(_game_save) {
     return _disposition;
 }
 
+/// @desc Returns the legacy faction_status container.
+/// @param {Struct} _game_save The legacy GameSave struct.
+/// @returns {Array|Struct|Undefined}
+function political_legacy_faction_status(_game_save) {
+    var _controller = political_legacy_controller(_game_save);
+    if (is_undefined(_controller) || !struct_exists(_controller, "faction_status")) {
+        return undefined;
+    }
+    var _statuses = _controller.faction_status;
+    if (!is_array(_statuses) && !is_struct(_statuses)) {
+        throw "[Political] Legacy controller.faction_status must be an array or struct";
+    }
+    return _statuses;
+}
+
 /// @desc Reads an indexed real from a sparse JSON struct or an array, returning 0 when absent.
 /// @param {Array|Struct|Undefined} _container The indexed container.
 /// @param {Real} _index The zero-based array index or numeric struct key.
@@ -478,6 +493,7 @@ function political_migration_create_relations(_game_save, _actors) {
         _actor_ids[$ _actors[i].actor_id] = true;
     }
     var _disposition = political_legacy_disposition(_game_save);
+    var _faction_status = political_legacy_faction_status(_game_save);
     var _relations = [];
     for (var faction = 2; faction < eFACTION._COUNT; faction++) {
         var _actor_id = political_faction_actor_id(faction);
@@ -500,12 +516,21 @@ function political_migration_create_relations(_game_save, _actors) {
             _confidence.hostility = 100;
         }
 
+        var _legal_status = "unrecognized";
+        if (political_legacy_has_indexed(_faction_status, faction)) {
+            var _legacy_status = political_legacy_read_entry(_faction_status, faction);
+            if (is_string(_legacy_status)) {
+                _legal_status = compat_faction_status_to_legal_status(_legacy_status);
+            }
+        }
+
         array_push(_relations, {
             from_actor_id: POLITICAL_PLAYER_ACTOR_ID,
             to_actor_id: _actor_id,
             dimensions: _dimensions,
             confidence: _confidence,
             stance: political_relation_calculate_stance({ dimensions: _dimensions }),
+            legal_status: _legal_status,
             treaty_ids: [],
             grievance_ids: [],
             last_interaction_turn: 0,
@@ -600,6 +625,7 @@ function political_migrate_0_to_1(_game_save, _classification = undefined) {
 
     if (array_length(_relations) > 0) {
         array_push(_notes, "Legacy disposition mapped to player-to-faction opinion; affinity and hostility derived from its sign.");
+        array_push(_notes, "Legacy faction_status mapped to relation legal_status.");
     }
     if (array_length(_stars) > 0) {
         array_push(_notes, "Ownership projected from legacy stars; system owner uses planet 1 and transfer turns default to 0.");

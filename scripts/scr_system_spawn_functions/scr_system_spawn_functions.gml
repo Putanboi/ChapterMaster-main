@@ -77,7 +77,7 @@ function player_home_planet(home_planet) {
         name = obj_ini.home_name;
     }
     get_planet_data(home_planet).add_feature(eP_FEATURES.MONASTERY);
-    p_owner[home_planet] = eFACTION.PLAYER;
+    compat_adapter_set_planet_owner(self, home_planet, eFACTION.PLAYER, TERRITORY_TRANSFER_CAPTURE, "home planet ownership");
 
     p_first[home_planet] = eFACTION.PLAYER; //monestary
     if (obj_ini.homeworld_rule != 1) {
@@ -167,7 +167,7 @@ function set_player_homeworld_star(chosen_star) {
 
         for (var _slot = 1; _slot <= planets; _slot++) {
             if (p_owner[_slot] == eFACTION.NONE) {
-                p_owner[_slot] = eFACTION.IMPERIUM;
+                compat_adapter_set_planet_owner(self, _slot, eFACTION.IMPERIUM, TERRITORY_TRANSFER_CAPTURE, "default imperial ownership");
                 p_first[_slot] = eFACTION.IMPERIUM;
             }
         }
@@ -340,7 +340,7 @@ function system_setup_main() {
         }
         for (var i = 1; i <= planets; i++) {
             if (p_tau[i] > 0) {
-                p_owner[i] = eFACTION.TAU;
+                compat_adapter_set_planet_owner(self, i, eFACTION.TAU, TERRITORY_TRANSFER_CAPTURE, "tau system spawn");
                 p_first[i] = eFACTION.TAU;
 
                 switch (p_type[i]) {
@@ -360,7 +360,7 @@ function system_setup_main() {
             }
         }
         for (var i = 1; i <= planets; i++) {
-            p_owner[i] = eFACTION.TAU;
+            compat_adapter_set_planet_owner(self, i, eFACTION.TAU, TERRITORY_TRANSFER_CAPTURE, "tau system spawn");
             p_first[i] = eFACTION.TAU;
             p_influence[i][eFACTION.TAU] = 65 + irandom(15);
         }
@@ -407,7 +407,7 @@ function system_setup_main() {
             p_pdf[i] = 0;
             p_population[i] = 0;
             hyu = true;
-            p_owner[i] = eFACTION.TYRANIDS;
+            compat_adapter_set_planet_owner(self, i, eFACTION.TYRANIDS, TERRITORY_TRANSFER_CAPTURE, "tyranid system spawn");
         }
         if ((p_first[i] <= eFACTION.ECCLESIARCHY) && (dispo[i] > -5000)) {
             dispo[i] = -20;

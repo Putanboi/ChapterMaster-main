@@ -11,15 +11,17 @@ function compat_adapter_faction_actor_id(_faction) {
     return political_faction_actor_id(_faction);
 }
 
-/// @desc Initializes the adapter and projects the current political state to legacy.
+/// @desc Initializes the adapter and projects ownership to legacy.
+/// Legacy disposition[] and faction_status[] are not overwritten while the legacy
+/// gameplay still writes them directly; sync_all() is an explicit opt-in API.
 /// @returns {Bool}
 function compat_adapter_init() {
     political_state_ensure();
-    return compat_adapter_sync_all();
+    return compat_adapter_sync_all_ownership();
 }
 
 /// @desc Synchronizes disposition, faction status, and ownership legacy projections.
-/// Called after load, migration, and new-game initialization.
+/// Opt-in only: overwrites legacy arrays with relation projections.
 /// @returns {Bool}
 function compat_adapter_sync_all() {
     compat_disposition_sync_all();

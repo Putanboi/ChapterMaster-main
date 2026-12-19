@@ -264,3 +264,18 @@ Tambien deben comprobarse en GameMaker:
 | GoboCat `--check` | PASS |
 | `INFORME_M1E.md` | Completado |
 | Tests runtime | Preparados; pendientes de ejecutar con GameMaker |
+
+---
+
+## 8. Correcciones post revision M1-C/M1-G
+
+- `relation_create()` acepta un `legal_status` opcional validado contra
+  `relation_legal_statuses()`; el default sigue siendo `"unrecognized"`.
+- `relation_update()` solo escribe `legal_status` si ya existia en la relation o si se
+  suministra explicitamente, y valida el valor recibido.
+- `political_state_validate_relations()` valida `legal_status` cuando el campo esta
+  presente.
+- `fact_registry_create()` valida los campos requeridos antes de construir el fact y
+  `fact_registry_generate_id()` ya no accede a `content` sin comprobar su existencia.
+- `territory_transfer()` usa `fact_registry_create()` / `fact_registry_destroy()` en lugar
+  de mutar el array directamente.

@@ -7,6 +7,12 @@ function fact_registry_create(_data) {
     if (!is_struct(_data)) {
         throw $"[Fact] Create expected a struct, got {typeof(_data)}";
     }
+    var _required_fields = ["scope", "subject_id", "content", "source_actor"];
+    for (var i = 0; i < array_length(_required_fields); i++) {
+        if (!struct_exists(_data, _required_fields[i])) {
+            throw $"[Fact] Create: missing required field '{_required_fields[i]}'";
+        }
+    }
 
     var _source_turn = political_runtime_turn();
     if (struct_exists(_data, "source_turn")) {
@@ -73,8 +79,11 @@ function fact_registry_generate_id(_data, _facts) {
         return _data.fact_id;
     }
 
-    var _base = _data.scope + ":" + _data.subject_id;
-    if (struct_exists(_data.content, "type") && is_string(_data.content.type) && _data.content.type != "") {
+    var _scope = struct_exists(_data, "scope") ? _data.scope : "";
+    var _subject_id = struct_exists(_data, "subject_id") ? _data.subject_id : "";
+    var _base = string(_scope) + ":" + string(_subject_id);
+    if (struct_exists(_data, "content") && is_struct(_data.content)
+        && struct_exists(_data.content, "type") && is_string(_data.content.type) && _data.content.type != "") {
         _base += ":" + _data.content.type;
     }
     var _candidate = _base;

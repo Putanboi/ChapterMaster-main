@@ -115,6 +115,9 @@ function political_state_sort(_state) {
     _state.knowledge = political_save_sorted_array(_state.knowledge, political_save_compare_knowledge);
     _state.migration_history = political_save_sorted_array(_state.migration_history, political_save_compare_migrations);
     _state.ownership = political_save_sort_ownership(_state.ownership);
+    if (political_state_has_npc_data(_state)) {
+        npc_persistence_sort_state(_state);
+    }
     return _state;
 }
 

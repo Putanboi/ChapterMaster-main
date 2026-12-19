@@ -221,7 +221,7 @@ function inquisitor_inspect_base() {
         repeat (planets) {
             cur_planet += 1;
             if ((p_first[cur_planet] == eFACTION.PLAYER) && (p_owner[cur_planet] == eFACTION.IMPERIUM)) {
-                p_owner[cur_planet] = eFACTION.PLAYER;
+                compat_adapter_set_planet_owner(self, cur_planet, eFACTION.PLAYER, TERRITORY_TRANSFER_CAPTURE, "chapter asset restored");
             }
             if ((p_type[cur_planet] == "Dead") && (array_length(p_upgrades[cur_planet]) > 0)) {
                 if (planet_feature_bool(p_feature[cur_planet], [eP_FEATURES.SECRET_BASE, eP_FEATURES.ARSENAL, eP_FEATURES.GENE_VAULT]) == 0) /*and (string_count(".0|",p_upgrades[cur_planet])>0)*/ {

@@ -11,8 +11,9 @@
 /// @param {Real} _hostility Hostility dimension.
 /// @param {Real} _tension Tension dimension.
 /// @param {Struct|Undefined} _confidence Optional per-dimension confidence; omitted values are unknown (0).
+/// @param {String} _legal_status Optional legal status: recognized, unrecognized, hostile, neutral, or empty.
 /// @returns {Struct} The new relation.
-function relation_create(_from_actor_id, _to_actor_id, _opinion = 0, _trust = 0, _fear = 0, _respect = 0, _affinity = 0, _hostility = 0, _tension = 0, _confidence = undefined) {
+function relation_create(_from_actor_id, _to_actor_id, _opinion = 0, _trust = 0, _fear = 0, _respect = 0, _affinity = 0, _hostility = 0, _tension = 0, _confidence = undefined, _legal_status = "unrecognized") {
     if (!actor_registry_exists(_from_actor_id)) {
         throw $"[Relation] Unknown source actor '{_from_actor_id}'";
     }
@@ -21,6 +22,9 @@ function relation_create(_from_actor_id, _to_actor_id, _opinion = 0, _trust = 0,
     }
     if (!is_undefined(relation_get(_from_actor_id, _to_actor_id))) {
         throw $"[Relation] Directed relation '{_from_actor_id}' -> '{_to_actor_id}' already exists";
+    }
+    if (!is_string(_legal_status) || !array_contains(relation_legal_statuses(), _legal_status)) {
+        throw $"[Relation] Invalid legal_status '{_legal_status}'";
     }
 
     var _dimensions = relation_normalize_value_struct({opinion: _opinion, trust: _trust, fear: _fear, respect: _respect, affinity: _affinity, hostility: _hostility, tension: _tension}, political_relation_default_dimensions(), -100, 100, "dimensions");
@@ -36,6 +40,7 @@ function relation_create(_from_actor_id, _to_actor_id, _opinion = 0, _trust = 0,
         dimensions: _dimensions,
         confidence: _confidence,
         stance: "",
+        legal_status: _legal_status,
         treaty_ids: [],
         grievance_ids: [],
         last_interaction_turn: political_runtime_turn(),
@@ -95,12 +100,14 @@ function relation_update(_from_actor_id, _to_actor_id, _data) {
         _confidence = relation_normalize_value_struct(_data.confidence, _confidence, 0, 100, "confidence");
     }
 
-    var _legal_status = struct_exists(_relation, "legal_status") ? _relation.legal_status : "";
+    var _has_legal_status = struct_exists(_relation, "legal_status");
+    var _legal_status = _has_legal_status ? _relation.legal_status : "unrecognized";
     if (struct_exists(_data, "legal_status")) {
         if (!is_string(_data.legal_status) || !array_contains(relation_legal_statuses(), _data.legal_status)) {
             throw $"[Relation] Invalid legal_status '{_data.legal_status}'";
         }
         _legal_status = _data.legal_status;
+        _has_legal_status = true;
     }
 
     var _treaty_ids = _relation.treaty_ids;
@@ -117,7 +124,9 @@ function relation_update(_from_actor_id, _to_actor_id, _data) {
     _relation.dimensions = _dimensions;
     _relation.confidence = _confidence;
     _relation.stance = political_relation_calculate_stance(_relation);
-    _relation.legal_status = _legal_status;
+    if (_has_legal_status) {
+        _relation.legal_status = _legal_status;
+    }
     _relation.treaty_ids = _treaty_ids;
     _relation.grievance_ids = _grievance_ids;
     _relation.last_interaction_turn = political_runtime_turn();

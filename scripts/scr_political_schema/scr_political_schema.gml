@@ -50,6 +50,20 @@ function political_actor_statuses() {
     return _statuses;
 }
 
+/// @desc Returns true when any optional M2 collection is present.
+/// This M1-local probe keeps M1-only initialization independent of M2 script lookup.
+/// @param {Struct} _state The political state or payload.
+/// @returns {Bool}
+function political_state_has_npc_data(_state) {
+    var _fields = ["npc_chapters", "npc_goals", "npc_grievances", "npc_fleet_orders", "npc_offscreen_log"];
+    for (var i = 0; i < array_length(_fields); i++) {
+        if (struct_exists(_state, _fields[i])) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /// @desc Returns the valid fact scopes.
 /// @returns {Array<String>}
 function political_fact_scopes() {
@@ -277,6 +291,9 @@ function political_state_validate_root(_state, _context) {
     political_state_validate_facts(_state.facts, _context);
     political_state_validate_knowledge(_state.knowledge, _context);
     political_state_validate_ownership(_state.ownership, _context);
+    if (political_state_has_npc_data(_state)) {
+        npc_state_validate_collections(_state, _context);
+    }
     return true;
 }
 
@@ -445,6 +462,10 @@ function political_state_validate_relations(_relations, _context) {
         }
         if (!struct_exists(_relation, "stance") || !is_string(_relation.stance) || !array_contains(political_relation_stances(), _relation.stance)) {
             throw $"[Political] {_path}: invalid stance '{_relation.stance}'";
+        }
+        if (struct_exists(_relation, "legal_status")
+            && (!is_string(_relation.legal_status) || !array_contains(relation_legal_statuses(), _relation.legal_status))) {
+            throw $"[Political] {_path}: invalid legal_status '{_relation.legal_status}'";
         }
         political_state_validate_string_array(_relation, "treaty_ids", _path);
         political_state_validate_string_array(_relation, "grievance_ids", _path);

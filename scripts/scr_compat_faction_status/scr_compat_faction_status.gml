@@ -6,17 +6,34 @@
 /// @param {String} _legal_status "recognized" or "unrecognized".
 /// @returns {String} "Allied", "Neutral", "Antagonism", "War", or "Unknown".
 function _compat_faction_status_derive(_relation, _legal_status) {
-    switch (_relation.stance) {
-        case POLITICAL_STANCE_FRIENDLY:
-            return _legal_status == "recognized" ? "Allied" : "Neutral";
-        case POLITICAL_STANCE_NEUTRAL:
-            return "Neutral";
-        case POLITICAL_STANCE_STRAINED:
-            return "Antagonism";
-        case POLITICAL_STANCE_HOSTILE:
-            return "War";
+    if (_legal_status == "hostile" || _relation.stance == POLITICAL_STANCE_HOSTILE) {
+        return "War";
     }
-    return "Unknown";
+    if (_legal_status == "recognized") {
+        return "Allied";
+    }
+    if (_relation.stance == POLITICAL_STANCE_STRAINED) {
+        return "Antagonism";
+    }
+    return "Neutral";
+}
+
+/// @desc Maps a legacy faction_status value to a relation legal_status value.
+/// @param {String} _status Legacy status: Allied, Neutral, Antagonism, or War.
+/// @returns {String} A valid relation legal_status value.
+function compat_faction_status_to_legal_status(_status) {
+    if (!is_string(_status)) {
+        return "unrecognized";
+    }
+    switch (_status) {
+        case "Allied":
+            return "recognized";
+        case "Neutral":
+            return "neutral";
+        case "War":
+            return "hostile";
+    }
+    return "unrecognized";
 }
 
 /// @desc Reads faction status from stance and legal status, with legacy fallback.

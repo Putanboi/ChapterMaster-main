@@ -53,7 +53,7 @@ function scr_enemy_ai_b() {
                 }
 
                 if ((tau_chance >= 95) && (p_orks[i] == 0) && (p_traitors[i] == 0) && (p_necrons[i] == 0) && (p_demons[i] == 0) && (p_chaos[i] == 0)) {
-                    p_owner[i] = eFACTION.TAU;
+                    compat_adapter_set_planet_owner(self, i, eFACTION.TAU, TERRITORY_TRANSFER_CAPTURE, "tau influence");
                     if (p_guardsmen[i] > 0) {
                         p_pdf[i] += p_guardsmen[i];
                         p_guardsmen[i] = 0;
